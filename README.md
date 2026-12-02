@@ -18,9 +18,10 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
 ## Struktur
 
 - `index.html` – kompakte Übergangs-Startseite 2027, eigenständig (CSS + JS inline, keine eingebetteten Bilder mehr):
-  nur Hero und Tickets. Hero: „Vending Summit 2027“ in Archivo (Google Fonts) mit Silber-Verlauf und Glanz-Animation,
-  Datum/Ort, Countdown bis 12.06.2027 9:00 Uhr und zwei gegenläufig durchlaufende Fotoreihen vom Summit 2026
-  (`img/galerie/vs26-*.webp`, Höhe 520 px; Reihen und Bildtexte stehen im Build-Script bzw. direkt im HTML).
+  nur Hero und Tickets. Hero: Schriftzug „VENDING / SUMMIT“ zweizeilig in Archivo (Google Fonts) mit Silber-Verlauf
+  und Glanz-Animation, daneben „20/27“ gestapelt in Orange-Metallic; Datum/Ort, Countdown bis 12.06.2027 9:00 Uhr und
+  zwei gegenläufig durchlaufende Fotoreihen mit 40 Fotos vom Summit 2026 (`img/galerie/vs26-<Bildnummer>.webp`, Höhe 520 px,
+  Nummer = Dateiname im Drive-Fotoordner). Ohne Fotos mit Steven, HEST-Team oder HEST-Logos.
   Tickets: Basic 89 € und VIP 499 € netto, mit den Grafiken `img/ticket-basic-2027.webp` / `img/ticket-vip-2027.webp`.
   Auf der Seite wird der Checkout-Anbieter bewusst nicht genannt. Steven und HEST kommen nicht vor.
   - **Checkout:** beide Kauf-Buttons gehen auf `https://myablefy.com/s/spaetimat/vending-summit-2/payment`
