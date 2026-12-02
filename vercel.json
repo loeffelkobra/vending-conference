@@ -3,7 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/last-minute", "destination": "/", "permanent": false },
-    { "source": "/last-minute.html", "destination": "/", "permanent": false }
+    { "source": "/last-minute.html", "destination": "/", "permanent": false },
+    { "source": "/2027", "destination": "/", "permanent": false },
+    { "source": "/2027.html", "destination": "/", "permanent": false }
   ],
   "headers": [
     {

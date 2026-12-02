@@ -1,6 +1,10 @@
-# Vending Summit 2026 – Event-Page
+# Vending Summit – Event-Page
 
 Statische Landingpage (eine einzige `index.html`, keine Build-Schritte).
+
+**Stand Dezember 2026:** Die Startseite ist eine schlichte Übergangsseite für den **2. Vending Summit**
+(Samstag, 12. Juni 2027, Düpow), bis die richtige 2027-Seite steht. Die 2026-Startseite liegt in der Git-Historie
+(letzter Stand: Commit `9a457eb`).
 
 ## Deploy auf Vercel
 
@@ -13,7 +17,15 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
 
 ## Struktur
 
-- `index.html` – die komplette Seite (CSS + JS inline, Bilder als Base64)
+- `index.html` – Übergangs-Startseite 2027 (CSS + JS inline, Design der 2026-Seite). Inhalt:
+  Hero („Der 2. Vending Summit“, Foto vom Summit 2026 als Hintergrund, Countdown bis 12.06.2027 9:00 Uhr),
+  Tickets Basic 149 € / VIP 499 € netto, „Der Summit“ (Wann/Wo/Anreise + drei Fotos), Rückblick 2026 (Eckdaten + Fotogalerie),
+  FAQ, Kontakt, Abschluss-CTA. Steven und HEST kommen bewusst nicht vor.
+  - **Checkout:** beide Kauf-Buttons gehen auf `https://myablefy.com/s/spaetimat/vending-summit-2/payment`
+    (ein Ablefy-Produkt mit beiden Tickets „Super Early Bird“ 149 € und „Early Bird VIP“ 499 €, Auswahl im Checkout).
+    UTM-Parameter der Seite werden an den Link gehängt. Preise auf der Seite bei Preisänderungen in Ablefy mitziehen.
+  - **Fotos:** `img/summit26-*.webp` (aus dem Fotoordner vom Summit 2026, verkleinert), Link-Vorschau `img/og-summit-2027.jpg`.
+  - Die Eckdaten im Rückblick (250 Plätze, 7 Speaker, 13 Aussteller/Partner, 2 Premieren) stammen aus der Planung 2026.
 - `danke.html` – Danke-Seite nach dem Ablefy-Checkout, erreichbar unter `/danke`.
   In Ablefy beim Produkt unter **Auslieferung → Danke-Seite / Kaufbestätigung** als eigene Website eintragen
   und **„Parameter übergeben“** aktivieren. Die Seite liest `payer_first_name`, `payer_email`, `order_id`,
@@ -35,15 +47,8 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
     alle übrigen Buttons springen zur Ticketkarte `#tickets`).
   - **Enddatum der Aktion (optional):** im Script `LM.offerEnd`, z. B. `'2026-11-16T23:59:59+01:00'`.
     Dann steht auf der Ticket-Karte und in der Sticky-Leiste „Preis gilt nur bis …“, sonst „Noch X Tage bis zum Summit“.
-- `2027.html` – Teaser-Seite für den Vending Summit 2027 unter `/2027` (Sa, 12.06.2027, Düpow). Kompakt: Hero mit Countdown (Button scrollt zu den Tickets),
-  zwei Tickets zum Insider-Preis (Basic 49 € statt 149 €, VIP 299 € statt 499 €, netto) mit den Ticket-Grafiken
-  `img/ticket-basic-2027.webp` und `img/ticket-vip-2027.webp` (aus den 2026-Grafiken: VS2027 und 12.06.2027 eingesetzt), drei Kacheln, Abschluss, Sticky-Leiste auf dem Handy.
-  - **Countdown/Angebotsende:** `DEADLINE` im Script (`2026-11-28T23:59:59+01:00`). Danach zeigt die Seite „Angebot beendet“
-    und alle Kauf-Buttons sind deaktiviert. Der Ablefy-Checkout selbst bleibt erreichbar: Produkt in Ablefy zum selben Zeitpunkt deaktivieren.
-  - **Checkout Basic:** `https://myablefy.com/s/spaetimat/vending-summit-2/payment`. **VIP:** Link fehlt noch, alle Buttons mit
-    Klasse `js-vip` zeigen bis dahin auf `#ticket`. UTM-Parameter der Seite werden an den Checkout angehängt.
-  - VIP-Leistungen bewusst allgemein (VIP-Dinner, erste Reihen, Austausch mit Speakern/Ausstellern, Präsentationen/Fotos, „weitere exklusive VIP-Boni folgen“). HEST wird auf der 2027-Seite nicht erwähnt.
-  - Meta Pixel: `PageView` und `InitiateCheckout` (`vs27-basic` 49 € / `vs27-vip` 299 €), je Ticket einmal pro Sitzung.
+- `/2027` – die frühere Teaser-Seite (`2027.html`) ist offline. `/2027` und `/2027.html` leiten per `vercel.json`
+  temporär (307) auf die Startseite weiter, weil der QR-Code in der Bühnenpräsentation auf `/2027` zeigt.
   - **Achtung:** `danke.html` ist auf 2026 zugeschnitten (ein 49-€-Kauf würde als Last-Minute 2026 gewertet),
     darum bei den 2027-Produkten in Ablefy vorerst nicht `/danke` als Danke-Seite eintragen.
 - `gewinnspiel.html` – Gewinnspiel-Seite unter `/gewinnspiel` für den QR-Code auf der Bühne (28.11.2026, helles Design): 1.000 € Erstbefüllung
@@ -64,7 +69,7 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
 | Seite | Event | Daten |
 |---|---|---|
 | `index.html` | `PageView` | – |
-| `index.html` | `InitiateCheckout` (Klick auf „Ticket sichern“) | Ticket, Preis netto, UTMs |
+| `index.html` | `InitiateCheckout` (Klick auf „Basic-/VIP-Ticket kaufen“) | `content_ids` `vs27-basic` (149) / `vs27-vip` (499), UTMs |
 | `last-minute.html` | `PageView`, `InitiateCheckout` | `content_ids` `vs26-lastminute`, `value` 49, `offer` `last-minute`, UTMs |
 | `danke.html` | `PageView` | Advanced Matching: E-Mail, Vor- und Nachname aus Ablefy (vom Pixel gehasht) |
 | `danke.html` | `Purchase` | `value` (Ablefy-`price`), `currency`, `content_ids` (`vs26-basic` / `vs26-vip` / `vs26-lastminute`), `num_items`, `contents`, `order_id`, `payment_state`, `coupon`, UTMs |
