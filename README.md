@@ -51,6 +51,13 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
     alle übrigen Buttons springen zur Ticketkarte `#tickets`).
   - **Enddatum der Aktion (optional):** im Script `LM.offerEnd`, z. B. `'2026-11-16T23:59:59+01:00'`.
     Dann steht auf der Ticket-Karte und in der Sticky-Leiste „Preis gilt nur bis …“, sonst „Noch X Tage bis zum Summit“.
+- `kunden-event.html` – Einladungsseite unter `/kunden-event` für das SpätiMat Kunden-Event (Mini-Masterclass, nur auf Einladung):
+  Do, 18.02.2027 in München, 49 € netto, limitiert auf 40 Plätze. Kompakt: Hero mit animiertem Ticket (schwebt, Glanz, kippt mit der Maus;
+  QR-Code ist nur Deko), Fotostreifen vom Summit 2026, sechs Themen, Location-Karte, Ticket-Box, Kontakt. `noindex`.
+  - **Location ist ein Platzhalter:** Andaz München Schwabinger Tor (Leopoldstraße 170) – noch nicht gebucht.
+  - **Kauf-Button:** solange kein Checkout existiert, öffnet er eine vorausgefüllte E-Mail an service@spaetimat.com.
+    Checkout-Link im HTML (`a.js-checkout`) eintragen; UTMs werden dann angehängt.
+  - Meta Pixel: `PageView`, `InitiateCheckout` (`ke27-muenchen`, 49 €) einmal pro Sitzung.
 - `/2027` – die frühere Teaser-Seite (`2027.html`) ist offline. `/2027` und `/2027.html` leiten per `vercel.json`
   temporär (307) auf die Startseite weiter, weil der QR-Code in der Bühnenpräsentation auf `/2027` zeigt.
   - **Achtung:** `danke.html` ist auf 2026 zugeschnitten (ein 49-€-Kauf würde als Last-Minute 2026 gewertet),
