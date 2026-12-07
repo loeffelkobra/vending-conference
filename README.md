@@ -51,7 +51,7 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
     alle übrigen Buttons springen zur Ticketkarte `#tickets`).
   - **Enddatum der Aktion (optional):** im Script `LM.offerEnd`, z. B. `'2026-11-16T23:59:59+01:00'`.
     Dann steht auf der Ticket-Karte und in der Sticky-Leiste „Preis gilt nur bis …“, sonst „Noch X Tage bis zum Summit“.
-- `kunden-event.html` – Einladungsseite unter `/kunden-event` für das SpätiMat Kunden-Event (Mini-Masterclass, nur auf Einladung):
+- `kunden-event.html` – Einladungsseite unter `/kunden-event` für das SpätiMat VIP-Kundenevent (Mini-Masterclass, nur auf Einladung; „VIP“ als goldene Plakette mit Krone im Titel):
   Do, 18.02.2027 in München, 49 € netto, limitiert auf 40 Plätze. Hero mit animiertem Ticket (schwebt, Glanz, kippt mit der Maus;
   QR-Code ist nur Deko) vor einem dezenten München-Foto, Fotostreifen vom Summit 2026, sechs Themen, Location (Außenansicht + Galerie),
   Ticket-Sektion (laufender Leuchtrahmen, Saalplan mit 40 Plätzen, Countdown), Kontakt-Sektion mit Jonas (WhatsApp, Telefon, E-Mail). `noindex`.
