@@ -52,9 +52,12 @@ Alternativ per CLI: `npx vercel --prod` im Projektordner.
   - **Enddatum der Aktion (optional):** im Script `LM.offerEnd`, z. B. `'2026-11-16T23:59:59+01:00'`.
     Dann steht auf der Ticket-Karte und in der Sticky-Leiste „Preis gilt nur bis …“, sonst „Noch X Tage bis zum Summit“.
 - `kunden-event.html` – Einladungsseite unter `/kunden-event` für das SpätiMat Kunden-Event (Mini-Masterclass, nur auf Einladung):
-  Do, 18.02.2027 in München, 49 € netto, limitiert auf 40 Plätze. Kompakt: Hero mit animiertem Ticket (schwebt, Glanz, kippt mit der Maus;
-  QR-Code ist nur Deko), Fotostreifen vom Summit 2026, sechs Themen, Location-Karte, Ticket-Box, Kontakt. `noindex`.
-  - **Location ist ein Platzhalter:** Andaz München Schwabinger Tor (Leopoldstraße 170) – noch nicht gebucht.
+  Do, 18.02.2027 in München, 49 € netto, limitiert auf 40 Plätze. Hero mit animiertem Ticket (schwebt, Glanz, kippt mit der Maus;
+  QR-Code ist nur Deko) vor einem dezenten München-Foto, Fotostreifen vom Summit 2026, sechs Themen, Location (Außenansicht + Galerie),
+  Ticket-Sektion (laufender Leuchtrahmen, Saalplan mit 40 Plätzen, Countdown), Kontakt-Sektion mit Jonas (WhatsApp, Telefon, E-Mail). `noindex`.
+  - **Location:** Steigenberger Hotel München, Berliner Straße 85, 80805 München. Hotelfotos aus der Meeting-Seite des Hotels
+    (hrewards.com) in `img/kunden-event/`.
+  - **München-Foto** (`img/kunden-event/muenchen.webp`): David Kostner, CC BY-SA 2.0 DE, Wikimedia Commons – Namensnennung steht im Footer und muss bleiben.
   - **Kauf-Button:** solange kein Checkout existiert, öffnet er eine vorausgefüllte E-Mail an service@spaetimat.com.
     Checkout-Link im HTML (`a.js-checkout`) eintragen; UTMs werden dann angehängt.
   - Meta Pixel: `PageView`, `InitiateCheckout` (`ke27-muenchen`, 49 €) einmal pro Sitzung.
