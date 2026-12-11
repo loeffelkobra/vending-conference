@@ -14,7 +14,7 @@ const P = require('./_lib/pricing');
 const R = require('./_lib/promo');
 const { loadSession, summarize } = require('./_lib/order');
 const { sb, sbConfigured } = require('./_lib/supabase');
-const { validCode, syncOrder } = require('./_lib/tickets');
+const { validCode, syncOrder, guestName } = require('./_lib/tickets');
 
 function authorized(req) {
   const pw = process.env.ADMIN_PASSWORD || '';
@@ -29,7 +29,7 @@ async function dashboard(mode) {
   const live = mode ? mode === 'live' : isLive();
   const orders = await sb('GET', 'vs27_orders?select=*&livemode=eq.' + live + '&order=created_at.desc&limit=5000');
   const nos = new Set(orders.map((o) => o.order_no));
-  const tickets = (await sb('GET', 'vs27_tickets?select=code,order_no,name,checked_in_at,ticket_type,is_upsell&limit=20000')).filter((t) => nos.has(t.order_no));
+  const tickets = (await sb('GET', 'vs27_tickets?select=code,order_no,idx,name,checked_in_at,ticket_type,is_upsell&limit=20000')).filter((t) => nos.has(t.order_no));
   const byOrder = {};
   tickets.forEach((t) => { (byOrder[t.order_no] = byOrder[t.order_no] || []).push(t); });
   const paidSet = new Set(orders.filter(isPaid).map((o) => o.order_no));
@@ -57,7 +57,7 @@ async function dashboard(mode) {
       type: o.ticket_type, tickets: (byOrder[o.order_no] || []).length, hotel_rooms: o.hotel_rooms, pay_method: o.pay_method,
       paid: isPaid(o), paid_manually: o.paid_manually, total: gross(o),
       promo: o.promo_code || '', upsell_qty: o.upsell_qty || 0, upsell_open: o.upsell_status === 'pending',
-      attendees: (byOrder[o.order_no] || []).sort((a, b) => a.code < b.code ? -1 : 1).map((t) => ({ code: t.code, name: t.name, checked_in: !!t.checked_in_at })),
+      attendees: (byOrder[o.order_no] || []).sort((a, b) => a.code < b.code ? -1 : 1).map((t, i, arr) => ({ code: t.code, name: t.name || guestName(t.idx || i + 1, { first: o.first_name, company: o.company, count: arr.length }), named: !!t.name, checked_in: !!t.checked_in_at })),
     })),
   };
 }
@@ -88,15 +88,16 @@ async function ticketInfo(raw) {
   if (!t) return { valid: false, code, reason: 'Der Code ist echt, aber die Bestellung ist nicht im System. Bitte Bestellnummer ' + code.slice(0, 11) + ' prüfen.' };
   const o = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + encodeURIComponent(t.order_no)))[0] || {};
   const all = (await sb('GET', 'vs27_tickets?select=code,idx,name,checked_in_at,is_upsell&order_no=eq.' + encodeURIComponent(t.order_no) + '&order=idx.asc'));
+  const p = { first: o.first_name, company: o.company, count: all.length };
   return {
-    valid: true, code, idx: t.idx, name: t.name, email: t.email, type: t.ticket_type, is_upsell: t.is_upsell, is_buyer: t.idx === 1,
+    valid: true, code, idx: t.idx, name: t.name || guestName(t.idx, p), named: !!t.name, email: t.email, type: t.ticket_type, is_upsell: t.is_upsell, is_buyer: t.idx === 1,
     checked_in_at: t.checked_in_at,
     order: {
       order_no: t.order_no, buyer: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
       paid: isPaid(o), paid_manually: !!o.paid_manually, pay_method: o.pay_method, total: (o.amount_total || 0) + (o.upsell_total || 0),
       upsell_open: o.upsell_status === 'pending', hotel_rooms: o.hotel_rooms || 0, created_at: o.created_at, promo_code: o.promo_code, livemode: o.livemode,
     },
-    tickets: all.map((x) => ({ code: x.code, idx: x.idx, name: x.name, checked_in: !!x.checked_in_at, is_upsell: x.is_upsell })),
+    tickets: all.map((x) => ({ code: x.code, idx: x.idx, name: x.name || guestName(x.idx, p), named: !!x.name, checked_in: !!x.checked_in_at, is_upsell: x.is_upsell })),
   };
 }
 

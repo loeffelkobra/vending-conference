@@ -24,7 +24,7 @@ module.exports = async function handler(req, res) {
       if (changed) s = await loadSession(sid);
     }
     const o = summarize(s);
-    o.tickets = ticketsFor(o).map((t) => ({ idx: t.idx, name: t.name, code: t.code, upsell: t.is_upsell }));
+    o.tickets = ticketsFor(o).map((t) => ({ idx: t.idx, name: t.name, label: t.label, code: t.code, upsell: t.is_upsell }));
     /* Supabase aktuell halten, falls der Webhook (noch) nicht eingerichtet ist */
     await syncOrder(o, s).catch((e) => console.error('[order] supabase', e.message));
     return send(res, 200, o);

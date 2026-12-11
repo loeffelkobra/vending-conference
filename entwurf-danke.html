@@ -446,6 +446,13 @@ function qrSvg(text){
   for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(Q.isDark(y,x)) d += 'M'+x+' '+y+'h1v1h-1z';
   return '<svg class="qr" viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges" aria-label="QR-Code"><path d="'+d+'"/></svg>'; }
 var TL = D.tickets && D.tickets.length ? D.tickets : demoTickets(D);
+/* Tickets ohne Namen laufen auf Firma bzw. Käufer: "Firma A – Teammitglied 1" / "Max – Begleitung" */
+function guestName(idx){
+  if(idx <= 1) return '';
+  var co = String(D.company || '').trim(); if(co) return co + ' – Teammitglied ' + (idx-1);
+  return (String(first || '').trim().split(/\s+/)[0] || 'Gast') + ' – Begleitung' + (TL.length > 2 ? ' ' + (idx-1) : '');
+}
+TL = TL.map(function(t){ return Object.assign({}, t, { named: !!t.name, name: t.name || t.label || guestName(t.idx) }); });
 D.tickets = TL;
 var t1 = TL[0], no1 = t1.code.split('-').slice(1,3).join('-');
 var tk = '<div class="tk-stack'+(type==='vip'?' vip':'')+(TL.length>1?' more':'')+'"><div class="tk'+(type==='vip'?' vip':'')+'"><div class="tk-l"><div class="tk-k">Vending Summit 2027 · Ticket 1/'+TL.length+'</div><div class="tk-t">'+PK.name+'-Ticket</div>'
@@ -453,10 +460,13 @@ var tk = '<div class="tk-stack'+(type==='vip'?' vip':'')+(TL.length>1?' more':''
   + '<div class="tk-f"><span>Datum<b>12.06.2027</b></span><span>Einlass<b>ab 8:30 Uhr</b></span><span>Ticket-Nr.<b>'+no1+'</b></span></div></div>'
   + '<div class="tk-r">'+qrSvg(t1.code)+'<small>EINLASS-CODE</small></div></div></div>';
 if(TL.length > 1){
-  var others = TL.slice(1), named = others.filter(function(t){ return t.name; });
-  var av = others.slice(0,3).map(function(t){ var p = (t.name||'').trim().split(/\s+/); return '<i>'+esc(t.name ? (p[0][0] + (p.length>1 ? p[p.length-1][0] : '')).toUpperCase() : '?')+'</i>'; }).join('') + (others.length>3 ? '<i class="n">+'+(others.length-3)+'</i>' : '');
+  var others = TL.slice(1), allGuest = others.every(function(t){ return !t.named; });
+  /* alle ohne Namen: "Automaten GmbH – Teammitglied 1–3", sonst die ersten zwei Namen */
+  var who = allGuest && others.length > 1 ? others[0].name.replace(/ \d+$/, '') + ' 1–' + others.length
+    : others.slice(0,2).map(function(t){ return t.name; }).join(', ') + (others.length>2 ? ' und '+(others.length-2)+' weitere' : '');
+  var av = others.slice(0,3).map(function(t){ var p = t.name.replace(/–/g,' ').trim().split(/\s+/); return '<i>'+esc((p[0][0] + (p.length>1 ? p[p.length-1][0] : '')).toUpperCase())+'</i>'; }).join('') + (others.length>3 ? '<i class="n">+'+(others.length-3)+'</i>' : '');
   tk += '<div class="tk-more"><span class="av">'+av+'</span><div><b>+ '+others.length+' weitere'+(others.length===1?'s Ticket':' Tickets')+', alle mit eigenem QR-Code</b>'
-    + '<span>Alle '+TL.length+' Tickets sind per E-Mail an <em>'+esc(email)+'</em> unterwegs und im PDF enthalten'+(named.length < others.length ? ' · '+(others.length-named.length)+' Name'+(others.length-named.length===1?'':'n')+' noch offen' : '')+'.</span></div></div>';
+    + '<span>'+esc(who)+' · alle im PDF und per E-Mail an <em>'+esc(email)+'</em>.</span></div></div>';
 }
 document.querySelector('[data-tickets]').innerHTML = tk;
 var pl0 = document.querySelector('[data-print-l]'); if(pl0) pl0.lastChild.textContent = TL.length > 1 ? 'Alle '+TL.length+' Tickets als PDF' : 'Ticket als PDF';

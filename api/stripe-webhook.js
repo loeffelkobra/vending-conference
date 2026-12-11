@@ -11,7 +11,7 @@
 const { stripe, verifyWebhook, rawBody, send } = require('./_lib/stripe');
 const { loadSession, summarize } = require('./_lib/order');
 const { markUpsellFromSession } = require('./_lib/upsell');
-const { ticketsFor, syncOrder, ticketCode } = require('./_lib/tickets');
+const { ticketsFor, syncOrder, ticketCode, guestName } = require('./_lib/tickets');
 const { deliver } = require('./_lib/fulfill');
 const { markOriginal } = require('./_lib/upsell');
 
@@ -28,7 +28,7 @@ async function fulfillTickets(sid) {
     type: o.type, ticket: o.ticketName, qty: o.qty, hotel: o.hotel, rooms: o.rooms,
     attendees: [{ name: o.first + ' ' + o.last, mail: o.email }].concat(o.attendees),
     payment: o.payment, paid: o.paid, total: o.totals.total / 100, currency: 'EUR',
-    tickets: ticketsFor(o).map((t) => ({ idx: t.idx, name: t.name, code: t.code })),
+    tickets: ticketsFor(o).map((t) => ({ idx: t.idx, name: t.label, named: !!t.name, code: t.code })),
     invoice_url: o.invoice && o.invoice.url, ref: (s.metadata || {}).ref || '',
   });
   await stripe('POST', '/payment_intents/' + pi.id, { metadata: { fulfilled: '1' } });
@@ -39,7 +39,7 @@ async function fulfillUpsell(meta, amount, refId, setFlag) {
   await deliver({
     kind: 'upsell', order: meta.order, parent_session: meta.parent_session,
     type: meta.type, qty: n, total: amount / 100, currency: 'EUR', paid: true, ref: refId,
-    tickets: base ? Array.from({ length: n }, (_, i) => ({ idx: base + i + 1, code: ticketCode(meta.order, base + i + 1) })) : undefined,
+    tickets: base ? Array.from({ length: n }, (_, i) => ({ idx: base + i + 1, name: guestName(base + i + 1, { first: meta.first, company: meta.company, count: base + n }), named: false, code: ticketCode(meta.order, base + i + 1) })) : undefined,
   });
   await setFlag();
 }

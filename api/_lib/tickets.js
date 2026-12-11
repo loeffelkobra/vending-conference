@@ -23,13 +23,24 @@ function validCode(code) {
   return !!m && ticketCode(m[1], Number(m[2])) === m[0];
 }
 
+/* Ticket ohne eingetragenen Namen: auf Käufer bzw. Firma laufen lassen.
+   Mit Firma: "Firma A – Teammitglied 1", sonst "Max – Begleitung" (ab 2 Begleitungen nummeriert). */
+function guestName(idx, p) {
+  if (idx <= 1) return '';
+  const co = String((p && p.company) || '').trim();
+  if (co) return co + ' – Teammitglied ' + (idx - 1);
+  const fn = String((p && p.first) || '').trim().split(/\s+/)[0] || 'Gast';
+  return fn + ' – Begleitung' + ((p && p.count) > 2 ? ' ' + (idx - 1) : '');
+}
+
 /* Alle Tickets einer Bestellung (inkl. Nachkauf) aus der aufbereiteten Bestellung */
 function ticketsFor(o) {
   const list = [{ idx: 1, name: (o.first + ' ' + o.last).trim(), email: o.email, is_upsell: false }];
   (o.attendees || []).forEach((a, i) => list.push({ idx: i + 2, name: a.name || '', email: a.mail || '', is_upsell: false }));
   const up = o.upsell && (o.upsell.status === 'paid' || o.upsell.status === 'pending') ? o.upsell.qty : 0;
   for (let i = 0; i < up; i++) list.push({ idx: o.qty + i + 1, name: '', email: '', is_upsell: true });
-  return list.map((t) => Object.assign(t, { code: ticketCode(o.order, t.idx) }));
+  const p = { first: o.first, company: o.company, count: list.length };
+  return list.map((t) => Object.assign(t, { code: ticketCode(o.order, t.idx), label: t.name || guestName(t.idx, p) }));
 }
 
 /* Bestellung + Tickets in Supabase schreiben (idempotent). Fehler hier dürfen den Kauf nie blockieren. */
@@ -54,4 +65,4 @@ async function syncOrder(o, s) {
   return true;
 }
 
-module.exports = { ticketCode, validCode, ticketsFor, syncOrder };
+module.exports = { ticketCode, validCode, ticketsFor, syncOrder, guestName };

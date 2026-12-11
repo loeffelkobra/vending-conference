@@ -13,7 +13,7 @@
 const { stripe, configured, jsonBody, send, siteUrl } = require('./_lib/stripe');
 const P = require('./_lib/pricing');
 const { validSid, loadSession, reusablePm, isTransfer, summarize } = require('./_lib/order');
-const { ticketCode, syncOrder } = require('./_lib/tickets');
+const { ticketCode, syncOrder, guestName } = require('./_lib/tickets');
 const { deliver } = require('./_lib/fulfill');
 const { markOriginal } = require('./_lib/upsell');
 
@@ -47,7 +47,8 @@ module.exports = async function handler(req, res) {
   const uq = P.upsellQuote(m.type, m.qty, b.qty);
   const order = m.order || s.client_reference_id;
   const desc = P.EVENT.name + ' · ' + uq.ticketName + '-Ticket · Nachkauf −' + Math.round(P.UPSELL_DISCOUNT * 100) + ' %';
-  const meta = { order, event: 'vs27', kind: 'upsell', parent_session: sid, type: uq.type, qty: String(uq.n), orig_qty: String(m.qty || 1) };
+  const meta = { order, event: 'vs27', kind: 'upsell', parent_session: sid, type: uq.type, qty: String(uq.n), orig_qty: String(m.qty || 1), first: m.first || '' };
+  if (m.company) meta.company = m.company;
   const key = 'up_' + sid + '_' + uq.n;
   const tax19 = await P.taxRate(P.VAT_TICKET);
 
@@ -87,7 +88,7 @@ module.exports = async function handler(req, res) {
       const origQty = Number(m.qty || 1);
       await deliver({
         kind: 'upsell', order, parent_session: sid, type: uq.type, qty: uq.n, total: total / 100, currency: 'EUR', paid: false, payment: 'Überweisung',
-        transfer: o.transfer, tickets: Array.from({ length: uq.n }, (_, i) => ({ idx: origQty + i + 1, code: ticketCode(order, origQty + i + 1) })),
+        transfer: o.transfer, tickets: Array.from({ length: uq.n }, (_, i) => ({ idx: origQty + i + 1, name: guestName(origQty + i + 1, { first: m.first, company: m.company, count: origQty + uq.n }), named: false, code: ticketCode(order, origQty + i + 1) })),
         invoice_url: fin.hosted_invoice_url || '', ref: inv.id,
       }).then(() => stripe('POST', '/invoices/' + inv.id, { metadata: { fulfilled: '1' } })).catch((e) => console.error('[upsell] fulfill', e.message));
       return send(res, 200, { status: 'pending', qty: uq.n, total, redirect: thanks });
