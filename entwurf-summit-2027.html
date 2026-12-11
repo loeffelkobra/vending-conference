@@ -553,12 +553,15 @@ a{color:inherit;text-decoration:none}
 .ex2-top .x-lead{max-width:520px;margin-top:0}
 .ex2-grid{margin-top:40px;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:stretch}
 .ex2-left{display:flex;flex-direction:column}
-.ex2-mosaic{flex:1;min-height:420px;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
-.ex2-mosaic figure{position:relative;margin:0;overflow:hidden;border-radius:20px;background:#1a1716}
+.ex2-mosaic{flex:1;min-height:560px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:10px;
+  grid-template-areas:"a b c" "a d c" "e e f"}
+.ex2-mosaic .fa{grid-area:a}.ex2-mosaic .fb{grid-area:b}.ex2-mosaic .fc{grid-area:c}.ex2-mosaic .fd{grid-area:d}.ex2-mosaic .fe{grid-area:e}.ex2-mosaic .ff{grid-area:f}
+.ex2-mosaic .fe img{object-position:60% 35%}
+.ex2-mosaic figure{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#1a1716}
 .ex2-mosaic figure.big{grid-row:span 2}
 .ex2-mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .ex2-mosaic figure:hover img{transform:scale(1.05)}
-.ex2-mosaic figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);background:linear-gradient(180deg,transparent 60%,rgba(8,7,10,.55))}
+.ex2-mosaic figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .ex2-mosaic figcaption{position:absolute;left:14px;bottom:12px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff}
 .ex2-stats{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr)}
 .ex2-stats div{padding:4px 22px}
@@ -614,8 +617,7 @@ a{color:inherit;text-decoration:none}
   .ex2{padding:32px 18px 0;border-radius:26px}
   .ex2-logos{margin:30px -18px 0}
   .ex2-top .x-h2{font-size:clamp(26px,8vw,40px)}
-  .ex2-mosaic{min-height:0;flex:none;grid-template-rows:170px 130px;grid-template-columns:1fr 1fr}
-  .ex2-mosaic figure.big{grid-column:span 2;grid-row:auto}
+  .ex2-mosaic{min-height:0;flex:none;grid-template-columns:1fr 1fr;grid-template-rows:170px 120px 120px 150px;grid-template-areas:"a a" "b c" "d f" "e e"}
   .ex2-stats b{font-size:24px}.ex2-stats div{padding:2px 12px}.ex2-stats span{font-size:12px}
   .ex-form{padding:22px 18px}
   .ex-f .two{grid-template-columns:1fr}
@@ -874,9 +876,12 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
       <div class="ex2-grid">
         <div class="ex2-left">
           <div class="ex2-mosaic">
-            <figure class="big"><img src="/img/entwurf/aussteller-senvend.webp" alt="Messestand von Senvend" loading="lazy"><figcaption>Senvend</figcaption></figure>
-            <figure><img src="/img/entwurf/aussteller-snaxpress.webp" alt="Messestand von Snaxpress24" loading="lazy"><figcaption>Snaxpress24</figcaption></figure>
-            <figure><img src="/img/entwurf/aussteller-backbox.webp" alt="Messestand der BackBox" loading="lazy"><figcaption>BackBox</figcaption></figure>
+            <figure class="fa"><img src="/img/entwurf/aussteller-senvend.webp" alt="Beratung an einem Messestand" loading="lazy"></figure>
+            <figure class="fb"><img src="/img/entwurf/aussteller-snaxpress.webp" alt="Gespräch an einem Messestand" loading="lazy"></figure>
+            <figure class="fc"><img src="/img/entwurf/aussteller-backbox.webp" alt="Besucherinnen an einem Messestand" loading="lazy"></figure>
+            <figure class="fd"><img src="/img/entwurf/aussteller-snackfinder.webp" alt="Gespräch an einem Messestand" loading="lazy"></figure>
+            <figure class="fe"><img src="/img/entwurf/aussteller-kms.webp" alt="Aussteller vor seinem Stand mit Flipperautomat" loading="lazy"></figure>
+            <figure class="ff"><img src="/img/entwurf/aussteller-vapes.webp" alt="Zwei Ausstellerinnen am Messestand" loading="lazy"></figure>
           </div>
           <div class="ex2-stats">
             <div><b>250+</b><span>Teilnehmer 2026</span></div>
