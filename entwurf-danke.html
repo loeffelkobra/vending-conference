@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<title>Du bist dabei! · Vending Summit 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111113;--ink2:#3B3B40;--muted:#6E6E76;--line:#E4E4E8;--bg:#F6F6F8;--orange:#FF6200;--orange-dk:#E04500;--orange-soft:#FFF1E6;--green:#127A3A;--green-soft:#E8F6EE;
+  --gold:#B8862D;--sans:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--display:'Archivo','Geist',Helvetica,Arial,sans-serif;
+  --silver:linear-gradient(180deg,#FFFFFF 0%,#F3F4F7 30%,#C3C8D0 52%,#EEF0F3 70%,#9AA0A9 100%);--amber:linear-gradient(180deg,#FFE1C2 0%,#FFA45C 38%,#FF6200 68%,#C93C00 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#08070A;color:#fff;padding:26px 0 150px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 60% at 50% 0%,rgba(255,98,0,.38),rgba(255,98,0,0) 70%),radial-gradient(40% 40% at 50% 60%,rgba(255,255,255,.05),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background-image:linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(60% 60% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(60% 60% at 50% 30%,#000,transparent 75%)}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto;padding:0 24px}
+.top img{width:140px;height:auto}
+.top a.b{padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);text-decoration:none}
+.check{margin:46px auto 0;position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FF8A3D,#FF6200);box-shadow:0 0 0 10px rgba(255,98,0,.14),0 20px 50px -10px rgba(255,98,0,.8);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.check svg{width:40px;height:40px}
+.check svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .35s ease-out forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pill{margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#2BD46B;box-shadow:0 0 0 4px rgba(43,212,107,.2)}
+h1{margin-top:18px;font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(42px,7.6vw,96px);line-height:.9;letter-spacing:-.04em}
+h1 span{display:block}
+.sv{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.am{background:var(--amber);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 26px rgba(255,98,0,.45))}
+.lead{margin:18px auto 0;max-width:560px;font-size:17px;color:rgba(255,255,255,.72)}
+.lead b{color:#fff}
+.chips{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.cd{margin-top:22px;display:inline-flex;gap:8px}
+.cd div{min-width:72px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.cd b{display:block;font-family:var(--display);font-weight:900;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#confetti{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+/* Karten */
+.main{margin-top:-110px;position:relative;z-index:2}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 2px rgba(17,17,19,.04),0 24px 50px -32px rgba(17,17,19,.35)}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.sec-h h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sec-h small{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--green-soft);color:var(--green)}
+
+/* Tickets */
+.tks{padding:18px;display:grid;gap:14px}
+.tk{position:relative;display:grid;grid-template-columns:1fr 130px;border-radius:18px;overflow:hidden;color:#fff;
+  background:radial-gradient(80% 120% at 0% 0%,rgba(255,122,31,.5),rgba(255,98,0,0) 55%),linear-gradient(135deg,#1C1612,#0E0B09 60%,#1A120D)}
+.tk.vip{background:radial-gradient(80% 120% at 0% 0%,rgba(216,169,75,.5),rgba(216,169,75,0) 55%),linear-gradient(135deg,#1E1810,#0E0B09 60%,#1C150C)}
+.tk::before,.tk::after{content:"";position:absolute;right:120px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tk::before{top:-10px}.tk::after{bottom:-10px}
+.tk-l{padding:18px 20px}
+.tk-k{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tk-t{margin-top:6px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:22px;line-height:1;letter-spacing:-.02em}
+.tk-n{margin-top:12px;font-size:15px;font-weight:700}
+.tk-n small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.6)}
+.tk-f{margin-top:12px;display:flex;flex-wrap:wrap;gap:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.tk-f b{display:block;margin-top:2px;font-size:13px;letter-spacing:0;text-transform:none;color:#fff}
+.tk-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;border-left:2px dashed rgba(255,255,255,.2)}
+.qr{width:96px;height:96px;padding:6px;border-radius:10px;background:#fff;fill:#111}
+.tk-r small{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.7)}
+.tk-empty .tk-n{color:rgba(255,255,255,.75)}
+.tk-empty .tk-n a{color:#FFB06B}
+.tk-act{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+.btn2{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn2:hover{border-color:#BDBDC5}
+.btn2 svg{width:17px;height:17px}
+.btn2.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Gewinnspiel */
+.win{margin-top:18px;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:22px 24px;border-radius:22px;color:#fff;
+  background:radial-gradient(60% 120% at 0% 50%,rgba(255,98,0,.45),rgba(255,98,0,0) 70%),linear-gradient(135deg,#1A120D,#0C0A0C);box-shadow:0 24px 50px -30px rgba(255,98,0,.6)}
+.win .num{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:64px;line-height:.85;letter-spacing:-.04em;background:var(--amber);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.win h3{font-size:18px;font-weight:700}
+.win p{margin-top:4px;font-size:14px;color:rgba(255,255,255,.72)}
+.win img{height:92px;width:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+
+/* Bestellung */
+.ord{padding:8px 22px 20px}
+.ord dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14px;padding-top:12px}
+.ord dt{color:var(--muted)}
+.ord dd{text-align:right;font-weight:600}
+.lines{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines .tot{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-weight:700;font-size:16px}
+.lines .tot b{font-size:20px}
+.mail{margin-top:16px;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--orange-soft);font-size:13px;color:#5A2A00}
+.mail svg{flex:none;width:18px;height:18px;color:var(--orange-dk);margin-top:1px}
+
+/* Nächste Schritte */
+.next{margin-top:18px}
+.next-l{padding:6px 22px 18px;display:grid}
+.st{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.st .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--orange-soft);color:var(--orange-dk)}
+.st .ic svg{width:20px;height:20px}
+.st h3{font-size:15px;font-weight:700}
+.st p{font-size:13.5px;color:var(--muted)}
+.st .ok{color:var(--green);background:var(--green-soft)}
+
+/* Kontakt */
+.ask{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;padding:20px 22px}
+.ask .bs{grid-column:1/-1}
+.ask .bs .btn2{flex:1;justify-content:center}
+.ask img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px var(--orange)}
+.ask h3{font-size:16px;font-weight:700}
+.ask p{font-size:13.5px;color:var(--muted)}
+.ask .bs{display:flex;gap:8px;flex-wrap:wrap}
+.wa{background:#25D366;border-color:#25D366;color:#06230F}
+.wa svg{fill:#06230F}
+
+.foot{margin-top:40px;padding:30px 24px 40px;text-align:center;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--muted);margin:0 8px}
+.draft{position:fixed;left:12px;bottom:12px;z-index:70;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#FFD400;color:#111}
+
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  .top{padding:0 16px}.top img{width:116px}
+  .hero{padding-bottom:130px}
+  .lead{font-size:15.5px;padding:0 6px}
+  .cd div{min-width:64px}
+  .tk{grid-template-columns:1fr 104px}
+  .tk::before,.tk::after{right:94px}
+  .tk-l{padding:16px}
+  .tk-t{font-size:18px}
+  .qr{width:78px;height:78px}
+  .win{grid-template-columns:auto 1fr;padding:20px}
+  .win img{display:none}
+  .win .num{font-size:52px}
+  .st{grid-template-columns:40px 1fr}
+  .st > a,.st > button{grid-column:2}
+  .ask{grid-template-columns:auto 1fr}.ask .bs{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important}.check svg path{stroke-dashoffset:0}}
+</style>
+</head><body>
+
+<header class="hero">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="top"><img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit"><a class="b" href="/entwurf-summit-2027">Zur Event-Seite</a></div>
+  <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <span class="pill"><i></i>Zahlung erfolgreich · Bestellung bestätigt</span>
+  <h1><span class="sv">Du bist dabei,</span><span class="am" data-name>Max!</span></h1>
+  <p class="lead" data-lead></p>
+  <div class="chips"><span>📅 Samstag, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span></div>
+  <div class="cd" data-cd aria-label="Countdown bis zum Event"><div><b data-d>–</b><span>Tage</span></div><div><b data-h>–</b><span>Std</span></div><div><b data-m>–</b><span>Min</span></div></div>
+</header>
+
+<main class="main wrap">
+  <div class="grid">
+    <div>
+      <section class="card">
+        <div class="sec-h"><div><h2>Deine Tickets</h2><small data-tk-sub></small></div><span class="tag">✓ Gültig</span></div>
+        <div class="tks" data-tickets></div>
+        <div class="tk-act">
+          <a class="btn2 dark" href="#" data-noop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Tickets als PDF</a>
+          <a class="btn2" href="#" data-noop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Zu Apple Wallet</a>
+          <a class="btn2" href="#" data-ics><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>In den Kalender</a>
+        </div>
+      </section>
+
+      <section class="win">
+        <span class="num" data-lose>2</span>
+        <div><h3 data-win-h>Ihr seid im Gewinnspiel!</h3><p>Am <b>12. Juni 2027 um 16:00 Uhr</b> verlosen wir live auf der Bühne zwei Automaten. Jedes Ticket ist automatisch dabei.</p></div>
+        <img src="/img/entwurf/gewinn-snackautomat.webp" alt="">
+      </section>
+
+      <section class="card next">
+        <div class="sec-h"><h2>So geht es weiter</h2></div>
+        <div class="next-l" data-steps></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="card">
+        <div class="sec-h"><h2>Deine Bestellung</h2><span class="tag">Bezahlt</span></div>
+        <div class="ord">
+          <dl>
+            <dt>Bestellnummer</dt><dd data-order></dd>
+            <dt>Name</dt><dd data-fullname></dd>
+            <dt>E-Mail</dt><dd data-email style="word-break:break-all"></dd>
+            <dt>Zahlung</dt><dd data-pay></dd>
+          </dl>
+          <div class="lines" data-lines></div>
+          <div class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg><span>Tickets und Rechnung sind per E-Mail unterwegs. Nichts angekommen? Bitte kurz im Spam-Ordner nachsehen.</span></div>
+        </div>
+      </section>
+
+      <section class="card ask">
+        <img src="/img/entwurf/jonas.webp" width="320" height="320" alt="Jonas Wieck">
+        <div><h3>Fragen? Jonas hilft dir.</h3><p>Veranstalter &amp; Ansprechpartner</p></div>
+        <div class="bs">
+          <a class="btn2 wa" href="https://wa.me/4915227872000?text=Hallo%20Jonas%2C%20ich%20habe%20eine%20Frage%20zu%20meiner%20Bestellung%20f%C3%BCr%20den%20Vending%20Summit%202027." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .8-.3 1.5Z"/></svg>WhatsApp</a>
+          <a class="btn2" href="mailto:service@spaetimat.com">E-Mail</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">© 2026 SpätiMat GmbH <a href="https://www.spaetimat.com/privacy-policy">Impressum</a><a href="https://www.spaetimat.com/datenschutz">Datenschutz</a><a href="https://www.spaetimat.com/agb">AGB</a></footer>
+<div class="draft">Entwurf</div>
+
+<script>
+(function(){
+var q = new URLSearchParams(location.search);
+var g = function(k, d){ var v = q.get(k); return v === null || v === '' ? d : v; };
+var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var eur = function(n){ return Number(n).toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
+var first = g('name','Max'), last = g('last','Mustermann'), email = g('email','max@beispiel.de');
+var type = g('type','basic') === 'vip' ? 'vip' : 'basic', qty = Math.max(1, Math.min(20, parseInt(g('qty','2'),10) || 1));
+var hotel = g('hotel','1') === '1', rooms = Math.max(1, parseInt(g('rooms', String(Math.ceil(qty/2))),10) || 1);
+var order = g('order','VS27-10482'), pay = g('pay','Kreditkarte');
+var att = []; for(var i=2;i<=qty;i++) att.push(g('att'+i,''));
+var PK = {basic:{name:'Basic',packs:[[1,89],[2,149],[4,249]]}, vip:{name:'VIP',packs:[[1,499],[2,849],[4,1399]]}}[type];
+var per = (qty>=4?PK.packs[2][1]/4:qty>=2?PK.packs[1][1]/2:PK.packs[0][1]);
+var tnet = Math.round(per*qty*100)/100, hnet = hotel ? rooms*160 : 0;
+var vat = Math.round(tnet*0.19*100)/100, vatH = Math.round(hnet*0.07*100)/100, total = Math.round((tnet+vat+hnet+vatH)*100)/100;
+var label = qty===1?'Einzelticket':qty===2?'Duo':qty===4?'Team':qty+' Personen';
+
+document.querySelector('[data-name]').textContent = first + '!';
+document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + (qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist') + ' gesichert und gerade per E-Mail an <b>'+esc(email)+'</b> unterwegs.';
+document.querySelector('[data-order]').textContent = order;
+document.querySelector('[data-fullname]').textContent = first + ' ' + last;
+document.querySelector('[data-email]').textContent = email;
+document.querySelector('[data-pay]').textContent = pay;
+document.querySelector('[data-tk-sub]').textContent = PK.name + '-Ticket · ' + label + ' · QR-Code beim Einlass zeigen';
+document.querySelector('[data-lose]').textContent = qty;
+document.querySelector('[data-win-h]').textContent = qty===1 ? 'Du bist im Gewinnspiel!' : 'Ihr seid mit '+qty+' Losen im Gewinnspiel!';
+
+/* Deko-QR (echter QR-Code kommt später aus dem Ticketsystem) */
+function qr(seed){ var s = seed, rnd = function(){ s = (s*9301+49297)%233280; return s/233280; }, n = 21, out = '';
+  for(var y=0;y<n;y++) for(var x=0;x<n;x++){ var f=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7), on;
+    if(f){ var fx=x<7?x:x-(n-7), fy=y<7?y:y-(n-7); on = fx===0||fx===6||fy===0||fy===6||(fx>=2&&fx<=4&&fy>=2&&fy<=4); } else on = rnd()<.48;
+    if(on) out += '<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'; }
+  return '<svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">'+out+'</svg>'; }
+var tk = '';
+for(var k=1;k<=qty;k++){
+  var nm = k===1 ? first+' '+last : att[k-2], no = order.replace(/\D/g,'').slice(-5) + '-' + ('0'+k).slice(-2);
+  tk += '<div class="tk'+(type==='vip'?' vip':'')+(nm?'':' tk-empty')+'"><div class="tk-l"><div class="tk-k">Vending Summit 2027 · Ticket '+k+'/'+qty+'</div><div class="tk-t">'+PK.name+'-Ticket</div>'
+    + '<div class="tk-n">'+(nm ? esc(nm) : 'Name noch offen <small><a href="#" data-noop>Teilnehmer jetzt eintragen →</a></small>')+'</div>'
+    + '<div class="tk-f"><span>Datum<b>12.06.2027</b></span><span>Einlass<b>ab 8:30 Uhr</b></span><span>Ticket-Nr.<b>'+no+'</b></span></div></div>'
+    + '<div class="tk-r">'+qr(1000+k*97)+'<small>EINLASS-CODE</small></div></div>';
+}
+document.querySelector('[data-tickets]').innerHTML = tk;
+
+var lines = '<div><span>'+PK.name+'-Ticket · '+label+'</span><span>'+eur(tnet)+'</span></div>'
+  + (hotel ? '<div><span>Hotel Deutscher Kaiser · '+rooms+' DZ</span><span>'+eur(hnet)+'</span></div>' : '')
+  + '<div><span>MwSt. 19 %</span><span>'+eur(vat)+'</span></div>' + (hotel ? '<div><span>MwSt. 7 %</span><span>'+eur(vatH)+'</span></div>' : '')
+  + '<div class="tot"><span>Bezahlt</span><b>'+eur(total)+'</b></div>';
+document.querySelector('[data-lines]').innerHTML = lines;
+
+var I = {
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/>',
+  bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'
+};
+function st(ic, h, p, act, ok){ return '<div class="st"><span class="ic'+(ok?' ok':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[ic]+'</svg></span><div><h3>'+h+'</h3><p>'+p+'</p></div>'+(act||'')+'</div>'; }
+var steps = st('cal','Termin im Kalender speichern','Samstag, 12. Juni 2027, Einlass ab 8:30 Uhr in Düpow.','<a class="btn2" href="#" data-ics>Speichern</a>');
+if(hotel) steps += st('bed','Übernachtung ist gebucht','Hotel Deutscher Kaiser, Perleberg · '+rooms+' Doppelzimmer · Nacht vom 12. auf 13. Juni. Die Buchungsbestätigung kommt separat.','',true);
+if(att.some(function(a){ return !a; })) steps += st('users','Namen der Teilnehmer ergänzen','Damit jedes Ticket auf die richtige Person läuft. Geht auch später noch.','<a class="btn2" href="#" data-noop>Eintragen</a>');
+steps += st('pin','Anreise planen','Dorfstraße 80/81, 19348 Düpow · Parkplätze direkt vor Ort · Abholung ab Bahnhof Perleberg auf Anfrage.','<a class="btn2" href="https://www.google.com/maps/search/Dorfstra%C3%9Fe+80,+19348+D%C3%BCpow" target="_blank" rel="noopener">Route</a>');
+document.querySelector('[data-steps]').innerHTML = steps;
+
+/* Kalender-Datei */
+var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpaetiMat//Vending Summit//DE','BEGIN:VEVENT','UID:vs27-'+order+'@summit.spaetimat.com','DTSTAMP:20261201T000000Z',
+  'DTSTART;TZID=Europe/Berlin:20270612T083000','DTEND;TZID=Europe/Berlin:20270612T183000','SUMMARY:Vending Summit 2027','LOCATION:Dorfstraße 80/81\\, 19348 Düpow','DESCRIPTION:Dein Ticket hast du per E-Mail bekommen.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+document.querySelectorAll('[data-ics]').forEach(function(a){ a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'vending-summit-2027.ics'; });
+document.querySelectorAll('[data-noop]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); alert('Entwurf: Funktion folgt mit dem Ticketsystem.'); }); });
+
+/* Countdown */
+var target = new Date('2027-06-12T08:30:00+02:00').getTime(), pad = function(n){ return (n<10?'0':'')+n; };
+function tick(){ var s = Math.max(0, Math.floor((target-Date.now())/1000));
+  document.querySelector('[data-d]').textContent = Math.floor(s/86400); document.querySelector('[data-h]').textContent = pad(Math.floor(s%86400/3600)); document.querySelector('[data-m]').textContent = pad(Math.floor(s%3600/60)); }
+tick(); setInterval(tick, 15000);
+
+/* Konfetti einmal beim Laden */
+var cv = document.getElementById('confetti');
+if(cv && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var ctx = cv.getContext('2d'), W, H, P = [], C = ['#FF6200','#FFA45C','#FFE1C2','#ffffff','#F0D08A'];
+  function rs(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; } rs(); addEventListener('resize', rs);
+  for(var i=0;i<140;i++) P.push({x:W/2+(Math.random()-.5)*120, y:H*.22, vx:(Math.random()-.5)*12, vy:-Math.random()*11-3, r:Math.random()*6+3, c:C[i%C.length], a:Math.random()*6, va:(Math.random()-.5)*.3});
+  var t0 = performance.now();
+  (function f(t){ ctx.clearRect(0,0,W,H); var alive = t - t0 < 4200;
+    P.forEach(function(p){ p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, 1-(t-t0)/4200); ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore(); });
+    if(alive) requestAnimationFrame(f); else ctx.clearRect(0,0,W,H); })(t0);
+}
+})();
+</script>
+</body></html>

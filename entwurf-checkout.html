@@ -430,7 +430,15 @@ form.addEventListener('submit', function(e){
     var bad = el.type==='checkbox' ? !el.checked : !el.value.trim() || (el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));
     var wrap = el.closest('.fl'); if(wrap) wrap.classList.toggle('err', bad); if(bad && ok){ el.focus(); ok = false; }
   });
-  if(ok) document.getElementById('modal').classList.add('on');
+  if(!ok) return;
+  /* Entwurf: statt Stripe direkt zur Danke-Seite mit den eingegebenen Daten */
+  var c = cur(), f = form.elements, u = new URLSearchParams();
+  var payLabel = {card:'Kreditkarte', apple:'Apple Pay', google:'Google Pay', paypal:'PayPal', klarna:'Klarna', transfer:'Überweisung'}[(form.querySelector('input[name=pay]:checked')||{}).value] || 'Kreditkarte';
+  u.set('name', f.first.value.trim()); u.set('last', f.last.value.trim()); u.set('email', f.email.value.trim());
+  u.set('type', c.t); u.set('qty', c.qty); u.set('hotel', hotelOn() ? '1' : '0'); u.set('rooms', rooms); u.set('pay', payLabel);
+  u.set('order', 'VS27-' + String(Date.now()).slice(-5));
+  for(var i=2;i<=c.qty;i++){ var a = form.querySelector('input[name=att'+i+']'); if(a && a.value.trim()) u.set('att'+i, a.value.trim()); }
+  location.href = '/entwurf-danke?' + u.toString();
 });
 document.querySelector('[data-close]').addEventListener('click', function(){ document.getElementById('modal').classList.remove('on'); });
 update();
