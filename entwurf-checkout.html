@@ -25,7 +25,8 @@ img{display:block;max-width:100%}
 
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand a.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:20px;letter-spacing:-.02em}
-.brand a.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-style:normal;font-size:12px}
+.brand a.logo img{height:36px;width:auto}
+.brand a.logo span{padding-left:12px;border-left:2px solid var(--line2);font-size:20px}
 .brand a.logo span{color:var(--orange)}
 .secure{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
 .secure svg{width:14px;height:14px}
@@ -62,17 +63,53 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 
 /* Schritt 2: Paket */
 .packs{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pack .box{flex-direction:column;align-items:flex-start;gap:2px;padding:16px;height:100%}
+.packs{padding-top:12px}
+.pack .box{position:relative;flex-direction:column;align-items:flex-start;gap:0;padding:18px 16px 16px;height:100%}
+.pack.best .box{border-color:var(--orange);background:linear-gradient(180deg,#FFF6EE,#fff 60%)}
+.pack.best input:checked + .box{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 14px 30px -18px rgba(255,98,0,.6)}
+.pack .badge{position:absolute;left:50%;top:-12px;transform:translateX(-50%);white-space:nowrap;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(135deg,#FF8A3D,#FF6200);color:#fff;box-shadow:0 6px 14px -6px rgba(255,98,0,.7)}
 .pack .row1{display:flex;align-items:center;justify-content:space-between;width:100%}
-.pack .n{font-weight:700;font-size:16px}
-.pack .people{display:flex;gap:3px;margin-top:8px}
-.pack .people i{width:16px;height:16px;border-radius:50%;background:#D9D9DE;position:relative}
-.pack .people i::after{content:"";position:absolute;left:4px;top:3px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
-.opt input:checked + .box .people i{background:var(--orange)}
-.pack .pr{margin-top:10px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.02em;line-height:1}
+.pack .n{font-weight:700;font-size:17px}
+.pack .who{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pack .avs{display:flex}
+.pack .avs i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ECECF0;border:2px solid #fff;color:#9A9AA3;margin-left:-9px;transition:background .2s,color .2s}
+.pack .avs i:first-child{margin-left:0}
+.pack .avs svg{width:16px;height:16px}
+.opt input:checked + .box .avs i{background:var(--ink);color:#fff}
+.pack.best input:checked + .box .avs i{background:var(--orange)}
+.pack .s{font-size:13px;color:var(--muted);font-weight:600}
+.pack .pr{margin-top:14px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.02em;line-height:1}
 .pack .pp{font-size:12.5px;color:var(--muted)}
 .save{margin-top:8px;display:inline-block;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;background:var(--green-soft);color:var(--green)}
 .save.none{background:transparent;color:transparent;user-select:none}
+
+
+/* Upsell Übernachtung */
+.up{margin-top:14px;border:1.5px solid var(--line2);border-radius:16px;overflow:hidden;background:#fff;transition:border-color .15s,box-shadow .15s}
+.up.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.up-main{display:grid;grid-template-columns:132px 1fr auto;gap:16px;align-items:center;padding:12px 16px 12px 12px;cursor:pointer}
+.up-main input{position:absolute;opacity:0;pointer-events:none}
+.up-main img{width:132px;height:100px;object-fit:cover;border-radius:10px}
+.up-k{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--orange-soft);color:var(--orange-dk)}
+.up-t{display:block;margin-top:6px;font-weight:700;font-size:16px}
+.up-d{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.up-p{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.up-p b{font-size:16px;color:var(--ink)}
+.up-btn{flex:none;padding:10px 14px;border-radius:10px;border:1.5px solid var(--ink);font-size:14px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
+.up.on .up-btn{background:var(--ink);color:#fff}
+.up-main input:focus-visible ~ .up-btn{outline:2px solid var(--orange);outline-offset:2px}
+.up-rooms{display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:#F7F7F9;font-size:14px}
+.up.on .up-rooms{display:flex}
+.step{display:flex;align-items:center;border:1px solid var(--line2);border-radius:10px;background:#fff;overflow:hidden}
+.step button{width:38px;height:36px;border:0;background:#fff;font:inherit;font-size:18px;font-weight:600;color:var(--ink);cursor:pointer}
+.step button:disabled{color:#C4C4CA;cursor:default}
+.step output{min-width:34px;text-align:center;font-weight:700}
+@media(max-width:560px){
+  .up-main{grid-template-columns:88px 1fr}
+  .up-main img{width:88px;height:88px}
+  .up-btn{grid-column:1/-1;text-align:center}
+}
 
 /* Formulare */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -93,9 +130,15 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .pay{margin-top:14px;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
 .pay .opt .box{border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
 .pay .opt:last-child .box{border-bottom:0}
-.pay .opt input:checked + .box{background:#F7F7F9;box-shadow:none}
+.pay .opt input:checked + .box{background:#FFF6EE;box-shadow:inset 3px 0 0 var(--orange);border-color:var(--line)}
 .pay .logos{margin-left:auto;display:flex;gap:5px}
-.pay .logos b{padding:3px 6px;border-radius:5px;border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.pay .logos img{display:block;width:auto}
+.pay .box{gap:14px;padding:16px}
+.pm{display:flex;flex-direction:column;min-width:0}
+.pm .t{font-weight:700;font-size:15px}
+.pm .s{font-size:12.5px;color:var(--muted)}
+.pay .logos{align-items:center;gap:8px}
+@media(max-width:560px){.pay .logos img:nth-child(n+2){display:none}}
 .card{display:none;padding:14px 16px 16px;background:#F7F7F9;border-bottom:1px solid var(--line)}
 .card.on{display:grid;gap:10px}
 .stripe-note{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
@@ -157,9 +200,11 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
   .secure{display:none}
   .seg{grid-template-columns:1fr}
   .packs{grid-template-columns:1fr}
+  .packs{gap:16px}
   .pack .box{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
-  .pack .row1{grid-column:1/-1}
-  .pack .people{grid-column:1/-1}
+  .pack .row1,.pack .who{grid-column:1/-1}
+  .pack .save{justify-self:start}
+  .pack .save.none{display:none}
   .grid2{grid-template-columns:1fr}
   .opt .p{font-size:14px}
 }
@@ -168,7 +213,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 <div class="page">
   <main class="main">
     <div class="brand">
-      <a class="logo" href="/entwurf-summit-2027"><i>VS</i>Vending Summit <span>2027</span></a>
+      <a class="logo" href="/entwurf-summit-2027" aria-label="Vending Summit 2027"><img src="/img/entwurf/vs-logo-black.png" width="400" height="95" alt="Vending Summit"><span>2027</span></a>
       <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sicherer Checkout</span>
     </div>
     <div class="crumbs"><b>Tickets</b> › Daten › Zahlung</div>
@@ -187,7 +232,19 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
       <p class="hint">Mit mehreren zusammen kommen? Duo und Team sind günstiger.</p>
       <div class="packs" data-packs></div>
 
-      <h2><em>3</em>Deine Daten</h2>
+      <h2><em>3</em>Übernachtung dazubuchen?</h2>
+      <p class="hint">Optional: Schlaf direkt in Perleberg, nur 5 Minuten von der Eventhalle entfernt.</p>
+      <div class="up" data-up>
+        <label class="up-main">
+          <input type="checkbox" name="hotel">
+          <img src="/img/entwurf/hotel-deutscher-kaiser.webp" width="700" height="400" alt="Hotel Deutscher Kaiser in Perleberg">
+          <span><span class="up-k">Unsere Empfehlung</span><span class="up-t">Hotel Deutscher Kaiser</span><span class="up-d">1 Nacht · 12. auf 13. Juni 2027 · Perleberg</span><span class="up-p"><b>160 €</b> pro Zimmer</span></span>
+          <span class="up-btn" data-up-btn>+ Hinzufügen</span>
+        </label>
+        <div class="up-rooms"><span>Wie viele Zimmer?</span><span class="step"><button type="button" data-rm aria-label="Ein Zimmer weniger">−</button><output data-rooms>1</output><button type="button" data-rp aria-label="Ein Zimmer mehr">+</button></span></div>
+      </div>
+
+      <h2><em>4</em>Deine Daten</h2>
       <div class="fields">
         <label class="fl"><input name="email" type="email" placeholder=" " autocomplete="email" required><span>E-Mail-Adresse</span></label>
         <div class="grid2">
@@ -199,7 +256,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
       </div>
       <div data-att></div>
 
-      <h2><em>4</em>Rechnungsadresse</h2>
+      <h2><em>5</em>Rechnungsadresse</h2>
       <div class="fields">
         <label class="fl"><input name="street" placeholder=" " autocomplete="street-address" required><span>Straße und Hausnummer</span></label>
         <div class="grid2">
@@ -212,23 +269,15 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
         </div>
       </div>
 
-      <h2><em>5</em>Zahlung</h2>
-      <p class="hint">Alle Zahlungen sind verschlüsselt.</p>
+      <h2><em>6</em>Zahlungsart wählen</h2>
+      <p class="hint">Nach dem Klick wirst du zur sicheren Zahlungsseite weitergeleitet und schließt die Zahlung dort ab.</p>
       <div class="pay">
-        <label class="opt"><input type="radio" name="pay" value="card" checked><span class="box"><span class="radio"></span><span class="t">Kreditkarte</span><span class="logos"><b>VISA</b><b>MC</b><b>AMEX</b></span></span></label>
-        <div class="card on" data-card>
-          <label class="fl"><input placeholder=" " inputmode="numeric" autocomplete="cc-number"><span>Kartennummer</span></label>
-          <div class="grid2"><label class="fl"><input placeholder=" " autocomplete="cc-exp"><span>Ablaufdatum (MM/JJ)</span></label><label class="fl"><input placeholder=" " autocomplete="cc-csc"><span>Prüfnummer</span></label></div>
-          <span class="stripe-note">🔒 Abwicklung über Stripe. Kartendaten erreichen unseren Server nie.</span>
-        </div>
-        <label class="opt"><input type="radio" name="pay" value="paypal"><span class="box"><span class="radio"></span><span class="t">PayPal</span><span class="logos"><b>PayPal</b></span></span></label>
-        <label class="opt"><input type="radio" name="pay" value="klarna"><span class="box"><span class="radio"></span><span class="t">Klarna</span><span class="logos"><b>Klarna</b></span></span></label>
-        <label class="opt"><input type="radio" name="pay" value="sepa"><span class="box"><span class="radio"></span><span class="t">SEPA-Lastschrift</span><span class="logos"><b>SEPA</b></span></span></label>
+        <label class="opt"><input type="radio" name="pay" value="card" checked><span class="box"><span class="radio"></span><span class="pm"><span class="t">Kredit- oder Debitkarte</span><span class="s">Visa, Mastercard, American Express</span></span><span class="logos"><img src="/img/pay/visa.svg" alt="Visa" style="height:14px"><img src="/img/pay/mastercard.svg" alt="Mastercard" style="height:22px"><img src="/img/pay/amex.svg" alt="American Express" style="height:24px"></span></span></label><label class="opt"><input type="radio" name="pay" value="apple"><span class="box"><span class="radio"></span><span class="pm"><span class="t">Apple Pay</span><span class="s">Mit iPhone, iPad oder Mac bezahlen</span></span><span class="logos"><img src="/img/pay/apple-pay.svg" alt="Apple Pay" style="height:22px"></span></span></label><label class="opt"><input type="radio" name="pay" value="google"><span class="box"><span class="radio"></span><span class="pm"><span class="t">Google Pay</span><span class="s">Mit Android oder Chrome bezahlen</span></span><span class="logos"><img src="/img/pay/google-pay.svg" alt="Google Pay" style="height:22px"></span></span></label><label class="opt"><input type="radio" name="pay" value="paypal"><span class="box"><span class="radio"></span><span class="pm"><span class="t">PayPal</span><span class="s">Mit deinem PayPal-Konto bezahlen</span></span><span class="logos"><img src="/img/pay/paypal.svg" alt="PayPal" style="height:20px"></span></span></label><label class="opt"><input type="radio" name="pay" value="klarna"><span class="box"><span class="radio"></span><span class="pm"><span class="t">Klarna</span><span class="s">Später bezahlen oder in Raten</span></span><span class="logos"><img src="/img/pay/klarna.svg" alt="Klarna" style="height:24px"></span></span></label><label class="opt"><input type="radio" name="pay" value="transfer"><span class="box"><span class="radio"></span><span class="pm"><span class="t">Überweisung</span><span class="s">Bankdaten kommen per E-Mail</span></span><span class="logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:24px;height:24px;color:var(--ink2)"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span></span></label>
       </div>
 
       <label class="check"><input type="checkbox" name="agb" required><span>Ich akzeptiere die <a href="https://www.spaetimat.com/agb" target="_blank" rel="noopener">AGB</a> und habe die <a href="https://www.spaetimat.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
-      <button class="buy" type="submit"><span data-buy>Jetzt kaufen</span></button>
-      <p class="legal">Deine Tickets kommen direkt nach dem Kauf per E-Mail, mit QR-Code für den Einlass.</p>
+      <button class="buy" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-buy>Weiter zur Zahlung</span></button>
+      <p class="legal">Sichere Zahlung über Stripe. Deine Tickets kommen direkt nach dem Kauf per E-Mail, mit QR-Code für den Einlass.</p>
     </form>
     <div class="foot-links"><a href="https://www.spaetimat.com/privacy-policy">Impressum</a><a href="https://www.spaetimat.com/datenschutz">Datenschutz</a><a href="https://www.spaetimat.com/agb">AGB</a></div>
   </main>
@@ -236,12 +285,12 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
   <aside class="side"><div class="side-in" data-summary></div></aside>
 </div>
 
-<div class="modal" id="modal"><div><h3>Entwurf: noch keine Zahlung</h3><p>Der Checkout ist ein Design-Entwurf. Die Zahlung über Stripe wird im nächsten Schritt angebunden.</p><button type="button" data-close>Verstanden</button></div></div>
+<div class="modal" id="modal"><div><h3>Entwurf: Weiterleitung folgt</h3><p>Hier würdest du jetzt zur Stripe-Zahlungsseite der gewählten Zahlungsart weitergeleitet. Die Anbindung folgt im nächsten Schritt.</p><button type="button" data-close>Verstanden</button></div></div>
 <div class="draft">Entwurf</div>
 
 <script>
 (function(){
-var DATA = {"basic": {"name": "Basic", "img": "/img/ticket-basic-2027.webp", "single": 89, "packs": [["single", "Einzelticket", 1, 89], ["duo", "Duo", 2, 159], ["team", "Team", 4, 299]]}, "vip": {"name": "VIP", "img": "/img/ticket-vip-2027.webp", "single": 499, "packs": [["single", "Einzelticket", 1, 499], ["duo", "Duo", 2, 899], ["team", "Team", 4, 1699]]}}, VAT = 0.19;
+var DATA = {"basic": {"name": "Basic", "img": "/img/ticket-basic-2027.webp", "single": 89, "packs": [["single", "Einzelticket", 1, 89], ["duo", "Duo", 2, 159], ["team", "Team", 4, 299]]}, "vip": {"name": "VIP", "img": "/img/ticket-vip-2027.webp", "single": 499, "packs": [["single", "Einzelticket", 1, 499], ["duo", "Duo", 2, 899], ["team", "Team", 4, 1699]]}}, VAT = 0.19, VAT_HOTEL = 0.07, ROOM = 160, rooms = 1, roomsTouched = false;
 var form = document.getElementById('co');
 var eur = function(n){ return n.toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
 var q = new URLSearchParams(location.search);
@@ -258,10 +307,12 @@ function renderPacks(){
   var c = cur(), box = form.querySelector('[data-packs]');
   box.innerHTML = c.d.packs.map(function(p){
     var full = c.d.single * p[2], save = full - p[3], per = p[3] / p[2];
-    var ppl = ''; for(var i=0;i<p[2];i++) ppl += '<i></i>';
-    return '<label class="opt pack"><input type="radio" name="pack" value="'+p[0]+'"'+(p[0]===c.key?' checked':'')+'><span class="box">'
+    var ppl = ''; for(var i=0;i<p[2];i++) ppl += '<i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.2c.9-4.2 4.2-6.7 8.2-6.7s7.3 2.5 8.2 6.7c.1.5-.3.8-.8.8H4.6c-.5 0-.9-.3-.8-.8z"/></svg></i>';
+    var best = p[0] === 'duo';
+    return '<label class="opt pack'+(best?' best':'')+'"><input type="radio" name="pack" value="'+p[0]+'"'+(p[0]===c.key?' checked':'')+'><span class="box">'
+      + (best ? '<span class="badge">★ Bestseller</span>' : '')
       + '<span class="row1"><span class="n">'+p[1]+'</span><span class="radio"></span></span>'
-      + '<span class="s">'+(p[2]===1?'1 Person':p[2]+' Personen')+'</span><span class="people">'+ppl+'</span>'
+      + '<span class="who"><span class="avs">'+ppl+'</span><span class="s">'+(p[2]===1?'1 Ticket':p[2]+' Tickets')+'</span></span>'
       + '<span class="pr">'+eur(p[3])+'</span><span class="pp">'+(p[2]>1?eur(Math.round(per*100)/100)+' pro Person':'pro Person')+'</span>'
       + '<span class="save'+(save>0?'':' none')+'">'+(save>0?'Du sparst '+eur(save):'–')+'</span></span></label>';
   }).join('');
@@ -281,12 +332,17 @@ function renderAttendees(){
   box.innerHTML = html;
 }
 function summary(){
-  var c = cur(), net = c.price, vat = Math.round(net * VAT * 100) / 100, gross = Math.round((net + vat) * 100) / 100, save = c.full - c.price;
+  var c = cur(), net = c.price, save = c.full - c.price, hn = hotelOn() ? rooms * ROOM : 0;
+  var vat = Math.round(net * VAT * 100) / 100, vatH = Math.round(hn * VAT_HOTEL * 100) / 100;
+  var gross = Math.round((net + vat + hn + vatH) * 100) / 100;
   var h = '<div class="item"><span class="th"><img src="'+c.d.img+'" alt=""><b>'+c.qty+'</b></span><span><span class="nm">'+c.d.name+'-Ticket · '+c.label+'</span><br><span class="ds">Vending Summit 2027 · '+(c.qty===1?'1 Person':c.qty+' Personen')+'</span></span><span class="am">'+eur(net)+'</span></div>'
+    + (hn ? '<div class="item" style="margin-top:14px"><span class="th"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="" style="border-radius:6px"><b>'+rooms+'</b></span><span><span class="nm">Hotel Deutscher Kaiser</span><br><span class="ds">1 Nacht · '+(rooms===1?'1 Zimmer':rooms+' Zimmer')+'</span></span><span class="am">'+eur(hn)+'</span></div>' : '')
     + '<div class="code"><label class="fl"><input placeholder=" "><span>Rabattcode</span></label><button type="button">Anwenden</button></div>'
-    + '<div class="sum"><div><span>Zwischensumme (netto)</span><span>'+eur(c.full)+'</span></div>'
+    + '<div class="sum"><div><span>Tickets (netto)</span><span>'+eur(c.full)+'</span></div>'
     + (save>0 ? '<div class="green"><span>'+c.label+'-Rabatt</span><span>−'+eur(save)+'</span></div>' : '')
-    + '<div><span>zzgl. 19 % MwSt.</span><span>'+eur(vat)+'</span></div>'
+    + (hn ? '<div><span>Übernachtung (netto)</span><span>'+eur(hn)+'</span></div>' : '')
+    + '<div><span>zzgl. 19 % MwSt.'+(hn?' (Tickets)':'')+'</span><span>'+eur(vat)+'</span></div>'
+    + (hn ? '<div><span>zzgl. 7 % MwSt. (Übernachtung)</span><span>'+eur(vatH)+'</span></div>' : '')
     + '<div class="tot"><span>Gesamt</span><span><small>EUR</small><b>'+eur(gross)+'</b></span></div></div>'
     + '<div class="win"><em>🎁</em><span>Mit '+(c.qty===1?'deinem Ticket bist du':'diesen Tickets seid ihr')+' <b>automatisch im Gewinnspiel</b>: Am 12.06. um 16:00 Uhr verlosen wir 2 Automaten.</span></div>'
     + '<div class="perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tickets sofort per E-Mail, mit QR-Code</div>'
@@ -295,11 +351,25 @@ function summary(){
   document.querySelector('[data-summary]').innerHTML = h;
   document.querySelector('[data-summary-m]').innerHTML = h;
   document.querySelector('[data-total-m]').textContent = eur(gross);
-  document.querySelector('[data-buy]').textContent = 'Jetzt kaufen · ' + eur(gross);
+  document.querySelector('[data-buy]').textContent = 'Weiter zur Zahlung · ' + eur(gross);
 }
-function update(){ renderPacks(); renderAttendees(); summary(); }
+function hotelOn(){ return form.querySelector('input[name=hotel]').checked; }
+function syncHotel(){
+  var c = cur(), max = c.qty;
+  if(!roomsTouched) rooms = Math.ceil(c.qty / 2);
+  rooms = Math.max(1, Math.min(rooms, max));
+  form.querySelector('[data-rooms]').textContent = rooms;
+  form.querySelector('[data-rm]').disabled = rooms <= 1;
+  form.querySelector('[data-rp]').disabled = rooms >= max;
+  var on = hotelOn();
+  form.querySelector('[data-up]').classList.toggle('on', on);
+  form.querySelector('[data-up-btn]').textContent = on ? '✓ Hinzugefügt' : '+ Hinzufügen';
+}
+function update(){ renderPacks(); renderAttendees(); syncHotel(); summary(); }
+form.querySelector('input[name=hotel]').addEventListener('change', function(){ syncHotel(); summary(); });
+form.querySelector('[data-rm]').addEventListener('click', function(){ rooms--; roomsTouched = true; syncHotel(); summary(); });
+form.querySelector('[data-rp]').addEventListener('click', function(){ rooms++; roomsTouched = true; syncHotel(); summary(); });
 form.querySelectorAll('input[name=type]').forEach(function(i){ i.addEventListener('change', update); });
-form.querySelectorAll('input[name=pay]').forEach(function(i){ i.addEventListener('change', function(){ document.querySelector('[data-card]').classList.toggle('on', i.value==='card' && i.checked); }); });
 form.addEventListener('submit', function(e){
   e.preventDefault(); var ok = true;
   form.querySelectorAll('[required]').forEach(function(el){
