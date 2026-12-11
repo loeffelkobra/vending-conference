@@ -274,13 +274,19 @@ a{color:inherit;text-decoration:none}
 .x-ring span{display:block;width:62px;height:62px;padding:3px;border-radius:50%;background:conic-gradient(#FFD2A8,#FF6200,#C93C00,#FFA45C,#FFD2A8)}
 .x-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
 .x-ring small{font-size:11.5px;color:var(--muted)}
-.x-phones{margin-top:34px;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(24px,calc(50vw - 560px)) 40px;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.x-phones{--pw:232px;--pg:22px;margin-top:34px;display:flex;gap:var(--pg);overflow-x:auto;padding:30px 0 40px;scrollbar-width:none;cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+/* Große Bildschirme: Handys etwas schmaler, damit alle 9 nebeneinander passen */
+@media(min-width:1900px){.x-phones{--pw:clamp(190px,calc((100vw - 120px - 8 * 18px) / 9),232px);--pg:18px}
+  .x-who{white-space:nowrap;font-size:12px}.x-who small{display:none}.x-q p{font-size:12.5px}.x-q span{font-size:9.5px}}
+.x-phones.fit{justify-content:center;overflow:visible;cursor:default;-webkit-mask-image:none;mask-image:none}
+.x-phones.drag{cursor:grabbing}
 .x-phones::-webkit-scrollbar{display:none}
-.x-ph{flex:none;scroll-snap-align:center;position:relative;width:232px;aspect-ratio:9/19;border-radius:34px;padding:7px;background:linear-gradient(160deg,#3A3633,#121011 40%,#2A2623);
+.x-ph{flex:none;position:relative;width:var(--pw);aspect-ratio:9/19;border-radius:34px;padding:7px;background:linear-gradient(160deg,#3A3633,#121011 40%,#2A2623);
   box-shadow:0 40px 60px -30px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.x-ph:nth-child(odd){transform:translateY(18px) rotate(-1.5deg)}
-.x-ph:nth-child(even){transform:translateY(-6px) rotate(1.5deg)}
+.x-ph.o{transform:translateY(18px) rotate(-1.5deg)}
+.x-ph.e{transform:translateY(-6px) rotate(1.5deg)}
+.x-ph.hi .x-scr{box-shadow:0 0 0 3px #FF8A3D}
 .x-ph:hover{transform:translateY(-10px) rotate(0) scale(1.03);z-index:2}
 .x-scr{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;background:#000}
 .x-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -423,7 +429,7 @@ a{color:inherit;text-decoration:none}
   .x-tile.h2 h3,.x-tile h3{font-size:20px}
   .x-day{grid-template-columns:1fr 1fr}
   .x-stories{gap:10px}.x-ring span{width:52px;height:52px}
-  .x-ph{width:200px}
+  .x-phones{--pw:200px;--pg:16px}
   .x-win-l{padding:32px 22px}
   .x-win-r{min-height:300px}
   .x-arr{grid-template-columns:1fr}
@@ -434,7 +440,7 @@ a{color:inherit;text-decoration:none}
   .x-final{padding:60px 20px;border-radius:24px}
   .cta .x-pair .btn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.x-ph,.x-ph:nth-child(odd),.x-ph:nth-child(even){transform:none}}
+@media(prefers-reduced-motion:reduce){.x-ph,.x-ph.o,.x-ph.e{transform:none}}
 
 /* Gewinnspiel v2: Bühne mit zwei Automaten im Spotlight */
 .g2{position:relative;overflow:hidden;margin-top:44px;border-radius:36px;isolation:isolate;padding:56px 40px 0;text-align:center;
@@ -716,39 +722,39 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
     </div>
     <div class="x-stories"><button class="x-ring" type="button" data-go="ph0"><span><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"></span><small>Stimme 01</small></button><button class="x-ring" type="button" data-go="ph1"><span><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"></span><small>Stimme 02</small></button><button class="x-ring" type="button" data-go="ph2"><span><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"></span><small>Stimme 03</small></button><button class="x-ring" type="button" data-go="ph3"><span><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"></span><small>Stimme 04</small></button><button class="x-ring" type="button" data-go="ph4"><span><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"></span><small>Stimme 05</small></button><button class="x-ring" type="button" data-go="ph5"><span><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"></span><small>Stimme 06</small></button><button class="x-ring" type="button" data-go="ph6"><span><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"></span><small>Stimme 07</small></button><button class="x-ring" type="button" data-go="ph7"><span><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"></span><small>Stimme 08</small></button><button class="x-ring" type="button" data-go="ph8"><span><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"></span><small>Stimme 09</small></button></div>
   </div>
-  <div class="x-phones" id="phones"><div class="x-ph" id="ph0"><div class="x-scr"><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"><span class="x-notch"></span>
+  <div class="x-phones" id="phones"><div class="x-ph o" id="ph0" data-ph="0"><div class="x-scr"><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-251.webp" alt="">Stimme 01<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph1"><div class="x-scr"><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph1" data-ph="1"><div class="x-scr"><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-358.webp" alt="">Stimme 02<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph2"><div class="x-scr"><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph2" data-ph="2"><div class="x-scr"><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-281.webp" alt="">Stimme 03<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph3"><div class="x-scr"><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph3" data-ph="3"><div class="x-scr"><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-373.webp" alt="">Stimme 04<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph4"><div class="x-scr"><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph4" data-ph="4"><div class="x-scr"><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-274.webp" alt="">Stimme 05<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph5"><div class="x-scr"><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph5" data-ph="5"><div class="x-scr"><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-294.webp" alt="">Stimme 06<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph6"><div class="x-scr"><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph6" data-ph="6"><div class="x-scr"><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-254.webp" alt="">Stimme 07<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph7"><div class="x-scr"><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph7" data-ph="7"><div class="x-scr"><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-052.webp" alt="">Stimme 08<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph8"><div class="x-scr"><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph8" data-ph="8"><div class="x-scr"><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
 <div class="x-who"><img src="/img/galerie/vs26-265.webp" alt="">Stimme 09<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
@@ -1041,7 +1047,50 @@ function playMovie(){
 }
 if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playMovie(); } }); }
 /* Story-Ringe springen zum passenden Handy */
-document.querySelectorAll('.x-ring').forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById(b.getAttribute('data-go')); if(t) t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }); });
+(function(){
+  /* Stimmen: passen alle Handys auf den Bildschirm -> zentriert. Sonst Endlos-Scroll (läuft langsam, per Wischen/Ziehen steuerbar). */
+  var box=document.getElementById('phones'); if(!box) return;
+  var orig=[].slice.call(box.children), setW=0, raf=0, pauseUntil=0, last=0;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gap(){ return parseFloat(getComputedStyle(box).columnGap)||0; }
+  function build(){
+    cancelAnimationFrame(raf);
+    box.querySelectorAll('.clone').forEach(function(c){ c.remove(); });
+    box.classList.remove('fit','loop');
+    var g=gap(); setW=orig.reduce(function(a,el){ return a+el.offsetWidth+g; },0);
+    if(setW-g <= box.clientWidth-48){ box.classList.add('fit'); return; }
+    box.classList.add('loop');
+    [0,1].forEach(function(pass){
+      orig.forEach(function(el){ var c=el.cloneNode(true); c.removeAttribute('id'); c.classList.add('clone'); c.setAttribute('aria-hidden','true');
+        if(pass===0) box.insertBefore(c, orig[0]); else box.appendChild(c); });
+    });
+    box.scrollLeft = setW;
+    last=performance.now(); if(!reduce) raf=requestAnimationFrame(drift);
+  }
+  function wrap(){ if(!box.classList.contains('loop')) return;
+    if(box.scrollLeft < setW*0.5) box.scrollLeft += setW; else if(box.scrollLeft > setW*1.5) box.scrollLeft -= setW; }
+  function drift(t){ var dt=Math.min(64,t-last); last=t;
+    if(t>pauseUntil && !document.hidden){ box.scrollLeft += dt*0.03; wrap(); }
+    raf=requestAnimationFrame(drift); }
+  function pause(ms){ pauseUntil=performance.now()+(ms||4000); }
+  box.addEventListener('scroll', wrap, {passive:true});
+  ['pointerdown','touchstart','wheel'].forEach(function(ev){ box.addEventListener(ev, function(){ pause(); }, {passive:true}); });
+  box.addEventListener('mouseenter', function(){ pause(1e9); }); box.addEventListener('mouseleave', function(){ pause(800); });
+  /* Mit der Maus ziehen */
+  var down=false, sx=0, sl=0;
+  box.addEventListener('mousedown', function(e){ if(!box.classList.contains('loop')) return; down=true; sx=e.clientX; sl=box.scrollLeft; box.classList.add('drag'); e.preventDefault(); });
+  addEventListener('mousemove', function(e){ if(down){ box.scrollLeft = sl-(e.clientX-sx); } });
+  addEventListener('mouseup', function(){ if(down){ down=false; box.classList.remove('drag'); } });
+  var rt; addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(build,200); });
+  if(document.readyState==='complete') build(); else addEventListener('load', build);
+  /* Story-Ringe: zum passenden Handy springen bzw. es hervorheben */
+  document.querySelectorAll('.x-ring').forEach(function(b){ b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-go')); if(!t) return;
+    if(box.classList.contains('loop')){ pause(6000); box.scrollTo({left:t.offsetLeft-(box.clientWidth-t.offsetWidth)/2, behavior:'smooth'}); }
+    else box.scrollIntoView({behavior:'smooth',block:'center'});
+    t.classList.add('hi'); setTimeout(function(){ t.classList.remove('hi'); },1600);
+  }); });
+})();
 })();
 
 /* Aussteller-Anfrage: gleicher Zapier-Webhook und gleiche Felder wie 2026 */
