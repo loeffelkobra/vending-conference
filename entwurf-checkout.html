@@ -96,6 +96,10 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .up-d{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
 .up-p{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .up-p b{font-size:16px;color:var(--ink)}
+.up-inc{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:8px;font-size:12.5px;background:#F1F1F4;color:var(--ink2)}
+.up-inc b{color:var(--ink)}
+.up-rq{display:flex;flex-direction:column}
+.up-rq small{font-size:12.5px;color:var(--muted)}
 .up-btn{flex:none;padding:10px 14px;border-radius:10px;border:1.5px solid var(--ink);font-size:14px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
 .up.on .up-btn{background:var(--ink);color:#fff}
 .up-main input:focus-visible ~ .up-btn{outline:2px solid var(--orange);outline-offset:2px}
@@ -110,6 +114,16 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
   .up-main img{width:88px;height:88px}
   .up-btn{grid-column:1/-1;text-align:center}
 }
+
+/* Individuelle Anzahl */
+.qty{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1.5px dashed var(--line2);border-radius:14px;background:#fff;transition:border-color .15s,background .15s}
+.qty.on{border:1.5px solid var(--ink);box-shadow:0 0 0 1px var(--ink);background:#FCFCFD}
+.qty-l{display:flex;flex-direction:column;min-width:0}
+.qty-l b{font-size:15px}
+.qty-l small{font-size:13px;color:var(--muted)}
+.qty-l small b{font-size:13px;color:var(--ink)}
+.qty-l small em{font-style:normal;color:var(--green);font-weight:700}
+.qty .step output{min-width:40px;font-size:16px}
 
 /* Formulare */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -229,8 +243,13 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
       </div>
 
       <h2><em>2</em>Wie viele Personen?</h2>
-      <p class="hint">Mit mehreren zusammen kommen? Duo und Team sind günstiger.</p>
+      <p class="hint">Mit mehreren zusammen kommen? Ab 2 Personen gilt der Duo-Preis, ab 4 Personen der Team-Preis.</p>
       <div class="packs" data-packs></div>
+      <div class="qty" data-qty-box>
+        <span class="qty-l"><b>Andere Anzahl?</b><small data-qty-info>Wähle beliebig viele Personen, der günstigste Preis wird automatisch angewendet.</small></span>
+        <span class="step"><button type="button" data-qm aria-label="Eine Person weniger">−</button><output data-qty aria-live="polite">1</output><button type="button" data-qp aria-label="Eine Person mehr">+</button></span>
+      </div>
+      <p class="hint" data-qty-max hidden>Mehr als 20 Personen? <a href="mailto:service@spaetimat.com?subject=Gruppenanfrage%20Vending%20Summit%202027">Schreib uns für ein Gruppenangebot.</a></p>
 
       <h2><em>3</em>Übernachtung dazubuchen?</h2>
       <p class="hint">Optional: Schlaf direkt in Perleberg, nur 5 Minuten von der Eventhalle entfernt.</p>
@@ -238,10 +257,10 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
         <label class="up-main">
           <input type="checkbox" name="hotel">
           <img src="/img/entwurf/hotel-deutscher-kaiser.webp" width="700" height="400" alt="Hotel Deutscher Kaiser in Perleberg">
-          <span><span class="up-k">Unsere Empfehlung</span><span class="up-t">Hotel Deutscher Kaiser</span><span class="up-d">1 Nacht · 12. auf 13. Juni 2027 · Perleberg</span><span class="up-p"><b>160 €</b> pro Zimmer</span></span>
+          <span><span class="up-k">Unsere Empfehlung</span><span class="up-t">Hotel Deutscher Kaiser</span><span class="up-d">1 Nacht · 12. auf 13. Juni 2027 · Perleberg</span><span class="up-inc">👥 Doppelzimmer: <b>2 Personen pro Zimmer inklusive</b></span><span class="up-p"><b>160 €</b> pro Zimmer · also 80 € pro Person</span></span>
           <span class="up-btn" data-up-btn>+ Hinzufügen</span>
         </label>
-        <div class="up-rooms"><span>Wie viele Zimmer?</span><span class="step"><button type="button" data-rm aria-label="Ein Zimmer weniger">−</button><output data-rooms>1</output><button type="button" data-rp aria-label="Ein Zimmer mehr">+</button></span></div>
+        <div class="up-rooms"><span class="up-rq"><b>Wie viele Zimmer?</b><small data-room-hint></small></span><span class="step"><button type="button" data-rm aria-label="Ein Zimmer weniger">−</button><output data-rooms>1</output><button type="button" data-rp aria-label="Ein Zimmer mehr">+</button></span></div>
       </div>
 
       <h2><em>4</em>Deine Daten</h2>
@@ -295,13 +314,20 @@ var form = document.getElementById('co');
 var eur = function(n){ return n.toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
 var q = new URLSearchParams(location.search);
 if(q.get('t') && DATA[q.get('t')]) form.querySelector('input[name=type][value="'+q.get('t')+'"]').checked = true;
-var packWanted = q.get('p') || 'single';
+var QMAX = 20, qty = ({single:1, duo:2, team:4})[q.get('p')] || 1;
 
+/* Preis pro Person nach Staffel: 1 = Einzel, 2-3 = Duo-Preis, ab 4 = Team-Preis */
+function perPerson(d, n){
+  var tier = n >= 4 ? d.packs[2] : n >= 2 ? d.packs[1] : d.packs[0];
+  return tier[3] / tier[2];
+}
 function cur(){
   var t = form.querySelector('input[name=type]:checked').value, d = DATA[t];
-  var pv = (form.querySelector('input[name=pack]:checked') || {}).value || packWanted;
-  var p = d.packs.filter(function(x){ return x[0] === pv; })[0] || d.packs[0];
-  return {t:t, d:d, key:p[0], label:p[1], qty:p[2], price:p[3], full:d.single * p[2]};
+  var match = d.packs.filter(function(x){ return x[2] === qty; })[0];
+  var price = Math.round(perPerson(d, qty) * qty * 100) / 100;
+  var label = match ? match[1] : qty + ' Personen';
+  var disc = qty >= 4 ? 'Team-Preis' : qty >= 2 ? 'Duo-Preis' : '';
+  return {t:t, d:d, key:match ? match[0] : 'custom', label:label, qty:qty, price:price, full:d.single * qty, disc:disc};
 }
 function renderPacks(){
   var c = cur(), box = form.querySelector('[data-packs]');
@@ -316,7 +342,16 @@ function renderPacks(){
       + '<span class="pr">'+eur(p[3])+'</span><span class="pp">'+(p[2]>1?eur(Math.round(per*100)/100)+' pro Person':'pro Person')+'</span>'
       + '<span class="save'+(save>0?'':' none')+'">'+(save>0?'Du sparst '+eur(save):'–')+'</span></span></label>';
   }).join('');
-  box.querySelectorAll('input').forEach(function(i){ i.addEventListener('change', function(){ packWanted = i.value; update(); }); });
+  box.querySelectorAll('input').forEach(function(i){ i.addEventListener('change', function(){ qty = ({single:1, duo:2, team:4})[i.value]; update(); }); });
+  var custom = c.key === 'custom', per = perPerson(c.d, c.qty);
+  form.querySelector('[data-qty]').textContent = c.qty;
+  form.querySelector('[data-qm]').disabled = c.qty <= 1;
+  form.querySelector('[data-qp]').disabled = c.qty >= QMAX;
+  form.querySelector('[data-qty-box]').classList.toggle('on', custom);
+  form.querySelector('[data-qty-max]').hidden = c.qty < QMAX;
+  form.querySelector('[data-qty-info]').innerHTML = custom
+    ? '<b>'+c.qty+' Personen · '+eur(c.price)+'</b> · '+eur(Math.round(per*100)/100)+' pro Person' + (c.full > c.price ? ' · <em>Du sparst '+eur(Math.round((c.full-c.price)*100)/100)+'</em>' : '')
+    : 'Wähle beliebig viele Personen, der günstigste Preis wird automatisch angewendet.';
 }
 function renderAttendees(){
   var c = cur(), box = form.querySelector('[data-att]'), html = '';
@@ -336,10 +371,10 @@ function summary(){
   var vat = Math.round(net * VAT * 100) / 100, vatH = Math.round(hn * VAT_HOTEL * 100) / 100;
   var gross = Math.round((net + vat + hn + vatH) * 100) / 100;
   var h = '<div class="item"><span class="th"><img src="'+c.d.img+'" alt=""><b>'+c.qty+'</b></span><span><span class="nm">'+c.d.name+'-Ticket · '+c.label+'</span><br><span class="ds">Vending Summit 2027 · '+(c.qty===1?'1 Person':c.qty+' Personen')+'</span></span><span class="am">'+eur(net)+'</span></div>'
-    + (hn ? '<div class="item" style="margin-top:14px"><span class="th"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="" style="border-radius:6px"><b>'+rooms+'</b></span><span><span class="nm">Hotel Deutscher Kaiser</span><br><span class="ds">1 Nacht · '+(rooms===1?'1 Zimmer':rooms+' Zimmer')+'</span></span><span class="am">'+eur(hn)+'</span></div>' : '')
+    + (hn ? '<div class="item" style="margin-top:14px"><span class="th"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="" style="border-radius:6px"><b>'+rooms+'</b></span><span><span class="nm">Hotel Deutscher Kaiser</span><br><span class="ds">1 Nacht · '+(rooms===1?'1 Doppelzimmer':rooms+' Doppelzimmer')+' · bis '+(rooms*2)+' Personen</span></span><span class="am">'+eur(hn)+'</span></div>' : '')
     + '<div class="code"><label class="fl"><input placeholder=" "><span>Rabattcode</span></label><button type="button">Anwenden</button></div>'
     + '<div class="sum"><div><span>Tickets (netto)</span><span>'+eur(c.full)+'</span></div>'
-    + (save>0 ? '<div class="green"><span>'+c.label+'-Rabatt</span><span>−'+eur(save)+'</span></div>' : '')
+    + (save>0 ? '<div class="green"><span>Rabatt ('+c.disc+')</span><span>−'+eur(save)+'</span></div>' : '')
     + (hn ? '<div><span>Übernachtung (netto)</span><span>'+eur(hn)+'</span></div>' : '')
     + '<div><span>zzgl. 19 % MwSt.'+(hn?' (Tickets)':'')+'</span><span>'+eur(vat)+'</span></div>'
     + (hn ? '<div><span>zzgl. 7 % MwSt. (Übernachtung)</span><span>'+eur(vatH)+'</span></div>' : '')
@@ -359,6 +394,10 @@ function syncHotel(){
   if(!roomsTouched) rooms = Math.ceil(c.qty / 2);
   rooms = Math.max(1, Math.min(rooms, max));
   form.querySelector('[data-rooms]').textContent = rooms;
+  var beds = rooms * 2, hint = 'Platz für ' + beds + ' Personen';
+  if(beds < c.qty) hint += ' · für ' + c.qty + ' Personen brauchst du ' + Math.ceil(c.qty / 2) + ' Zimmer';
+  else if(c.qty % 2 === 1 && rooms === Math.ceil(c.qty / 2)) hint += ' · ein Zimmer wird von 1 Person genutzt';
+  form.querySelector('[data-room-hint]').textContent = hint;
   form.querySelector('[data-rm]').disabled = rooms <= 1;
   form.querySelector('[data-rp]').disabled = rooms >= max;
   var on = hotelOn();
@@ -366,6 +405,8 @@ function syncHotel(){
   form.querySelector('[data-up-btn]').textContent = on ? '✓ Hinzugefügt' : '+ Hinzufügen';
 }
 function update(){ renderPacks(); renderAttendees(); syncHotel(); summary(); }
+form.querySelector('[data-qm]').addEventListener('click', function(){ if(qty > 1){ qty--; update(); } });
+form.querySelector('[data-qp]').addEventListener('click', function(){ if(qty < QMAX){ qty++; update(); } });
 form.querySelector('input[name=hotel]').addEventListener('change', function(){ syncHotel(); summary(); });
 form.querySelector('[data-rm]').addEventListener('click', function(){ rooms--; roomsTouched = true; syncHotel(); summary(); });
 form.querySelector('[data-rp]').addEventListener('click', function(){ rooms++; roomsTouched = true; syncHotel(); summary(); });
