@@ -190,7 +190,8 @@ a{color:inherit;text-decoration:none}
 /* ===================== ENTWURF: zusätzliche Sektionen ===================== */
 .x-sec{position:relative;padding:110px 0}
 .x-head{max-width:760px}
-.x-head.c{margin:0 auto;text-align:center}
+.x-head.c{margin:0 auto;text-align:center;max-width:1040px}
+.x-head.c .x-lead{max-width:680px;margin-left:auto;margin-right:auto}
 .x-eb{font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange-lt)}
 .x-h2{margin-top:12px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(32px,5vw,58px);line-height:.95;letter-spacing:-.03em;
   background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -202,10 +203,10 @@ a{color:inherit;text-decoration:none}
 /* Sticky-Navigation */
 .x-nav{position:fixed;top:12px;left:50%;z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
   display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(15,13,17,.82);border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);max-width:calc(100% - 24px)}
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);max-width:calc(100vw - 24px);box-sizing:border-box}
 .x-nav.on{transform:translate(-50%,0)}
 .x-nav img{width:108px;height:auto;margin-right:8px}
-.x-nav .l{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.x-nav .l{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
 .x-nav .l::-webkit-scrollbar{display:none}
 .x-nav .l a{flex:none;padding:8px 12px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
 .x-nav .l a:hover,.x-nav .l a.act{color:#fff;background:rgba(255,255,255,.08)}
@@ -425,6 +426,99 @@ a{color:inherit;text-decoration:none}
   .cta .x-pair .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.x-ph,.x-ph:nth-child(odd),.x-ph:nth-child(even){transform:none}}
+
+/* Gewinnspiel v2: Bühne mit zwei Automaten im Spotlight */
+.g2{position:relative;overflow:hidden;margin-top:44px;border-radius:36px;isolation:isolate;padding:56px 40px 0;text-align:center;
+  background:radial-gradient(80% 60% at 50% 105%,rgba(255,98,0,.45),rgba(255,98,0,0) 65%),linear-gradient(180deg,#0B0A0D 0%,#120D0B 60%,#1A0F08 100%);
+  border:1px solid rgba(255,138,61,.3);box-shadow:0 60px 120px -50px rgba(255,98,0,.45)}
+.g2::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(60% 50% at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(60% 50% at 50% 20%,#000,transparent 75%);animation:twinkle 6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+.g2-k{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:rgba(255,98,0,.14);border:1px solid rgba(255,138,61,.45);color:#FFD2A8}
+.g2-t{margin-top:20px;font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.9;letter-spacing:-.04em;font-size:clamp(40px,6.6vw,92px)}
+.g2-t span{display:block}
+.g2-t .sv{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.g2-t .am{background:linear-gradient(180deg,#FFE1C2 0%,#FFA45C 38%,#FF6200 68%,#C93C00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 40px rgba(255,98,0,.5))}
+.g2-sub{margin:18px auto 0;max-width:560px;color:rgba(255,255,255,.75);font-size:17px}
+.g2-sub b{color:#fff}
+.g2-stage{position:relative;height:clamp(380px,42vw,520px);margin-top:20px}
+.g2-beam{position:absolute;top:-40px;width:46%;height:120%;pointer-events:none;mix-blend-mode:screen;opacity:.75;
+  background:linear-gradient(180deg,rgba(255,214,170,.55),rgba(255,160,90,.12) 55%,rgba(255,160,90,0) 80%);filter:blur(8px);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:sway 7s ease-in-out infinite}
+.g2-beam.l{left:6%;transform-origin:50% 0;transform:rotate(9deg)}
+.g2-beam.r{right:6%;transform-origin:50% 0;transform:rotate(-9deg);animation-delay:-3.5s}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:-4deg}}
+.g2-floor{position:absolute;left:50%;bottom:-70px;width:86%;height:180px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,138,61,.55),rgba(255,98,0,.12) 55%,transparent 72%);filter:blur(4px)}
+.g2-m{position:absolute;bottom:34px;height:88%;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.85));animation:hover 6s ease-in-out infinite}
+.g2-m img{height:100%;width:auto}
+.g2-m.a{left:50%;transform:translateX(-104%)}
+.g2-m.b{left:50%;transform:translateX(4%);animation-delay:-3s}
+@keyframes hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.g2-m::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.g2-tag{position:absolute;top:14%;z-index:2;padding:9px 14px;border-radius:14px;text-align:left;background:rgba(8,7,10,.72);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 40px -16px rgba(0,0,0,.9)}
+.g2-tag small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-lt)}
+.g2-tag b{display:block;margin-top:2px;font-size:15px}
+.g2-tag.a{left:6%}.g2-tag.b{right:6%;top:24%}
+.g2-strip{position:relative;z-index:2;margin:0 -40px;display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:0;
+  border-top:1px solid rgba(255,138,61,.3);background:rgba(8,7,10,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left}
+.g2-strip > div{padding:22px 26px;border-right:1px dashed rgba(255,255,255,.14)}
+.g2-strip small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.g2-strip b{display:block;margin-top:4px;font-size:16px}
+.g2-strip b em{font-style:normal;font-family:var(--display);font-weight:900;font-size:24px;color:var(--orange-lt)}
+.g2-strip .btn{margin:0 22px}
+.g2-fine{position:relative;z-index:2;margin:0 -40px;padding:12px 26px 16px;font-size:12px;color:var(--muted);background:rgba(8,7,10,.75);text-align:center}
+
+/* Hotels v2: Empfehlung groß, weitere Unterkünfte als Liste */
+.h2-grid{margin-top:44px;display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch}
+.h2-feat{position:relative;min-height:480px;border-radius:30px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;
+  box-shadow:0 50px 100px -50px rgba(0,0,0,.95);border:1px solid rgba(255,255,255,.1)}
+.h2-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.h2-feat:hover img{transform:scale(1.04)}
+.h2-feat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,10,0) 35%,rgba(8,7,10,.9) 85%)}
+.h2-feat .in{padding:30px 32px;width:100%}
+.h2-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(135deg,#FFB06B,#FF6200);color:#fff;box-shadow:0 10px 24px -8px rgba(255,98,0,.7)}
+.h2-feat h3{margin-top:14px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(28px,3.4vw,40px);line-height:.95;letter-spacing:-.025em}
+.h2-meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.h2-meta span{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.h2-feat .btn{margin-top:20px}
+.h2-list{display:grid;gap:14px;align-content:stretch}
+.h2-row{position:relative;display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:20px;padding:12px 22px 12px 12px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);transition:transform .25s,border-color .25s,background .25s}
+.h2-row:hover{transform:translateX(4px);border-color:rgba(255,138,61,.45);background:linear-gradient(135deg,rgba(255,98,0,.1),rgba(255,255,255,.02))}
+.h2-row img{width:140px;height:104px;object-fit:cover;border-radius:14px}
+.h2-row h3{font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+.h2-row p{margin-top:4px;font-size:13.5px;color:var(--muted)}
+.h2-row .km{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--orange-lt);background:rgba(255,98,0,.12)}
+.h2-row .go{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;transition:background .25s}
+.h2-row:hover .go{background:var(--orange)}
+.h2-row .go svg{width:16px;height:16px}
+
+@media(max-width:1000px){
+  .g2-strip{grid-template-columns:1fr 1fr}.g2-strip > div:nth-child(2){border-right:0}
+  .g2-strip .btn{grid-column:1/-1;margin:0 22px 22px}
+  .h2-grid{grid-template-columns:1fr}.h2-feat{min-height:420px}
+}
+@media(max-width:640px){
+  .g2{padding:40px 18px 0;border-radius:26px}
+  .g2-t{font-size:clamp(30px,10.6vw,52px);font-stretch:112%}
+  .x-h2.long{font-size:clamp(24px,7.6vw,40px);font-stretch:112%}
+  .g2-stage{height:330px}
+  .g2-m{height:80%}
+  .g2-tag{top:4%;padding:7px 10px}.g2-tag b{font-size:13px}.g2-tag.a{left:2%}.g2-tag.b{right:2%;top:4%}
+  .g2-strip{margin:0 -18px;grid-template-columns:1fr}.g2-strip > div{border-right:0;border-bottom:1px dashed rgba(255,255,255,.14);padding:16px 20px}
+  .g2-strip .btn{margin:16px 20px 20px;width:auto}
+  .g2-fine{margin:0 -18px}
+  .h2-feat{min-height:380px;border-radius:22px}.h2-feat .in{padding:22px}
+  .h2-feat .btn{width:100%}
+  .h2-row{grid-template-columns:96px 1fr;gap:14px;padding:10px 14px 10px 10px}
+  .h2-row img{width:96px;height:84px}
+  .h2-row .go{display:none}
+}
+@media(prefers-reduced-motion:reduce){.g2-beam,.g2-m,.g2::before{animation:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -479,8 +573,8 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
   <div class="x-wrap">
     <div class="x-head c">
       <div class="x-eb">Aftermovie 2026</div>
-      <h2 class="x-h2">So war der <span class="o">erste Summit</span></h2>
-      <p class="x-lead">Feuer auf der Bühne, eine volle Halle und ein Tag, über den die Branche noch spricht. Drei Minuten, die zeigen, warum du 2027 dabei sein willst.</p>
+      <h2 class="x-h2 long">Die Automaten&shy;konferenz <span class="o">in Deutschland</span></h2>
+      <p class="x-lead">Feuer auf der Bühne, eine volle Halle und die ganze Automatenbranche an einem Ort. Das Aftermovie vom Vending Summit 2026 zeigt, was dich 2027 erwartet.</p>
     </div>
     <div class="x-movie" id="movie" role="button" tabindex="0" aria-label="Aftermovie abspielen (Video folgt)" data-video="">
       <img src="/img/galerie/vs26-110.webp" alt="" loading="lazy">
@@ -532,7 +626,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
   <div class="x-wrap">
     <div class="x-head">
       <div class="x-eb">Was dich erwartet</div>
-      <h2 class="x-h2">Ein Tag. <span class="o">Alles Vending.</span></h2>
+      <h2 class="x-h2">Ein Tag, an dem sich <span class="o">alles um Vending dreht</span></h2>
       <p class="x-lead">Vormittags <b>Bühne</b>, nachmittags <b>Messe und Gespräche</b>, um 16 Uhr das <b>große Gewinnspiel</b> und abends das <b>VIP-Dinner</b>.</p>
     </div>
     <div class="x-bento"><article class="x-tile w2 h2"><img src="/img/galerie/vs26-117.webp" alt="" loading="lazy"><div class="in"><span class="k">Bühne</span><h3>Keynotes & echte Zahlen</h3><p>Betreiber zeigen, was bei ihnen funktioniert: Standorte, Umsätze, Fehler und Abkürzungen. Ungeschönt und aus der Praxis.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-282.webp" alt="" loading="lazy"><div class="in"><span class="k">Automatenmesse</span><h3>Geräte zum Anfassen</h3><p>Hersteller und Händler mit ihren neuesten Automaten.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-075.webp" alt="" loading="lazy"><div class="in"><span class="k">Show</span><h3>Premieren & Opening</h3><p>Neue Geräte und Konzepte erstmals live auf der Bühne.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-299.webp" alt="" loading="lazy"><div class="in"><span class="k">Networking</span><h3>Die ganze Branche</h3><p>Einsteiger, Betreiber, Hersteller. Alle in einer Halle.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-428.webp" alt="" loading="lazy"><div class="in"><span class="k">Catering</span><h3>Vom Grill, frisch</h3><p>Frühstück und Lunch sind im Ticket enthalten.</p></div></article><article class="x-tile w2 vipt"><img src="/img/galerie/vs26-457.webp" alt="" loading="lazy"><div class="in"><span class="k">Nur mit VIP</span><h3>Das VIP-Dinner</h3><p>Am Abend in kleiner Runde: Steak, Gespräche mit Speakern und Ausstellern, Open End.</p></div></article><article class="x-tile w2"><img src="/img/galerie/vs26-280.webp" alt="" loading="lazy"><div class="in"><span class="k">Gewinnspiel · 16:00 Uhr</span><h3>Zwei Automaten werden verlost</h3><p>Mit jedem Ticket bist du automatisch im Lostopf.</p></div></article></div>
@@ -597,26 +691,27 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
 <div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div></div>
 </section>
 
-<!-- ===== GEWINNSPIEL ===== -->
+<!-- ===== GEWINNSPIEL v2 ===== -->
 <section class="x-sec" id="gewinnspiel" style="padding-top:40px">
   <div class="x-wrap">
-    <div class="x-win">
-      <div class="x-win-l">
-        <div class="x-eb">Das große Gewinnspiel</div>
-        <div class="x-big"><b>2</b><span>Automaten<br>zu gewinnen</span></div>
-        <div class="x-steps">
-          <div><i>1</i><p><b>Ticket kaufen</b>: Mit jedem Ticket bist du automatisch im Lostopf.</p></div>
-          <div><i>2</i><p><b>Am 12. Juni 2027 um 16:00 Uhr</b> ziehen wir live vor Ort in der Halle.</p></div>
-          <div><i>3</i><p><b>Zwei Gewinner</b> bekommen je einen Automaten.</p></div>
-        </div>
-        <a class="btn" href="#tickets" style="margin-top:28px">Ticket sichern &amp; mitmachen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-        <p class="x-note">Welche Automaten verlost werden und die Teilnahmebedingungen geben wir rechtzeitig bekannt.</p>
+    <div class="g2">
+      <span class="g2-k">🎁 Das große Gewinnspiel</span>
+      <h2 class="g2-t"><span class="sv">Wir verlosen</span><span class="am">2 Automaten</span></h2>
+      <p class="g2-sub">Jedes Ticket ist ein Los. <b>Am 12. Juni 2027 um 16:00 Uhr</b> ziehen wir live auf der Bühne zwei Gewinner.</p>
+      <div class="g2-stage" aria-hidden="true">
+        <span class="g2-beam l"></span><span class="g2-beam r"></span><span class="g2-floor"></span>
+        <div class="g2-m a"><img src="/img/entwurf/gewinn-snackautomat.webp" alt=""></div>
+        <div class="g2-m b"><img src="/img/entwurf/gewinn-getraenkeautomat.webp" alt=""></div>
+        <div class="g2-tag a"><small>Gewinn 1</small><b>Automat Nr. 1</b></div>
+        <div class="g2-tag b"><small>Gewinn 2</small><b>Automat Nr. 2</b></div>
       </div>
-      <div class="x-win-r" aria-hidden="true">
-        <figure class="m1"><img src="/img/galerie/vs26-004.webp" alt="" loading="lazy"></figure>
-        <figure class="m2"><img src="/img/galerie/vs26-206.webp" alt="" loading="lazy"></figure>
-        <div class="x-clock">Ziehung <b>16:00</b> Uhr · live</div>
+      <div class="g2-strip">
+        <div><small>So nimmst du teil</small><b>Ticket kaufen = 1 Los</b></div>
+        <div><small>Ziehung</small><b><em>16:00</em> Uhr · live</b></div>
+        <div><small>Datum</small><b>Sa, 12. Juni 2027</b></div>
+        <a class="btn" href="#tickets">Ticket sichern<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
       </div>
+      <p class="g2-fine">Abbildungen beispielhaft. Welche Automaten verlost werden und die Teilnahmebedingungen geben wir rechtzeitig bekannt.</p>
     </div>
   </div>
 </section>
@@ -626,15 +721,15 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
   <div class="x-wrap">
     <div class="x-head">
       <div class="x-eb">Location</div>
-      <h2 class="x-h2">Wieder in <span class="o">Düpow.</span></h2>
-      <p class="x-lead">Eine Halle für alles: <b>Bühne, Messefläche und Lounge</b> unter einem Dach, Parkplätze direkt vor der Tür.</p>
+      <h2 class="x-h2">Die Eventhalle <span class="o">in Düpow</span></h2>
+      <p class="x-lead">Hier findet der Vending Summit statt: eine Halle mit <b>großer Bühne, Messefläche und Lounge</b> unter einem Dach, Parkplätze direkt vor der Tür.</p>
     </div>
     <div class="x-loc">
-      <figure class="big"><img src="/img/galerie/vs26-094.webp" alt="Blick von der Bühne in den vollen Saal" loading="lazy"></figure>
+      <figure class="big"><img src="/img/entwurf/buehne-208.webp" alt="Blick auf die Bühne mit großer Leinwand und vollem Saal" loading="lazy"></figure>
+      <figure><img src="/img/galerie/vs26-154.webp" alt="Bühne mit Countdown-Uhr, davor das Publikum" loading="lazy"></figure>
+      <figure><img src="/img/entwurf/buehne-122.webp" alt="Keynote auf der Bühne vor der LED-Wand" loading="lazy"></figure>
       <figure><img src="/img/galerie/vs26-018.webp" alt="Die eingedeckte Halle vor dem Einlass" loading="lazy"></figure>
       <figure><img src="/img/galerie/vs26-007.webp" alt="Automatenwand auf der Messefläche" loading="lazy"></figure>
-      <figure><img src="/img/galerie/vs26-054.webp" alt="Voll besetzte Tische" loading="lazy"></figure>
-      <figure><img src="/img/galerie/vs26-088.webp" alt="Jubelndes Publikum" loading="lazy"></figure>
     </div>
     <div class="x-arr">
       <div class="x-card addr"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Dorfstraße 80/81<br>19348 Düpow</b><p>Brandenburg, zwischen Berlin und Hamburg</p>
@@ -646,19 +741,22 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ===== HOTELS ===== -->
+<!-- ===== HOTELS v2 ===== -->
 <section class="x-sec" id="hotels" style="padding-top:20px">
   <div class="x-wrap">
     <div class="x-head">
       <div class="x-eb">Übernachten</div>
-      <h2 class="x-h2">Schlafen in <span class="o">der Nähe.</span></h2>
+      <h2 class="x-h2 long">Schlaf&shy;unterkünfte <span class="o">rund um Düpow</span></h2>
       <p class="x-lead">Zwei Häuser direkt um die Ecke in Perleberg, zwei etwas komfortabler in Wittenberge. <b>Früh buchen lohnt sich.</b></p>
     </div>
-    <div class="x-hotels"><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" width="700" height="400" alt="Hotel Deutscher Kaiser" loading="lazy"><span class="tag">Unsere Empfehlung</span></div>
-<div class="bd"><h3>Hotel Deutscher Kaiser</h3><span class="d">5 Min. mit dem Auto</span><span class="p">€ · zentral in Perleberg</span><a href="https://www.hoteldeutscherkaiser.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-stadt-magdeburg.webp" width="700" height="400" alt="Hotel Stadt Magdeburg" loading="lazy"></div>
-<div class="bd"><h3>Hotel Stadt Magdeburg</h3><span class="d">5 Min. mit dem Auto</span><span class="p">€ · günstig und praktisch</span><a href="https://hotel-stadt-magdeburg.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-elbe-resort.webp" width="700" height="400" alt="Elbe Resort Alte Ölmühle" loading="lazy"></div>
-<div class="bd"><h3>Elbe Resort Alte Ölmühle</h3><span class="d">20 Min. mit dem Auto</span><span class="p">€€ · Resort mit Spa, Wittenberge</span><a href="https://www.elbe-resort.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-elbe-herz.webp" width="700" height="400" alt="Elbe Herz Appartements" loading="lazy"></div>
-<div class="bd"><h3>Elbe Herz Appartements</h3><span class="d">20 Min. mit dem Auto</span><span class="p">€€ · Appartements, Wittenberge</span><a href="https://www.elbe-herz-appartement.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article></div>
+    <div class="h2-grid">
+      <article class="h2-feat"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="Hotel Deutscher Kaiser" loading="lazy">
+        <div class="in"><span class="h2-badge">★ Unsere Empfehlung</span><h3>Hotel Deutscher Kaiser</h3>
+          <div class="h2-meta"><span>🚗 5 Min. mit dem Auto</span><span>€ · zentral in Perleberg</span></div>
+          <a class="btn" href="https://www.hoteldeutscherkaiser.de/" target="_blank" rel="noopener">Zum Hotel<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a></div>
+      </article>
+      <div class="h2-list"><a class="h2-row" href="https://hotel-stadt-magdeburg.de/" target="_blank" rel="noopener"><img src="/img/entwurf/hotel-stadt-magdeburg.webp" alt="Hotel Stadt Magdeburg" loading="lazy"><div><h3>Hotel Stadt Magdeburg</h3><p>€ · günstig und praktisch</p><span class="km">🚗 5 Min. mit dem Auto</span></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="h2-row" href="https://www.elbe-resort.de/" target="_blank" rel="noopener"><img src="/img/entwurf/hotel-elbe-resort.webp" alt="Elbe Resort Alte Ölmühle" loading="lazy"><div><h3>Elbe Resort Alte Ölmühle</h3><p>€€ · Resort mit Spa, Wittenberge</p><span class="km">🚗 20 Min. mit dem Auto</span></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="h2-row" href="https://www.elbe-herz-appartement.de/" target="_blank" rel="noopener"><img src="/img/entwurf/hotel-elbe-herz.webp" alt="Elbe Herz Appartements" loading="lazy"><div><h3>Elbe Herz Appartements</h3><p>€€ · Appartements, Wittenberge</p><span class="km">🚗 20 Min. mit dem Auto</span></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a></div>
+    </div>
     <p class="x-note">Preise variieren je nach Buchungszeitpunkt.</p>
   </div>
 </section>
