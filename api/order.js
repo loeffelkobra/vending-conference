@@ -6,6 +6,7 @@
 const { stripe, configured, send } = require('./_lib/stripe');
 const { validSid, loadSession, summarize } = require('./_lib/order');
 const { markUpsellFromSession } = require('./_lib/upsell');
+const { ticketsFor, syncOrder } = require('./_lib/tickets');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'method_not_allowed' });
@@ -22,7 +23,11 @@ module.exports = async function handler(req, res) {
       const changed = await markUpsellFromSession(up, sid);
       if (changed) s = await loadSession(sid);
     }
-    return send(res, 200, summarize(s));
+    const o = summarize(s);
+    o.tickets = ticketsFor(o).map((t) => ({ idx: t.idx, name: t.name, code: t.code, upsell: t.is_upsell }));
+    /* Supabase aktuell halten, falls der Webhook (noch) nicht eingerichtet ist */
+    await syncOrder(o, s).catch((e) => console.error('[order] supabase', e.message));
+    return send(res, 200, o);
   } catch (e) {
     console.error('[order]', e.status, e.code, e.message);
     return send(res, e.status === 404 ? 404 : 502, { error: e.status === 404 ? 'not_found' : 'stripe_error' });

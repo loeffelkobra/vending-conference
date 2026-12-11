@@ -110,8 +110,55 @@ h1 span{display:block}
 .bank dt{color:var(--muted)}
 .bank dd{font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
 .lines .up{color:var(--green)}
-.unpaid .qr{filter:blur(5px);opacity:.6}
-.unpaid .tk-r small::after{content:' nach Zahlung'}
+/* Ein Ticket statt aller: Stapel-Optik + Hinweis auf die übrigen */
+.tk-stack{position:relative;isolation:isolate}
+[hidden]{display:none !important}
+.tk-stack.more{padding-bottom:16px}
+.tk-stack.more::before,.tk-stack.more::after{content:"";position:absolute;z-index:-1;border-radius:18px;background:#4A3C31}
+.tk-stack.more::before{left:12px;right:12px;top:12px;bottom:8px;opacity:.55}
+.tk-stack.more::after{left:26px;right:26px;top:24px;bottom:0;opacity:.28}
+.tk-stack.vip.more::before,.tk-stack.vip.more::after{background:#5A4A2A}
+.tk-more{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.tk-more .av{display:flex;padding-left:8px;flex:none}
+.tk-more .av i{width:32px;height:32px;margin-left:-8px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;background:var(--orange-soft);color:var(--orange-dk)}
+.tk-more .av i.n{background:var(--ink);color:#fff}
+.tk-more b{display:block;font-size:14.5px}
+.tk-more span{font-size:13px;color:var(--muted)}
+.tk-more span em{font-style:normal;color:var(--ink2);font-weight:600}
+
+/* Proforma-Rechnung */
+.pf{margin-top:18px;display:grid;grid-template-columns:190px 1fr;gap:22px;padding:24px;align-items:center;overflow:hidden;position:relative}
+.pf::before{content:"";position:absolute;left:-60px;top:-60px;width:330px;height:330px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,98,0,.13),rgba(255,98,0,0));pointer-events:none}
+.pf-doc{position:relative;width:170px;aspect-ratio:210/297;margin:4px auto;border-radius:8px;background:#fff;border:1px solid #E7E7EB;box-shadow:0 2px 4px rgba(17,17,19,.05),0 26px 40px -18px rgba(17,17,19,.35);transform:rotate(-4deg);padding:16px 14px;overflow:hidden;cursor:pointer;transition:transform .3s}
+.pf-doc:hover{transform:rotate(-2deg) translateY(-3px)}
+.pf-doc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--orange)}
+.pf-doc .lg{display:flex;align-items:center;gap:5px;font-size:6.5px;font-weight:800;letter-spacing:.06em}
+.pf-doc .lg i{width:11px;height:11px;border-radius:3px;background:var(--orange)}
+.pf-doc .tt{margin-top:12px;font-size:9px;font-weight:800;letter-spacing:.02em}
+.pf-doc .nr{font-size:6px;color:var(--muted)}
+.pf-doc .ln{margin-top:7px;height:4px;border-radius:2px;background:#EEEEF1}
+.pf-doc .ln.s{width:55%}.pf-doc .ln.m{width:75%}
+.pf-doc .tb{margin-top:12px;border-top:1px solid #EEE;padding-top:6px;display:grid;gap:5px}
+.pf-doc .tb div{display:flex;justify-content:space-between;gap:6px}
+.pf-doc .tb span{height:4px;border-radius:2px;background:#EEEEF1;flex:1}
+.pf-doc .tb span+span{flex:none;width:22px}
+.pf-doc .sm{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-radius:5px;background:var(--ink);color:#fff;font-size:7px;font-weight:700}
+.pf-doc .sm b{font-size:9.5px;color:#FF8A3D}
+.pf-doc .st{position:absolute;right:10px;top:76px;transform:rotate(-12deg);padding:3px 7px;border:2px solid var(--orange);border-radius:5px;color:var(--orange);font-size:8px;font-weight:900;letter-spacing:.12em;opacity:.85}
+.pf-doc .st.ok{border-color:var(--green);color:var(--green)}
+.pf-b{position:relative}
+.pf-k{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--orange-soft);color:var(--orange-dk);font-size:12px;font-weight:700}
+.pf-b h2{margin-top:10px;font-size:22px;letter-spacing:-.015em}
+.pf-b p{margin-top:6px;font-size:14.5px;color:var(--ink2)}
+.pf-bank{margin-top:14px;padding:4px 14px;border-radius:14px;background:#FFF8EC;border:1px solid #F5DDB0}
+.pf-bank .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0}
+.pf-bank .r+.r{border-top:1px solid #F3E3C3}
+.pf-bank small{display:block;font-size:11.5px;color:var(--muted)}
+.pf-bank b{display:block;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pf-bank button{flex:none;border:0;background:none;color:var(--orange-dk);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 4px}
+.pf-act{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.pf-act .btn2 svg{width:16px;height:16px}
+@media(max-width:600px){.pf{grid-template-columns:1fr;padding:20px;gap:14px}.pf-doc{width:150px}.pf-act .btn2{flex:1 1 100%;justify-content:center}}
 body.ld .main{opacity:0}
 .main{transition:opacity .35s}
 .mail{margin-top:16px;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--orange-soft);font-size:13px;color:#5A2A00}
@@ -239,9 +286,30 @@ body.ld .main{opacity:0}
         <div class="sec-h"><div><h2>Deine Tickets</h2><small data-tk-sub></small></div><span class="tag" data-tk-tag>✓ Gültig</span></div>
         <div class="tks" data-tickets></div>
         <div class="tk-act">
-          <a class="btn2 dark" href="#" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Tickets als PDF</a>
+          <a class="btn2 dark" href="#" data-print data-print-l><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Tickets als PDF</a>
           <a class="btn2" href="#" data-noop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Zu Apple Wallet</a>
           <a class="btn2" href="#" data-ics><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>In den Kalender</a>
+        </div>
+      </section>
+
+      <section class="card pf" data-pf>
+        <div class="pf-doc" data-pf-doc role="button" tabindex="0" aria-label="Proforma-Rechnung herunterladen">
+          <div class="lg"><i></i>VENDING SUMMIT</div>
+          <div class="tt">PROFORMA-RECHNUNG</div><div class="nr" data-pf-nr>PF-VS27-000000</div>
+          <div class="ln m"></div><div class="ln s"></div><div class="ln s"></div>
+          <div class="tb"><div><span></span><span></span></div><div><span></span><span></span></div><div><span></span><span></span></div></div>
+          <span class="st" data-pf-st>OFFEN</span>
+          <div class="sm"><span>Gesamt</span><b data-pf-sum>0 €</b></div>
+        </div>
+        <div class="pf-b">
+          <span class="pf-k">📄 PDF · sofort verfügbar</span>
+          <h2>Deine Proforma-Rechnung</h2>
+          <p data-pf-p></p>
+          <div class="pf-bank" data-pf-bank hidden></div>
+          <div class="pf-act">
+            <button class="btn2 dark" type="button" data-pf-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Proforma-Rechnung (PDF)</button>
+            <a class="btn2" href="#" target="_blank" rel="noopener" data-pf-inv hidden>Rechnung ansehen</a>
+          </div>
         </div>
       </section>
 
@@ -303,6 +371,8 @@ body.ld .main{opacity:0}
 <footer class="foot">© 2026 SpätiMat GmbH <a href="https://www.spaetimat.com/privacy-policy">Impressum</a><a href="https://www.spaetimat.com/datenschutz">Datenschutz</a><a href="https://www.spaetimat.com/agb">AGB</a></footer>
 <div class="draft">Entwurf</div>
 
+<script src="/js/qrcode.js"></script>
+<script src="/js/vs-pdf.js"></script>
 <script>
 (function(){
 var q = new URLSearchParams(location.search);
@@ -323,8 +393,18 @@ function fromParams(){
   var tnet = Math.round(per*qty*100)/100, hnet = hotel ? rooms*160 : 0;
   var vat = Math.round(tnet*0.19*100)/100, vatH = Math.round(hnet*0.07*100)/100;
   return { first:first, last:last, email:email, type:type, qty:qty, hotel:hotel, rooms:rooms, att:att, tname:PK.name,
-    order:g('order','VS27-10482'), pay:g('pay','Kreditkarte'), paid:true, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH,
-    total: Math.round((tnet+vat+hnet+vatH)*100)/100, upQty: parseInt(g('upq','0'),10) || 0, upTotal: parseFloat(g('upt','0')) || 0 };
+    order:g('order','VS27-104823'), pay:g('pay','Kreditkarte'), paid: g('pay','') !== 'Überweisung', tnet:tnet, hnet:hnet, vat:vat, vatH:vatH,
+    total: Math.round((tnet+vat+hnet+vatH)*100)/100, upQty: parseInt(g('upq','0'),10) || 0, upTotal: parseFloat(g('upt','0')) || 0,
+    upUnit: Math.round(per*100*0.75)/100, company:g('company',''), street:g('street',''), zip:g('zip',''), city:g('city',''), country:'' };
+}
+/* Demo: Ticket-Codes im gleichen Format wie der Server (echte Codes kommen aus /api/order) */
+function demoTickets(D){
+  var n = D.qty + (D.upQty||0), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = [];
+  for(var i=1;i<=n;i++){ var h = 0, base = D.order + '-' + ('0'+i).slice(-2), c = '';
+    for(var j=0;j<base.length;j++) h = (h*31 + base.charCodeAt(j)) >>> 0;
+    for(var k=0;k<6;k++){ c += A[h % 32]; h = Math.floor(h/32) + 7919*(k+1); }
+    out.push({idx:i, code: base + '-' + c, name: i===1 ? D.first+' '+D.last : (D.att[i-2] || '')}); }
+  return out;
 }
 /* Echte Bestellung aus /api/order */
 function fromApi(o){
@@ -333,7 +413,9 @@ function fromApi(o){
     att:(o.attendees||[]).map(function(a){ return a.name || ''; }), tname:o.ticketName, order:o.order, pay:o.payment, paid:o.paid,
     tnet:cents(t.ticketNet), hnet:cents(t.hotelNet), vat:cents(t.vatTicket), vatH:cents(t.vatHotel), total:cents(t.total),
     upQty: up.status === 'paid' ? up.qty : 0, upTotal: up.status === 'paid' ? cents(up.total) : 0,
-    transfer:o.transfer, invoice:o.invoice };
+    transfer:o.transfer, invoice:o.invoice, tickets:o.tickets, upUnit: cents(up.unit || 0),
+    company:o.company, vatId:o.vat_id, street:o.street, zip:o.zip, city:o.city, country:o.country,
+    date: o.created ? new Date(o.created*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '' };
 }
 
 function render(D){
@@ -353,21 +435,27 @@ document.querySelector('[data-tk-sub]').textContent = PK.name + '-Ticket · ' + 
 document.querySelector('[data-lose]').textContent = qty;
 document.querySelector('[data-win-h]').textContent = qty===1 ? 'Du bist im Gewinnspiel!' : 'Ihr seid mit '+qty+' Losen im Gewinnspiel!';
 
-/* Deko-QR (echter QR-Code kommt später aus dem Ticketsystem) */
-function qr(seed){ var s = seed, rnd = function(){ s = (s*9301+49297)%233280; return s/233280; }, n = 21, out = '';
-  for(var y=0;y<n;y++) for(var x=0;x<n;x++){ var f=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7), on;
-    if(f){ var fx=x<7?x:x-(n-7), fy=y<7?y:y-(n-7); on = fx===0||fx===6||fy===0||fy===6||(fx>=2&&fx<=4&&fy>=2&&fy<=4); } else on = rnd()<.48;
-    if(on) out += '<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'; }
-  return '<svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">'+out+'</svg>'; }
-var tk = '';
-for(var k=1;k<=qty;k++){
-  var nm = k===1 ? first+' '+last : att[k-2], no = order.replace(/\D/g,'').slice(-5) + '-' + ('0'+k).slice(-2);
-  tk += '<div class="tk'+(type==='vip'?' vip':'')+(nm?'':' tk-empty')+'"><div class="tk-l"><div class="tk-k">Vending Summit 2027 · Ticket '+k+'/'+qty+'</div><div class="tk-t">'+PK.name+'-Ticket</div>'
-    + '<div class="tk-n">'+(nm ? esc(nm) : 'Name noch offen <small><a href="#" data-noop>Teilnehmer jetzt eintragen →</a></small>')+'</div>'
-    + '<div class="tk-f"><span>Datum<b>12.06.2027</b></span><span>Einlass<b>ab 8:30 Uhr</b></span><span>Ticket-Nr.<b>'+no+'</b></span></div></div>'
-    + '<div class="tk-r">'+qr(1000+k*97)+'<small>EINLASS-CODE</small></div></div>';
+/* Echter QR-Code (qrcode-generator) als SVG */
+function qrSvg(text){
+  if(!window.qrcode) return '';
+  var Q = qrcode(0,'M'); Q.addData(text); Q.make(); var n = Q.getModuleCount(), d = '';
+  for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(Q.isDark(y,x)) d += 'M'+x+' '+y+'h1v1h-1z';
+  return '<svg class="qr" viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges" aria-label="QR-Code"><path d="'+d+'"/></svg>'; }
+var TL = D.tickets && D.tickets.length ? D.tickets : demoTickets(D);
+D.tickets = TL;
+var t1 = TL[0], no1 = t1.code.split('-').slice(1,3).join('-');
+var tk = '<div class="tk-stack'+(type==='vip'?' vip':'')+(TL.length>1?' more':'')+'"><div class="tk'+(type==='vip'?' vip':'')+'"><div class="tk-l"><div class="tk-k">Vending Summit 2027 · Ticket 1/'+TL.length+'</div><div class="tk-t">'+PK.name+'-Ticket</div>'
+  + '<div class="tk-n">'+esc(t1.name || (first+' '+last))+'</div>'
+  + '<div class="tk-f"><span>Datum<b>12.06.2027</b></span><span>Einlass<b>ab 8:30 Uhr</b></span><span>Ticket-Nr.<b>'+no1+'</b></span></div></div>'
+  + '<div class="tk-r">'+qrSvg(t1.code)+'<small>EINLASS-CODE</small></div></div></div>';
+if(TL.length > 1){
+  var others = TL.slice(1), named = others.filter(function(t){ return t.name; });
+  var av = others.slice(0,3).map(function(t){ var p = (t.name||'').trim().split(/\s+/); return '<i>'+esc(t.name ? (p[0][0] + (p.length>1 ? p[p.length-1][0] : '')).toUpperCase() : '?')+'</i>'; }).join('') + (others.length>3 ? '<i class="n">+'+(others.length-3)+'</i>' : '');
+  tk += '<div class="tk-more"><span class="av">'+av+'</span><div><b>+ '+others.length+' weitere'+(others.length===1?'s Ticket':' Tickets')+', alle mit eigenem QR-Code</b>'
+    + '<span>Alle '+TL.length+' Tickets sind per E-Mail an <em>'+esc(email)+'</em> unterwegs und im PDF enthalten'+(named.length < others.length ? ' · '+(others.length-named.length)+' Name'+(others.length-named.length===1?'':'n')+' noch offen' : '')+'.</span></div></div>';
 }
 document.querySelector('[data-tickets]').innerHTML = tk;
+var pl0 = document.querySelector('[data-print-l]'); if(pl0) pl0.lastChild.textContent = TL.length > 1 ? 'Alle '+TL.length+' Tickets als PDF' : 'Ticket als PDF';
 
 var lines = '<div><span>'+PK.name+'-Ticket · '+(D.qty===1?'Einzelticket':D.qty+' Personen')+'</span><span>'+eur(tnet)+'</span></div>'
   + (hotel ? '<div><span>Hotel Deutscher Kaiser · '+rooms+' DZ</span><span>'+eur(hnet)+'</span></div>' : '')
@@ -379,18 +467,40 @@ if(D.invoice && D.invoice.url){ var iv = document.querySelector('[data-invoice]'
 if(!D.paid){
   var pl = document.querySelector('[data-pill]'); pl.classList.add('open'); pl.lastChild.textContent = 'Bestellung eingegangen · Zahlung offen';
   var pt = document.querySelector('[data-paid-tag]'); pt.textContent = 'Zahlung offen'; pt.classList.add('open');
-  var tt = document.querySelector('[data-tk-tag]'); tt.textContent = 'Nach Zahlung'; tt.classList.add('open');
-  document.querySelector('[data-tickets]').classList.add('unpaid');
-  document.querySelectorAll('[data-print]').forEach(function(x){ x.style.display = 'none'; });
-  var ml = document.querySelector('.mail span'); if(ml) ml.textContent = 'Sobald deine Zahlung eingegangen ist, schicken wir dir Tickets mit QR-Code und die Rechnung per E-Mail.';
-  document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + (qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist') + ' reserviert. Sobald deine Überweisung da ist, schicken wir alles an <b>'+esc(email)+'</b>.';
-  var tr = D.transfer;
-  if(tr){ var bx = document.createElement('div'); bx.className = 'bank';
-    bx.innerHTML = '<h3>Bitte überweise jetzt '+eur(cents(tr.amount))+'</h3><p>Wichtig: Gib den Verwendungszweck genau so an, dann wird deine Zahlung automatisch zugeordnet.</p><dl>'
-      + (tr.holder?'<dt>Empfänger</dt><dd>'+esc(tr.holder)+'</dd>':'') + '<dt>IBAN</dt><dd>'+esc(tr.iban||'')+'</dd>' + (tr.bic?'<dt>BIC</dt><dd>'+esc(tr.bic)+'</dd>':'')
-      + '<dt>Verwendungszweck</dt><dd>'+esc(tr.reference||'')+'</dd><dt>Betrag</dt><dd>'+eur(cents(tr.amount))+'</dd></dl>';
-    var tsec = document.querySelector('[data-tickets]').parentNode; tsec.insertBefore(bx, document.querySelector('[data-tickets]')); }
+  var ml = document.querySelector('.mail span'); if(ml) ml.textContent = 'Tickets und Proforma-Rechnung sind per E-Mail unterwegs. Die endgültige Rechnung kommt nach Zahlungseingang.';
+  document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + (qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist') + ' schon per E-Mail an <b>'+esc(email)+'</b> unterwegs. Bitte überweise den Betrag mit deiner Proforma-Rechnung.';
 }
+
+/* Proforma-Rechnung */
+var upNet = D.upQty ? Math.round(D.upUnit*D.upQty*100)/100 : 0, upVat = Math.round(upNet*0.19*100)/100;
+var grand = Math.round((total + (D.upQty ? upNet + upVat : 0))*100)/100;
+var tr = D.transfer ? { iban:D.transfer.iban, bic:D.transfer.bic, holder:D.transfer.holder, reference:D.transfer.reference, amount: cents(D.transfer.amount) }
+  : (!D.paid ? { holder:'SpätiMat GmbH', iban:'DE00 0000 0000 0000 0000 00', bic:'', reference:order, amount:grand } : null);
+var PF = { order:order, date:D.date, first:first, last:last, email:email, company:D.company, vatId:D.vatId, street:D.street, zip:D.zip, city:D.city, country:D.country,
+  type:type, tname:PK.name, qty:D.qty, hotel:hotel, rooms:rooms, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH, upQty:D.upQty||0, upNet:upNet, upVat:upVat,
+  paid:D.paid, payMethod:pay, transfer:tr, tickets:TL };
+document.querySelector('[data-pf-nr]').textContent = 'PF-' + order;
+document.querySelector('[data-pf-sum]').textContent = eur(grand);
+var stp = document.querySelector('[data-pf-st]'); stp.textContent = D.paid ? 'BEZAHLT' : 'OFFEN'; stp.classList.toggle('ok', D.paid);
+document.querySelector('[data-pf-p]').innerHTML = D.paid
+  ? 'Für deine Buchhaltung: alle Positionen mit ausgewiesener MwSt. Bezahlt per <b>'+esc(pay)+'</b>. Die endgültige Rechnung bekommst du zusätzlich per E-Mail.'
+  : 'Damit kannst du bequem überweisen oder die Zahlung intern freigeben lassen. Betrag: <b>'+eur(tr.amount)+'</b>.';
+if(!D.paid && tr){
+  var bk = document.querySelector('[data-pf-bank]'), rows = [['Empfänger', tr.holder], ['IBAN', tr.iban, 1], ['BIC', tr.bic], ['Verwendungszweck', tr.reference, 1]];
+  var fmt = function(k, v){ return k === 'IBAN' ? String(v).replace(/\s/g,'').replace(/(.{4})/g,'$1 ').trim() : v; };
+  bk.innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){ return '<div class="r"><span><small>'+r[0]+'</small><b>'+esc(fmt(r[0], r[1]))+'</b></span>' + (r[2] ? '<button type="button" data-copy-v="'+esc(r[1])+'">Kopieren</button>' : '') + '</div>'; }).join('')
+    + '<div class="r"><span><small>Betrag</small><b>'+eur(tr.amount)+'</b></span></div>';
+  bk.hidden = false;
+  bk.querySelectorAll('[data-copy-v]').forEach(function(btn){ btn.addEventListener('click', function(){ var v = btn.getAttribute('data-copy-v').replace(/\s/g,'');
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ btn.textContent = 'Kopiert ✓'; setTimeout(function(){ btn.textContent = 'Kopieren'; }, 1600); }, function(){ prompt('Kopieren:', v); }); }); });
+  /* offene Zahlung: Proforma ganz nach oben */
+  var pfs = document.querySelector('[data-pf]'); pfs.parentNode.insertBefore(pfs, pfs.parentNode.firstElementChild);
+  pfs.style.marginTop = '0'; pfs.nextElementSibling.style.marginTop = '18px';
+}
+if(D.invoice && D.invoice.url && D.paid){ var pi2 = document.querySelector('[data-pf-inv]'); pi2.href = D.invoice.url; pi2.hidden = false; }
+function dlPf(e){ if(e) e.preventDefault(); if(window.VSPDF) VSPDF.download('Proforma-Rechnung-'+order+'.pdf', VSPDF.proforma(PF)); }
+document.querySelector('[data-pf-dl]').addEventListener('click', dlPf);
+var pdoc = document.querySelector('[data-pf-doc]'); pdoc.addEventListener('click', dlPf); pdoc.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') dlPf(e); });
 
 var I = {
   cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/>',
@@ -409,7 +519,8 @@ steps += st('pin','Anreise planen','Dorfstraße 80/81, 19348 Düpow · Parkplät
 document.querySelector('[data-steps]').innerHTML = steps;
 
 /* PDF: Druckdialog mit Druck-Layout (nur Tickets) -> "Als PDF speichern" */
-document.querySelectorAll('[data-print]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); window.print(); }); });
+document.querySelectorAll('[data-print]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault();
+  if(window.VSPDF) VSPDF.download('Tickets-Vending-Summit-2027-'+order+'.pdf', VSPDF.tickets(PF)); else window.print(); }); });
 
 /* Empfehlungslink */
 var code = (first.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8) || 'VS') + order.replace(/\D/g,'').slice(-3);

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<title>Admin · Vending Summit 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111113;--ink2:#3B3B40;--muted:#6E6E76;--line:#E4E4E8;--line2:#D6D6DC;--bg:#F6F6F8;--card:#fff;
+  --orange:#FF6200;--orange-dk:#E04500;--orange-soft:#FFF1E6;--green:#127A3A;--green-soft:#E8F6EE;--amber:#8A5A00;--amber-soft:#FFF4D6;--red:#B42318;--red-soft:#FDECEC;
+  --sans:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--display:'Archivo','Geist',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:17px;letter-spacing:-.02em}
+.logo img{height:28px;width:auto}
+.logo span{padding-left:10px;border-left:2px solid var(--line2);color:var(--orange)}
+.top .sp{flex:1}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ib{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600}
+.ib svg{width:16px;height:16px}
+.ib:hover{border-color:var(--line2)}
+
+.banner{margin-top:18px;padding:11px 14px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:13.5px;font-weight:600}
+
+h1{margin-top:28px;font-size:26px;letter-spacing:-.02em}
+.sub{margin-top:2px;font-size:14px;color:var(--muted)}
+
+/* Kennzahlen */
+.kpis{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.kpi .k{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kpi .k i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg);color:var(--ink2);font-style:normal}
+.kpi .k i svg{width:16px;height:16px}
+.kpi .v{margin-top:12px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:44px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-family:var(--sans);font-stretch:100%;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
+.kpi .d{margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.bar{margin-top:14px;display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;background:var(--bg)}
+.bar span{display:block;height:100%}
+.bar .p{background:var(--green);border-radius:4px}
+.bar .o{background:#F2B544;border-radius:4px}
+.lg{margin-top:8px;display:flex;gap:14px;font-size:12.5px;color:var(--ink2)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:8px;height:8px;border-radius:2px}
+
+.mini{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mini span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.mini b{display:block;margin-top:4px;font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* Ticket prüfen */
+.row2{margin-top:14px;display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.chk{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px}
+.chk h2{font-size:15px}
+.chk p{font-size:13px;color:var(--muted)}
+.chk form{margin-left:auto;display:flex;gap:8px;flex:1;max-width:460px;min-width:260px}
+.in{flex:1;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-size:14px}
+.in:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:transparent}
+.btn{height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.btn.or{background:var(--orange)}
+.res{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;border-radius:12px;font-size:14px}
+.res.ok{background:var(--green-soft)}.res.open{background:var(--amber-soft)}.res.bad{background:var(--red-soft);color:var(--red)}
+.res b{font-size:16px}
+.res .act{margin-left:auto;display:flex;gap:8px}
+
+/* Bestellungen */
+.orders{margin:14px 0 50px}
+.oh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.oh h2{font-size:16px}
+.oh .sp{flex:1}
+.oh .in{max-width:280px;height:36px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.o{cursor:pointer}
+tr.o:hover td{background:#FBFBFC}
+td.c-date{white-space:nowrap}
+th:first-child,td:first-child{padding-left:18px}
+th:last-child,td:last-child{padding-right:18px}
+.tw{overflow-x:auto}
+td.c-pay{font-size:13px;color:var(--ink2);max-width:150px}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+.nm b{display:block;font-weight:600}
+.nm span{font-size:12.5px;color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.chip svg{width:12px;height:12px}
+.chip.ok{background:var(--green-soft);color:var(--green)}
+.chip.open{background:var(--amber-soft);color:var(--amber)}
+.chip.vip{background:#FBF3E2;color:#8A6420}
+.chip.basic{background:var(--bg);color:var(--ink2)}
+.sm{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.sm.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+tr.det td{background:#FBFBFC;padding:10px 18px 16px}
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.att div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px}
+.att code{font-size:11.5px;color:var(--muted)}
+.empty{padding:40px 18px;text-align:center;color:var(--muted);font-size:14px}
+
+/* Login */
+.login{max-width:380px;margin:12vh auto 0;padding:28px;text-align:center}
+.login h1{margin-top:14px;font-size:22px}
+.login p{margin-top:4px;font-size:14px;color:var(--muted)}
+.login form{margin-top:18px;display:grid;gap:10px}
+.login .err{color:var(--red);font-size:13px;font-weight:600}
+
+@media(max-width:1000px){.mini{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .kpis{grid-template-columns:1fr}
+  .mini{grid-template-columns:1fr 1fr}
+  .kpi .v{font-size:38px}
+  .top .lbl{display:none}
+  .top-in{gap:8px}
+  .logo{gap:8px;font-size:14px}
+  .logo img{height:22px}
+  .logo span{padding-left:8px}
+  .ib{padding:0 9px}
+  .seg button{padding:6px 9px}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.o{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date st" "buyer amt" "no qty" "act act";gap:4px 12px;align-items:center}
+  tr.o td{padding:0;border:0;background:none !important;width:auto}
+  tr.o td.c-date{grid-area:date;font-size:12px;color:var(--muted)}
+  tr.o td.c-st{grid-area:st;justify-self:end}
+  tr.o td.c-buyer{grid-area:buyer;min-width:0}
+  tr.o td.c-amt{grid-area:amt;font-weight:700}
+  tr.o td.c-no{grid-area:no;font-size:12px;color:var(--muted)}
+  tr.o td.c-qty{grid-area:qty;font-size:12px;color:var(--muted)}
+  tr.o td.c-type,tr.o td.c-pay{display:none}
+  tr.o td.c-act{grid-area:act;text-align:left}
+  tr.o td.c-act:empty{display:none}
+  tr.o td.c-act .sm{margin-top:6px;width:100%}
+  tr.det td{border-bottom:1px solid var(--line)}
+}
+</style>
+</head><body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/admin"><img src="/img/entwurf/vs-logo-black.png" width="400" height="95" alt="Vending Summit"><span>Admin</span></a>
+    <div class="sp"></div>
+    <div class="seg" data-auth hidden aria-label="Datenquelle"><button type="button" data-mode="live" class="on">Live</button><button type="button" data-mode="test">Test</button></div>
+    <button class="ib" type="button" data-reload data-auth hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg><span class="lbl">Aktualisieren</span></button>
+    <button class="ib" type="button" data-logout data-auth hidden aria-label="Abmelden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span class="lbl">Abmelden</span></button>
+  </div>
+</header>
+
+<section class="card login" data-login hidden>
+  <img src="/img/entwurf/vs-logo-black.png" width="400" height="95" alt="" style="height:30px;width:auto;margin:0 auto">
+  <h1>Admin-Bereich</h1>
+  <p>Ticketverkauf Vending Summit 2027</p>
+  <form data-login-form>
+    <input class="in" type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required>
+    <button class="btn or" type="submit">Anmelden</button>
+    <div class="err" data-login-err></div>
+  </form>
+</section>
+
+<main class="wrap" data-app hidden>
+  <div class="banner" data-demo hidden>Demo-Daten: Supabase oder ADMIN_PASSWORD ist in Vercel noch nicht eingerichtet. Die Zahlen unten sind Beispiele.</div>
+  <h1>Ticketverkauf</h1>
+  <p class="sub" data-updated>Vending Summit 2027 · 12. Juni 2027, Düpow</p>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></i>Bestellungen</div>
+      <div class="v" data-v="orders">0</div>
+      <div class="d" data-d="orders"></div>
+    </div>
+    <div class="kpi">
+      <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i>Teilnehmer registriert</div>
+      <div class="v" data-v="tickets">0</div>
+      <div class="d" data-d="tickets"></div>
+    </div>
+    <div class="kpi">
+      <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Davon bezahlt</div>
+      <div class="v" data-v="paid">0</div>
+      <div class="bar" role="img" data-bar><span class="p"></span><span class="o"></span></div>
+      <div class="lg"><span><i style="background:var(--green)"></i><b data-lg-p>0</b>&nbsp;bezahlt</span><span><i style="background:#F2B544"></i><b data-lg-o>0</b>&nbsp;Zahlung offen</span></div>
+    </div>
+  </section>
+
+  <section class="mini">
+    <div><span>Umsatz bezahlt</span><b data-m="revenuePaid">0 €</b></div>
+    <div><span>Umsatz offen</span><b data-m="revenueOpen">0 €</b></div>
+    <div><span>Basic / VIP</span><b data-m="split">0 / 0</b></div>
+    <div><span>Hotelzimmer</span><b data-m="hotelRooms">0</b></div>
+    <div><span>Eingecheckt</span><b data-m="checkedIn">0</b></div>
+  </section>
+
+  <section class="card row2">
+    <div class="chk">
+      <div><h2>Ticket prüfen</h2><p>QR-Code scannen oder Code eintippen, z. B. VS27-123456-01-ABCDEF</p></div>
+      <form data-check><input class="in" name="code" placeholder="Ticket-Code" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Prüfen</button></form>
+      <div class="res" data-res hidden></div>
+    </div>
+  </section>
+
+  <section class="card orders">
+    <div class="oh">
+      <h2>Bestellungen</h2>
+      <div class="seg" data-filter><button type="button" data-f="all" class="on">Alle</button><button type="button" data-f="open">Zahlung offen</button><button type="button" data-f="paid">Bezahlt</button></div>
+      <div class="sp"></div>
+      <input class="in" type="search" placeholder="Suchen: Name, Firma, E-Mail, Nr." data-search>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Datum</th><th>Bestellung</th><th>Käufer</th><th>Ticket</th><th class="num">Personen</th><th>Zahlart</th><th class="num">Betrag</th><th>Status</th><th></th></tr></thead>
+      <tbody data-rows></tbody>
+    </table></div>
+    <div class="empty" data-empty hidden>Keine Bestellungen gefunden.</div>
+  </section>
+</main>
+
+<script>
+(function(){
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var eur = function(c){ return (c/100).toLocaleString('de-DE',{minimumFractionDigits:0, maximumFractionDigits:2}) + ' €'; };
+var num = function(n){ return Number(n).toLocaleString('de-DE'); };
+var KEY = 'vs27_admin', mode = 'live', filter = 'all', data = null, demo = false, open = {};
+var pw = ''; try { pw = sessionStorage.getItem(KEY) || ''; } catch(_){}
+
+function api(qs, body){
+  return fetch('/api/admin' + (qs || ''), body ? { method:'POST', headers:{'Content-Type':'application/json','x-admin-key':pw}, body:JSON.stringify(body) } : { headers:{'x-admin-key':pw}, cache:'no-store' })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ d._s = r.status; return d; }); });
+}
+function show(app){ $$('[data-auth]').forEach(function(e){ e.hidden = !app; }); $('[data-app]').hidden = !app; $('[data-login]').hidden = app; }
+
+/* Demo-Daten, solange Supabase/Passwort fehlen */
+function demoData(){
+  var F = ['Lena Kraft','Tom Becker','Aylin Demir','Marco Vogel','Sven Hartmann','Julia Neumann','Kai Schröder','Nina Wolf','Paul Richter','Mehmet Yilmaz','Sarah Klein','Jan Fischer','Laura Braun','Tim Krüger'];
+  var C = ['Kraft Automaten GmbH','','Snack&Go UG','Vogel Vending','','Neumann Kiosk-Systeme','','','Richter Automaten','24/7 Yilmaz','','Fischer Food GmbH','',''];
+  var P = ['Visa •••• 4242','Überweisung','Apple Pay (Visa •••• 1881)','PayPal','Mastercard •••• 4444','Überweisung','Klarna','Google Pay (Visa •••• 0077)','Überweisung','Visa •••• 9001','PayPal','Überweisung','Apple Pay (Mastercard •••• 2210)','Visa •••• 5556'];
+  var Q = [2,1,4,1,1,3,2,1,2,4,1,2,1,1], T = ['basic','basic','basic','vip','basic','basic','vip','basic','basic','basic','vip','basic','basic','basic'];
+  var orders = F.map(function(n, i){
+    var per = T[i]==='vip' ? (Q[i]>=4?34975:Q[i]>=2?42450:49900) : (Q[i]>=4?6225:Q[i]>=2?7450:8900), rooms = i%3===0 ? Math.ceil(Q[i]/2) : 0;
+    var total = Math.round(per*Q[i]*1.19) + Math.round(rooms*16000*1.07), paid = P[i] !== 'Überweisung' || i === 5;
+    var att = []; for(var k=1;k<=Q[i];k++) att.push({ code:'VS27-'+(104800+i*37)+'-0'+k+'-'+'K3F9QAZZ81PLH2J7WEABCDEF'.substr((i+k)%18,6), name: k===1 ? n : (k===2 && i%2 ? '' : 'Begleitung '+k), checked_in:false });
+    return { order_no:'VS27-'+(104800+i*37), created_at:new Date(Date.now()-i*86400000*1.7).toISOString(), name:n, company:C[i], email:n.toLowerCase().replace(/ /g,'.').replace(/ö/g,'oe').replace(/ü/g,'ue')+'@example.com',
+      type:T[i], tickets:Q[i], hotel_rooms:rooms, pay_method:P[i], paid:paid, paid_manually:i===5, total:total, attendees:att };
+  });
+  return compute(orders);
+}
+function compute(orders){
+  var s = { orders:orders.length, ordersPaid:0, tickets:0, ticketsPaid:0, ticketsNamed:0, basic:0, vip:0, hotelRooms:0, checkedIn:0, revenuePaid:0, revenueOpen:0 };
+  orders.forEach(function(o){ s.tickets += o.tickets; if(o.paid){ s.ordersPaid++; s.ticketsPaid += o.tickets; s.revenuePaid += o.total; } else s.revenueOpen += o.total;
+    s[o.type==='vip'?'vip':'basic'] += o.tickets; s.hotelRooms += o.hotel_rooms || 0;
+    (o.attendees||[]).forEach(function(a){ if(a.name) s.ticketsNamed++; if(a.checked_in) s.checkedIn++; }); });
+  return { stats:s, orders:orders };
+}
+
+function load(){
+  if(demo){ render(); return; }
+  return api('?view=dashboard&mode=' + mode).then(function(d){
+    if(d._s === 401){ pw = ''; try{ sessionStorage.removeItem(KEY); }catch(_){} show(false); $('[data-login-err]').textContent = 'Passwort falsch.'; return; }
+    if(d._s !== 200){ demo = true; data = demoData(); }
+    else data = d;
+    show(true); render();
+  }).catch(function(){ demo = true; data = demoData(); show(true); render(); });
+}
+
+function render(){
+  $('[data-demo]').hidden = !demo;
+  var s = data.stats, openT = s.tickets - s.ticketsPaid;
+  $('[data-v="orders"]').textContent = num(s.orders);
+  $('[data-d="orders"]').textContent = num(s.ordersPaid) + ' bezahlt · ' + num(s.orders - s.ordersPaid) + ' Zahlung offen';
+  $('[data-v="tickets"]').textContent = num(s.tickets);
+  $('[data-d="tickets"]').textContent = num(s.ticketsNamed) + ' mit Namen · ' + num(s.tickets - s.ticketsNamed) + ' Namen noch offen';
+  var pct = s.tickets ? Math.round(s.ticketsPaid / s.tickets * 100) : 0;
+  $('[data-v="paid"]').innerHTML = num(s.ticketsPaid) + '<small>' + pct + ' %</small>';
+  var bar = $('[data-bar]'); bar.children[0].style.width = (s.tickets ? s.ticketsPaid / s.tickets * 100 : 0) + '%'; bar.children[1].style.width = (s.tickets ? openT / s.tickets * 100 : 0) + '%';
+  bar.setAttribute('aria-label', s.ticketsPaid + ' von ' + s.tickets + ' Teilnehmern bezahlt');
+  $('[data-lg-p]').textContent = num(s.ticketsPaid); $('[data-lg-o]').textContent = num(openT);
+  $('[data-m="revenuePaid"]').textContent = eur(s.revenuePaid);
+  $('[data-m="revenueOpen"]').textContent = eur(s.revenueOpen);
+  $('[data-m="split"]').textContent = num(s.basic) + ' / ' + num(s.vip);
+  $('[data-m="hotelRooms"]').textContent = num(s.hotelRooms);
+  $('[data-m="checkedIn"]').textContent = num(s.checkedIn) + ' / ' + num(s.tickets);
+  $('[data-updated]').textContent = 'Vending Summit 2027 · Stand ' + new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) + ' Uhr' + (data.live === false ? ' · Testmodus' : '');
+  rows();
+}
+
+var ICO_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+var ICO_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function status(paid){ return paid ? '<span class="chip ok">'+ICO_OK+'Bezahlt</span>' : '<span class="chip open">'+ICO_CLOCK+'Zahlung offen</span>'; }
+
+function rows(){
+  var q = ($('[data-search]').value || '').trim().toLowerCase();
+  var list = data.orders.filter(function(o){
+    if(filter === 'paid' && !o.paid) return false; if(filter === 'open' && o.paid) return false;
+    if(!q) return true;
+    return [o.order_no, o.name, o.company, o.email, o.pay_method].concat((o.attendees||[]).map(function(a){ return a.name + ' ' + a.code; })).join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+  $('[data-empty]').hidden = list.length > 0;
+  $('[data-rows]').innerHTML = list.map(function(o){
+    var d = new Date(o.created_at), act = !o.paid ? '<button class="sm go" type="button" data-pay="'+o.order_no+'">Als bezahlt markieren</button>'
+      : o.paid_manually ? '<button class="sm" type="button" data-unpay="'+o.order_no+'">Markierung aufheben</button>' : '';
+    var h = '<tr class="o" data-o="'+o.order_no+'"><td class="c-date">'+d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' · '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'</td>'
+      + '<td class="mono c-no">'+esc(o.order_no)+'</td>'
+      + '<td class="nm c-buyer"><b>'+esc(o.company || o.name)+'</b><span>'+esc(o.company ? o.name + ' · ' + o.email : o.email)+'</span></td>'
+      + '<td class="c-type"><span class="chip '+(o.type==='vip'?'vip':'basic')+'">'+(o.type==='vip'?'VIP':'Basic')+'</span></td>'
+      + '<td class="num c-qty">'+o.tickets+' Pers.'+(o.hotel_rooms ? ' <span title="Hotelzimmer" style="color:var(--muted)">· '+o.hotel_rooms+' DZ</span>' : '')+'</td>'
+      + '<td class="c-pay">'+esc(o.pay_method || '')+'</td>'
+      + '<td class="num c-amt">'+eur(o.total)+'</td><td class="c-st">'+status(o.paid)+'</td><td class="c-act num">'+act+'</td></tr>';
+    if(open[o.order_no]) h += '<tr class="det"><td colspan="9"><div class="att">'+(o.attendees||[]).map(function(a, i){ return '<div><span><b>'+(i+1)+'.</b> '+(a.name ? esc(a.name) : '<span style="color:var(--muted)">Name offen</span>')+'</span><code>'+esc(a.code)+'</code></div>'; }).join('')+'</div></td></tr>';
+    return h;
+  }).join('');
+}
+
+function markPaid(no, paid){
+  if(paid && !confirm('Bestellung ' + no + ' als bezahlt markieren?')) return;
+  if(demo){ data.orders.forEach(function(o){ if(o.order_no === no){ o.paid = paid; o.paid_manually = paid; } }); data = compute(data.orders); render(); return; }
+  api('', {action:'mark_paid', order_no:no, paid:paid}).then(function(d){ if(d.ok) load(); else alert('Das hat nicht geklappt.'); });
+}
+
+/* Ereignisse */
+$('[data-login-form]').addEventListener('submit', function(e){ e.preventDefault(); pw = e.target.pw.value; try{ sessionStorage.setItem(KEY, pw); }catch(_){} $('[data-login-err]').textContent = ''; load(); });
+$('[data-logout]').addEventListener('click', function(){ pw = ''; try{ sessionStorage.removeItem(KEY); }catch(_){} demo = false; show(false); });
+$('[data-reload]').addEventListener('click', load);
+$$('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-mode'); $$('[data-mode]').forEach(function(x){ x.classList.toggle('on', x === b); }); load(); }); });
+$$('[data-f]').forEach(function(b){ b.addEventListener('click', function(){ filter = b.getAttribute('data-f'); $$('[data-f]').forEach(function(x){ x.classList.toggle('on', x === b); }); rows(); }); });
+$('[data-search]').addEventListener('input', rows);
+$('[data-rows]').addEventListener('click', function(e){
+  var p = e.target.closest('[data-pay]'), u = e.target.closest('[data-unpay]');
+  if(p){ e.stopPropagation(); return markPaid(p.getAttribute('data-pay'), true); }
+  if(u){ e.stopPropagation(); return markPaid(u.getAttribute('data-unpay'), false); }
+  var tr = e.target.closest('tr.o'); if(tr){ var no = tr.getAttribute('data-o'); open[no] = !open[no]; rows(); }
+});
+$('[data-check]').addEventListener('submit', function(e){
+  e.preventDefault(); var code = e.target.code.value.trim().toUpperCase(), box = $('[data-res]'); if(!code) return;
+  function out(d){
+    box.hidden = false;
+    if(!d.valid){ box.className = 'res bad'; box.innerHTML = '<b>✕ Ungültig</b><span>'+esc(d.reason || 'Ticket nicht gefunden')+'</span>'; return; }
+    box.className = 'res ' + (d.paid ? 'ok' : 'open');
+    box.innerHTML = status(d.paid) + '<span><b>'+esc(d.name || 'Name offen')+'</b> · '+(d.type==='vip'?'VIP':'Basic')+' · '+esc(d.order_no)+' · Käufer: '+esc(d.company || d.buyer)+'</span>'
+      + (d.paid ? '' : '<span>Offen: <b>'+eur(d.total)+'</b> ('+esc(d.pay_method||'')+')</span>')
+      + '<span class="act">' + (d.checked_in_at ? '<span class="chip basic">Eingecheckt '+new Date(d.checked_in_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'</span>' : '<button class="sm go" type="button" data-checkin="'+esc(d.code)+'">Einchecken</button>') + '</span>';
+  }
+  if(demo){ var hit = null; data.orders.forEach(function(o){ (o.attendees||[]).forEach(function(a){ if(a.code === code) hit = {valid:true, code:code, name:a.name, type:o.type, order_no:o.order_no, buyer:o.name, company:o.company, paid:o.paid, total:o.total, pay_method:o.pay_method, checked_in_at:a.checked_in ? new Date().toISOString() : null}; }); });
+    return out(hit || {valid:false, reason:'Code nicht gefunden (Demo)'}); }
+  api('?view=ticket&code=' + encodeURIComponent(code)).then(out);
+});
+$('[data-res]').addEventListener('click', function(e){
+  var b = e.target.closest('[data-checkin]'); if(!b) return; var code = b.getAttribute('data-checkin');
+  if(demo){ data.orders.forEach(function(o){ (o.attendees||[]).forEach(function(a){ if(a.code === code) a.checked_in = true; }); }); data = compute(data.orders); render(); $('[data-check]').requestSubmit(); return; }
+  api('', {action:'check_in', code:code}).then(function(){ load(); $('[data-check]').requestSubmit(); });
+});
+
+if(pw) load(); else {
+  /* Ohne gespeichertes Passwort: prüfen, ob die API überhaupt eingerichtet ist */
+  api('?view=dashboard').then(function(d){ if(d._s === 401) show(false); else { demo = d._s !== 200; data = demo ? demoData() : d; show(true); render(); } })
+    .catch(function(){ demo = true; data = demoData(); show(true); render(); });
+}
+})();
+</script>
+</body></html>

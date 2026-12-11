@@ -1,0 +1,44 @@
+-- Vending Summit 2027: Bestellungen und Tickets
+-- Zugriff nur serverseitig (Service-Role-Key in Vercel). RLS ist an, es gibt bewusst keine Policies.
+
+create table if not exists public.vs27_orders (
+  order_no        text primary key,
+  session_id      text unique,
+  livemode        boolean not null default false,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now(),
+  first_name      text,
+  last_name       text,
+  email           text,
+  phone           text,
+  company         text,
+  ticket_type     text,              -- basic | vip
+  qty             integer not null default 1,
+  upsell_qty      integer not null default 0,
+  hotel_rooms     integer not null default 0,
+  pay_method      text,              -- Anzeige, z. B. "Visa •••• 4242", "Überweisung"
+  payment_status  text,              -- Stripe: paid | unpaid
+  paid_manually   boolean not null default false,  -- im Admin als bezahlt markiert
+  paid_at         timestamptz,
+  amount_total    integer not null default 0,      -- Cent, brutto, Erstbestellung
+  upsell_total    integer not null default 0,      -- Cent, brutto, Nachkauf
+  ref             text
+);
+
+create table if not exists public.vs27_tickets (
+  code           text primary key,   -- steht im QR-Code
+  order_no       text not null references public.vs27_orders(order_no) on delete cascade,
+  idx            integer not null,
+  name           text,
+  email          text,
+  ticket_type    text,
+  is_upsell      boolean not null default false,
+  created_at     timestamptz not null default now(),
+  checked_in_at  timestamptz
+);
+
+create index if not exists vs27_tickets_order_idx on public.vs27_tickets(order_no);
+create index if not exists vs27_orders_created_idx on public.vs27_orders(created_at desc);
+
+alter table public.vs27_orders  enable row level security;
+alter table public.vs27_tickets enable row level security;

@@ -17,6 +17,10 @@ Vercel → Projekt **vending-summit** → Settings → Environment Variables:
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` (je Webhook, siehe 2.) | Preview bzw. Production |
 | `FULFILLMENT_WEBHOOK_URL` | optional, z. B. Zapier-Catch-Hook | beide |
 | `SITE_URL` | optional, z. B. `https://summit.spaetimat.com` | Production |
+| `SUPABASE_URL` | `https://daspejznvrhkayrapqsl.supabase.co` | beide |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API Keys → `service_role` bzw. Secret Key (`sb_secret_…`) | beide |
+| `ADMIN_PASSWORD` | ein langes Passwort für `/admin` | beide |
+| `TICKET_SECRET` | eine lange Zufallszeichenkette. **Einmal setzen und nie wieder ändern**, sonst werden alle QR-Codes ungültig. | beide (gleicher Wert) |
 
 - Den Secret Key gibt es in Stripe unter Entwickler → API-Schlüssel.
 - Nach dem Speichern neu deployen, damit die Variablen greifen.
@@ -68,25 +72,33 @@ Ablaufdatum: beliebig in der Zukunft. CVC: beliebig.
 
 ## So funktioniert der 1-Klick-Upsell
 
-- **Karte, Apple Pay, Google Pay:** Beim Kauf wird das Zahlungsmittel für spätere Zahlungen gespeichert (`setup_future_usage=off_session`). Klickt der Kunde auf „Ja, will ich!“, belastet der Server dasselbe Zahlungsmittel noch einmal. Dafür entsteht eine eigene Rechnung mit derselben Bestellnummer. Die erste Zahlung lässt sich technisch nicht nachträglich erhöhen. Es ist eine zweite Abbuchung, die mit der Bestellung verknüpft ist.
+- **Karte, Apple Pay, Google Pay:** Beim Kauf wird das Zahlungsmittel für spätere Zahlungen gespeichert (`setup_future_usage=off_session`). Klickt der Kunde auf „Ticket hinzufügen“, belastet der Server dasselbe Zahlungsmittel noch einmal. Dafür entsteht eine eigene Rechnung mit derselben Bestellnummer. Die erste Zahlung lässt sich technisch nicht nachträglich erhöhen. Es ist eine zweite Abbuchung, die mit der Bestellung verknüpft ist.
 - **3-D Secure oder Ablehnung:** Verlangt die Bank eine Bestätigung oder lehnt sie die Karte ab, öffnet sich eine kurze Stripe-Seite nur für die Zusatztickets. Die Rechnung des fehlgeschlagenen Versuchs wird storniert.
 - **PayPal, Klarna:** Diese Zahlungsarten lassen sich nicht ohne Zutun erneut belasten. Der Kunde bestätigt die Zusatztickets kurz bei PayPal bzw. Klarna.
 - **Überweisung:** Es gibt kein Upsell-Angebot, solange nicht bezahlt ist. Die Danke-Seite zeigt IBAN, Verwendungszweck und Betrag an.
 - **Doppelklicks:** Jeder Schritt nutzt einen Idempotency-Key. Der Upsell-Status steht in den Metadaten der ersten Zahlung, deshalb wird nie doppelt abgebucht.
 
-## Auslieferung (Tickets, E-Mails)
+## Tickets, QR-Codes und Proforma-Rechnung
 
-`api/stripe-webhook.js` meldet jede bezahlte Bestellung und jeden Nachkauf. Ist `FULFILLMENT_WEBHOOK_URL` gesetzt, geht dorthin ein JSON mit:
+- **QR-Code für jeden Kauf:** Jeder, der auf „Kaufen“ klickt, bekommt sofort seine Tickets mit QR-Code. Das gilt auch, wenn die Überweisung noch offen ist. Ob bezahlt wurde, sieht das Team beim Scannen im Admin-Bereich.
+- **Ticket-Code:** Format `VS27-123456-01-ABCDEF`, das ist zugleich der Inhalt des QR-Codes. Der letzte Block ist eine Prüfsumme mit `TICKET_SECRET`. Ausgedachte oder veränderte Codes werden erkannt.
+- **Danke-Seite:** Sie zeigt ein Ticket stellvertretend und den Hinweis auf die übrigen. Alle Tickets gibt es als PDF zum Download.
+- **Proforma-Rechnung:** Wird immer als PDF im Browser erzeugt. Ist die Zahlung offen, enthält sie die Bankdaten von Stripe (virtuelle IBAN + Verwendungszweck). Sie ist keine Rechnung im Sinne von § 14 UStG; die echte Rechnung erstellt Stripe nach Zahlungseingang.
+- **Verkäuferdaten** auf der Proforma stehen in `js/vs-pdf.js` (`SELLER`). **Die USt-IdNr. fehlt noch** und muss dort eingetragen werden.
 
-- Bestellnummer
-- Käufer
-- Teilnehmerliste
-- Tickettyp und Anzahl
-- Hotel
-- Betrag
-- Rechnungslink
+## Admin-Dashboard `/admin`
 
-Damit kann Zapier vorerst Tickets per E-Mail verschicken oder eine Tabelle füllen. Später ersetzen wir das durch Supabase mit echten QR-Codes und einem Admin-Dashboard.
+- Login mit `ADMIN_PASSWORD`. Ohne Supabase-Variablen zeigt die Seite Beispieldaten.
+- Kennzahlen: Bestellungen, registrierte Teilnehmer, davon bezahlt, Umsatz bezahlt/offen, Basic/VIP, Hotelzimmer, eingecheckt.
+- **Live/Test:** Umschalter zwischen echten Käufen und Stripe-Testkäufen.
+- **Ticket prüfen:** QR-Code scannen oder Code eintippen. Die Seite zeigt gültig/ungültig, bezahlt/offen und erlaubt das Einchecken.
+- **Als bezahlt markieren:** Für Überweisungen, die direkt auf das Firmenkonto gehen und nicht über Stripe laufen.
+
+Daten liegen in Supabase (Projekt „SpätiMat Website / Funnels“), Tabellen `vs27_orders` und `vs27_tickets` (Schema: `supabase/vs27.sql`, bereits angelegt). RLS ist aktiv ohne Policies, nur der Server mit dem Secret Key kommt an die Daten. Der Stripe-Webhook schreibt jede Bestellung dorthin; die Danke-Seite synchronisiert zusätzlich.
+
+## Auslieferung per E-Mail
+
+Ist `FULFILLMENT_WEBHOOK_URL` gesetzt, schickt `api/stripe-webhook.js` dorthin einmal pro Bestellung ein JSON: Bestellnummer, Käufer, Teilnehmer mit Ticket-Codes, Tickettyp, Hotel, Betrag, `paid`, Rechnungslink. Bei Zahlungseingang einer Überweisung kommt zusätzlich `{"kind":"payment_received"}`. Damit kann z. B. Zapier die Ticket-Mails verschicken.
 
 ## Dateien
 
@@ -96,4 +108,7 @@ Damit kann Zapier vorerst Tickets per E-Mail verschicken oder eine Tabelle füll
 | `api/order.js` | liefert die Bestelldaten für Upsell- und Danke-Seite |
 | `api/upsell.js` | 1-Klick-Nachkauf mit Rückfall |
 | `api/stripe-webhook.js` | Zahlungsbestätigung von Stripe, Auslieferung |
-| `api/_lib/*` | Stripe-Client (ohne npm-Pakete), Preise, Hilfsfunktionen |
+| `api/admin.js` | Daten für `/admin`, Ticketprüfung, Check-in, manuell bezahlt |
+| `api/_lib/*` | Stripe- und Supabase-Client (ohne npm-Pakete), Preise, Ticket-Codes |
+| `js/vs-pdf.js`, `js/qrcode.js` | PDF (Proforma, Tickets) und QR-Codes im Browser |
+| `supabase/vs27.sql` | Datenbankschema |

@@ -55,6 +55,10 @@ module.exports = async function handler(req, res) {
   if (company) meta.company = company;
   if (vatId) meta.vat_id = vatId;
   if (phone) meta.phone = phone;
+  if (clean(b.street, 120)) meta.street = clean(b.street, 120);
+  if (clean(b.zip, 12)) meta.zip = clean(b.zip, 12);
+  if (clean(b.city, 60)) meta.city = clean(b.city, 60);
+  if (clean(b.country, 30)) meta.country = clean(b.country, 30);
   if (b.ref) meta.ref = clean(b.ref, 40);
   attendees.forEach((a, i) => {
     const nm = clean(a && a.name, 80), ml = clean(a && a.mail, 120);

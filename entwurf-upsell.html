@@ -41,7 +41,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Hinweis + Titel */
 .alert{margin:26px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;border-radius:14px;background:#FFF4D6;border:1px solid #F3D98F;color:#6B4600;font-size:14.5px;font-weight:700;text-align:center}
 .alert svg{flex:none;width:18px;height:18px}
-h1{margin:22px -40px 0;text-align:center;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(28px,5.4vw,46px);line-height:.98;letter-spacing:-.03em}
+h1{margin:22px -90px 0;text-align:center;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(28px,4.4vw,52px);line-height:.98;letter-spacing:-.03em}
+h1 .l1{white-space:nowrap}
+h1 em{font-size:.84em}
+@media(min-width:601px){h1 em{white-space:nowrap}}
 h1 .mb{display:none}
 h1 em{font-style:normal;background:var(--amber);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .sub{margin:14px auto 0;max-width:540px;text-align:center;font-size:17px;color:var(--ink2)}
@@ -61,23 +64,45 @@ h1 em{font-style:normal;background:var(--amber);-webkit-background-clip:text;bac
 
 /* Angebot */
 .offer{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(17,17,19,.04),0 30px 60px -40px rgba(17,17,19,.45);overflow:hidden}
-.o-top{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:22px 22px 18px}
-.tix{position:relative;width:118px;height:150px}
-.tix div{position:absolute;inset:0;border-radius:16px;background:radial-gradient(90% 90% at 0% 0%,rgba(255,122,31,.55),rgba(255,98,0,0) 60%),linear-gradient(135deg,#1C1612,#0E0B09 60%,#1A120D);color:#fff;padding:14px 12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
-.tix div:nth-child(1){transform:rotate(-8deg) translate(-8px,4px);opacity:.55}
-.tix div:nth-child(2){transform:rotate(-3deg) translate(-3px,2px);opacity:.8}
-.tix div:nth-child(3){transform:rotate(3deg)}
-.tix.vip div{background:radial-gradient(90% 90% at 0% 0%,rgba(216,169,75,.6),rgba(216,169,75,0) 60%),linear-gradient(135deg,#1E1810,#0E0B09 60%,#1C150C)}
-.tix small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
-.tix b{display:block;margin-top:6px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:17px;line-height:1}
-.tix em{position:absolute;right:-10px;top:-10px;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-style:normal;font-family:var(--display);font-weight:900;font-size:14px;box-shadow:0 8px 20px -6px rgba(255,98,0,.8);transform:rotate(8deg)}
-.tix i{position:absolute;left:12px;right:12px;bottom:12px;height:34px;border-top:2px dashed rgba(255,255,255,.25)}
-.o-k{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--orange-soft);color:var(--orange-dk);font-size:12px;font-weight:700;letter-spacing:.04em}
-.o-top h2{margin-top:8px;font-size:22px;line-height:1.15;letter-spacing:-.015em}
-.price{margin-top:10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-.price b{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--orange-dk)}
-.price s{font-size:17px;color:var(--muted)}
-.price small{font-size:12.5px;color:var(--muted);width:100%}
+/* Ticket-Bühne */
+.o-hero{position:relative;padding:60px 28px 46px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 90% at 18% 0%,rgba(255,98,0,.42),rgba(255,98,0,0) 62%),radial-gradient(50% 70% at 100% 100%,rgba(255,98,0,.18),rgba(255,98,0,0) 70%),#0C0A09}
+.o-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent 80%);mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent 80%)}
+.tkx{position:relative;max-width:500px;margin:0 auto;transform:rotate(-2.5deg)}
+.tkx .g{position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,#2C221B,#171210);border:1px solid rgba(255,255,255,.07);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.tkx.n2 .g1,.tkx.n3 .g1{opacity:1;transform:rotate(4deg) translate(12px,12px)}
+.tkx.n3 .g2{opacity:.7;transform:rotate(8deg) translate(24px,22px)}
+.tkm{position:relative;z-index:2;display:grid;grid-template-columns:1fr 140px;border-radius:20px;overflow:hidden;color:#fff;
+  background:radial-gradient(80% 130% at 0% 0%,rgba(255,122,31,.6),rgba(255,98,0,0) 55%),linear-gradient(135deg,#231A14,#0E0B09 62%,#1C130D);
+  box-shadow:0 40px 60px -26px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.09)}
+.tkx.vip .tkm{background:radial-gradient(80% 130% at 0% 0%,rgba(216,169,75,.6),rgba(216,169,75,0) 55%),linear-gradient(135deg,#231C10,#0E0B09 62%,#1D160C)}
+.tkm::before,.tkm::after{content:"";position:absolute;right:129px;width:22px;height:22px;border-radius:50%;background:#0C0A09}
+.tkm::before{top:-11px}.tkm::after{bottom:-11px}
+.tkm .l{padding:22px 24px 20px}
+.tkm small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tkm .t{margin-top:8px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:30px;line-height:.95;letter-spacing:-.02em}
+.tkm .nm{margin-top:12px;font-size:15px;font-weight:700;color:#FFB679}
+.tkm .f{margin-top:16px;display:flex;gap:18px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.tkm .f b{display:block;margin-top:3px;font-size:13.5px;letter-spacing:0;text-transform:none;color:#fff}
+.tkm .r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border-left:2px dashed rgba(255,255,255,.22);padding:14px}
+.tkm .r svg{width:92px;height:92px;padding:6px;border-radius:10px;background:#fff;fill:#111}
+.tkm .r small{letter-spacing:.14em;font-size:9.5px}
+.stamp{position:absolute;z-index:4;right:-30px;top:-46px;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1;
+  background:var(--amber);color:#fff;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:21px;transform:rotate(12deg);
+  box-shadow:0 0 0 6px rgba(255,98,0,.2),0 16px 30px -8px rgba(255,98,0,.9)}
+.stamp small{display:block;font-family:var(--sans);font-stretch:100%;font-size:9px;font-weight:700;letter-spacing:.14em;margin-top:3px;opacity:.9}
+.cnt{position:absolute;z-index:4;left:-10px;bottom:-16px;padding:7px 13px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;box-shadow:0 12px 24px -10px rgba(0,0,0,.7);
+  opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.tkx.n2 .cnt,.tkx.n3 .cnt{opacity:1;transform:scale(1)}
+.o-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 22px 18px}
+.o-k{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--orange-soft);color:var(--orange-dk);font-size:12px;font-weight:700;letter-spacing:.02em}
+.o-top h2{margin-top:8px;font-size:23px;line-height:1.15;letter-spacing:-.015em}
+.o-top p{margin-top:3px;font-size:14px;color:var(--muted)}
+.price{text-align:right}
+.price b{display:block;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:38px;line-height:1;letter-spacing:-.02em;color:var(--orange-dk)}
+.price s{font-size:16px;color:var(--muted);margin-right:6px}
+.price small{font-size:12.5px;color:var(--muted)}
 
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;padding:16px 22px;border-top:1px solid var(--line);background:#FCFCFD}
 .perks div{display:flex;gap:9px;font-size:14px;color:var(--ink2)}
@@ -103,11 +128,11 @@ h1 em{font-style:normal;background:var(--amber);-webkit-background-clip:text;bac
 .yes .spin{display:none;width:20px;height:20px;margin:0 auto 4px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .8s linear infinite}
 .yes.busy .spin{display:block}
 @keyframes sp{to{transform:rotate(360deg)}}
-.how{margin-top:12px;display:flex;align-items:flex-start;justify-content:center;gap:8px;font-size:12.5px;color:var(--muted);text-align:center}
+.how{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:center;gap:8px;font-size:12.5px;color:var(--muted);text-align:center}
 .how svg{flex:none;width:14px;height:14px;margin-top:2px}
 .err{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#FDECEC;color:#8A1C1C;font-size:13.5px}
 .err.on{display:block}
-.no{display:block;margin:20px auto 0;padding:10px;border:0;background:none;font-size:14.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.no{display:block;margin:12px auto 0;padding:8px 10px;border:0;background:none;font-size:14.5px;font-weight:500;color:var(--muted);text-decoration:underline;text-decoration-color:#C9C9CF;text-underline-offset:3px}
 .no:hover{color:var(--ink)}
 
 .trust{margin:30px 0 40px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:12.5px;color:var(--muted)}
@@ -119,8 +144,14 @@ main{transition:opacity .3s}
 
 @media(max-width:600px){
   .steps i span{display:none}
-  .o-top{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:28px}
-  .price{justify-content:center}
+  .o-hero{padding:50px 22px 40px}
+  .tkm{grid-template-columns:1fr 104px}.tkm::before,.tkm::after{right:93px}
+  .tkm .l{padding:18px 16px 16px}.tkm .t{font-size:23px}.tkm .f{gap:12px}.tkm .f span:nth-child(3){display:none}
+  .tkm .r svg{width:70px;height:70px;padding:5px}.tkm .r{padding:10px}
+  .stamp{width:60px;height:60px;font-size:15px;right:-8px;top:-34px}
+  .tkm .zt{display:none}
+  .tkm small{font-size:9.5px;letter-spacing:.16em}
+  .o-top{display:block;text-align:center}.price{margin-top:12px;text-align:center}
   .perks{grid-template-columns:1fr}
   .qty{padding:16px 18px}
   .cta{padding:6px 18px 20px}
@@ -144,7 +175,7 @@ main{transition:opacity .3s}
 
 <main class="wrap">
   <div class="alert" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>Deine Bestellung ist noch nicht abgeschlossen</div>
-  <h1>Bring dein <br class="mb">Team mit<br><em>25 % auf jedes weitere Ticket</em></h1>
+  <h1><span class="l1">Bring dein <br class="mb">Team mit</span><br><em>25 % auf jedes weitere Ticket</em></h1>
   <p class="sub">Als Dankeschön für deinen Kauf bekommst du <b>nur hier und nur jetzt</b> zusätzliche Tickets günstiger. Perfekt für Kollegen, Partner oder Mitarbeiter.</p>
 
   <div class="vid" id="vid" role="button" tabindex="0" aria-label="Video abspielen (Video folgt)" data-video="">
@@ -155,16 +186,24 @@ main{transition:opacity .3s}
   </div>
 
   <section class="offer" aria-labelledby="o-h">
-    <div class="o-top">
-      <div class="tix" data-tix aria-hidden="true"><div></div><div></div><div><small>Vending Summit 2027</small><b data-tix-name>Basic</b><i></i></div><em>−25%</em></div>
-      <div>
-        <span class="o-k">Einmaliges Angebot</span>
-        <h2 id="o-h">Zusätzliches <span data-tname>Basic</span>-Ticket</h2>
-        <div class="price"><b data-unit>66,75 €</b><s data-regular>89 €</s><small>pro Person, zzgl. MwSt. · 25 % unter deinem Preis</small></div>
+    <div class="o-hero">
+      <div class="tkx" data-tkx aria-hidden="true">
+        <div class="g g2"></div><div class="g g1"></div>
+        <div class="tkm">
+          <div class="l"><small>Vending Summit 2027<span class="zt"> · Zusatzticket</span></small><div class="t" data-tix-name>Basic-Ticket</div><div class="nm">Für deine Begleitung</div>
+            <div class="f"><span>Datum<b>12.06.2027</b></span><span>Einlass<b>ab 8:30 Uhr</b></span><span>Ort<b>Düpow</b></span></div></div>
+          <div class="r"><span data-qr></span><small>EINLASS-CODE</small></div>
+        </div>
+        <span class="stamp">−25%<small>RABATT</small></span>
+        <span class="cnt" data-cnt>× 2</span>
       </div>
     </div>
+    <div class="o-top">
+      <div><span class="o-k">Einmaliges Angebot · nur auf dieser Seite</span><h2 id="o-h">Zusätzliches <span data-tname>Basic</span>-Ticket</h2><p>Gleicher Tag, gleiches Programm, inklusive Verpflegung</p></div>
+      <div class="price"><b data-unit>55,88 €</b><span><s data-regular>74,50 €</s><small>pro Person zzgl. MwSt.</small></span></div>
+    </div>
     <div class="perks">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Gleiches Programm, gleicher Tag, inkl. Verpflegung</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Eigenes Ticket mit QR-Code für jede Person</div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Jedes Ticket = ein weiteres Los für 2 Automaten</div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Namen kannst du später eintragen</div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Rechnung mit ausgewiesener MwSt.</div>
@@ -175,13 +214,12 @@ main{transition:opacity .3s}
     </div>
     <div class="cta">
       <div class="sum"><span data-sum-l>1 Ticket · inkl. 19 % MwSt.</span><b data-sum>79,43 €</b></div>
-      <button class="yes" type="button" data-yes><i class="spin"></i><strong>Ja, will ich!</strong><span data-yes-sub>1 Ticket für 79,43 € hinzufügen</span></button>
+      <button class="yes" type="button" data-yes><i class="spin"></i><strong data-yes-main>Ticket hinzufügen</strong><span data-yes-sub>66,50 € inkl. MwSt.</span></button>
+      <button class="no" type="button" data-no>Nein, danke. Ich komme ohne Begleitung.</button>
       <p class="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-how>Mit einem Klick über deine bisherige Zahlungsart, ohne erneute Eingabe.</span></p>
       <div class="err" data-err role="alert"></div>
     </div>
   </section>
-
-  <button class="no" type="button" data-no>Nein, danke. Ich komme ohne Begleitung.</button>
 
   <div class="trust">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sichere Zahlung über Stripe</span>
@@ -191,6 +229,7 @@ main{transition:opacity .3s}
 </main>
 <div class="draft">Entwurf</div>
 
+<script src="/js/qrcode.js"></script>
 <script>
 (function(){
 var q = new URLSearchParams(location.search), sid = q.get('session_id');
@@ -198,6 +237,10 @@ var $ = function(s){ return document.querySelector(s); };
 var eur = function(c){ var n = c/100; return n.toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
 var S = { unit: 6675, regular: 8900, max: 10, oneClick: true, payment: '', tname: 'Basic', vip: false };
 var n = 1, busy = false;
+/* Deko-QR auf dem Ticket */
+if(window.qrcode){ var Q = qrcode(0,'L'); Q.addData('https://summit.spaetimat.com'); Q.make(); var m = Q.getModuleCount(), d = '';
+  for(var y=0;y<m;y++) for(var x=0;x<m;x++) if(Q.isDark(y,x)) d += 'M'+x+' '+y+'h1v1h-1z';
+  document.querySelector('[data-qr]').innerHTML = '<svg viewBox="0 0 '+m+' '+m+'" shape-rendering="crispEdges"><path d="'+d+'"/></svg>'; }
 
 /* Demo ohne Stripe: Werte aus den Checkout-Parametern berechnen (gleiche Staffel wie im Checkout) */
 function demo(){
@@ -219,12 +262,13 @@ function render(){
   $('[data-m]').disabled = n <= 1; $('[data-p]').disabled = n >= S.max;
   $('[data-unit]').textContent = eur(S.unit);
   $('[data-regular]').textContent = eur(S.regular);
-  $('[data-tname]').textContent = S.tname; $('[data-tix-name]').textContent = S.tname;
-  $('[data-tix]').classList.toggle('vip', S.vip);
+  $('[data-tname]').textContent = S.tname; $('[data-tix-name]').textContent = S.tname + '-Ticket';
+  var tx = $('[data-tkx]'); tx.classList.toggle('vip', S.vip); tx.classList.toggle('n2', n === 2); tx.classList.toggle('n3', n >= 3); $('[data-cnt]').textContent = '× ' + n;
   $('[data-sum-l]').textContent = n + (n === 1 ? ' Ticket' : ' Tickets') + ' · ' + eur(net) + ' + 19 % MwSt.';
   $('[data-sum]').textContent = eur(tot);
-  $('[data-yes-sub]').textContent = (n === 1 ? '1 Ticket' : n + ' Tickets') + ' für ' + eur(tot) + ' hinzufügen';
-  $('[data-qty-hint]').textContent = 'Du sparst ' + eur(gross(S.regular*n) - tot) + ' inkl. MwSt.';
+  $('[data-yes-main]').textContent = (n === 1 ? 'Ticket' : n + ' Tickets') + ' hinzufügen';
+  $('[data-yes-sub]').textContent = eur(tot) + ' inkl. MwSt. · ein Klick, keine neue Eingabe';
+  $('[data-qty-hint]').textContent = 'Du sparst ' + eur(gross(S.regular*n) - tot) + ' gegenüber deinem Preis';
   $('[data-how]').textContent = S.oneClick
     ? 'Wird mit einem Klick über ' + (S.payment ? S.payment : 'deine bisherige Zahlungsart') + ' abgerechnet, ohne erneute Eingabe. Du bekommst eine eigene Rechnung.'
     : 'Du bestätigst die Zahlung im nächsten Schritt kurz bei ' + (S.payment || 'deinem Zahlungsanbieter') + '. Du bekommst eine eigene Rechnung.';
