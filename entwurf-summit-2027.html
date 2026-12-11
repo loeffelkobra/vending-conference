@@ -201,14 +201,14 @@ a{color:inherit;text-decoration:none}
 .x-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
 /* Sticky-Navigation */
-.x-nav{position:fixed;top:12px;left:50%;z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+.x-nav{position:fixed;top:12px;left:12px;right:12px;margin:0 auto;width:max-content;z-index:60;transform:translateY(-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
   display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(15,13,17,.82);border:1px solid rgba(255,255,255,.12);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);max-width:calc(100vw - 24px);box-sizing:border-box}
-.x-nav.on{transform:translate(-50%,0)}
+.x-nav.on{transform:none}
 .x-nav img{width:108px;height:auto;margin-right:8px}
-.x-nav .l{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.x-nav .l{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto}
 .x-nav .l::-webkit-scrollbar{display:none}
-.x-nav .l a{flex:none;padding:8px 12px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.x-nav .l a{flex:none;padding:8px 10px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
 .x-nav .l a:hover,.x-nav .l a.act{color:#fff;background:rgba(255,255,255,.08)}
 .x-nav .b{flex:none;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--cta);color:#fff}
 
@@ -486,7 +486,9 @@ a{color:inherit;text-decoration:none}
 .g2-strip b{display:block;margin-top:4px;font-size:16px}
 .g2-strip b em{font-style:normal;font-family:var(--display);font-weight:900;font-size:24px;color:var(--orange-lt)}
 .g2-strip .btn{margin:0 22px}
-.g2-fine{position:relative;z-index:2;margin:0 -40px;padding:12px 26px 16px;font-size:12px;color:var(--muted);background:rgba(8,7,10,.75);text-align:center}
+.g2-cta{position:relative;z-index:2;display:flex;justify-content:center;margin-top:-6px}
+.g2-cta .btn{font-size:17px;padding:18px 18px 18px 30px}
+.g2-fine{position:relative;z-index:2;margin:0;padding:16px 0 26px;font-size:12px;color:var(--muted);text-align:center}
 
 /* Hotels v2: Empfehlung groß, weitere Unterkünfte als Liste */
 #hotels .x-head{max-width:none}
@@ -531,7 +533,7 @@ a{color:inherit;text-decoration:none}
   .g2-tag{top:4%;padding:7px 10px}.g2-tag b{font-size:13px}.g2-tag.a{left:2%}.g2-tag.b{right:2%;top:4%}
   .g2-strip{margin:0 -18px;grid-template-columns:1fr}.g2-strip > div{border-right:0;border-bottom:1px dashed rgba(255,255,255,.14);padding:16px 20px}
   .g2-strip .btn{margin:16px 20px 20px;width:auto}
-  .g2-fine{margin:0 -18px}
+  .g2-cta .btn{width:100%;justify-content:space-between}
   .h2-feat{min-height:380px;border-radius:22px}.h2-feat .in{padding:22px}
   .h2-feat .btn{width:100%}
   .h2-row{grid-template-columns:96px 1fr;gap:14px;padding:10px 14px 10px 10px}
@@ -540,55 +542,86 @@ a{color:inherit;text-decoration:none}
 }
 @media(prefers-reduced-motion:reduce){.g2-beam,.g2-m,.g2::before{animation:none}}
 
-/* Aussteller */
-.ex{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;margin-top:44px}
-.ex-pics{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:170px;gap:10px}
-.ex-pics figure{margin:0;border-radius:16px;overflow:hidden;background:#1a1716;border:1px solid rgba(255,255,255,.08)}
-.ex-pics figure.w{grid-column:span 2}
-.ex-pics img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.ex-pics figure:hover img{transform:scale(1.05)}
-.ex-why{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ex-why div{padding:16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
-.ex-why b{display:block;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:22px;letter-spacing:-.02em;color:var(--orange-lt)}
-.ex-why span{font-size:13.5px;color:var(--muted)}
-.ex-who{margin-top:18px}
-.ex-who small{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.ex-who div{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.ex-logos{display:grid !important;grid-template-columns:repeat(6,1fr);gap:8px}
-.ex-logos span{display:grid;place-items:center;height:60px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.8);transition:transform .2s}
-.ex-logos span:hover{transform:translateY(-2px)}
-.ex-logos img{max-width:100%;max-height:34px;width:auto;height:auto;object-fit:contain}
-.ex-form{position:sticky;top:90px;padding:26px;border-radius:24px;background:#fff;color:#111113;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,138,61,.35)}
-.ex-form h3{font-family:var(--display);font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:24px;line-height:1;letter-spacing:-.02em}
+/* Aussteller (Premium-Panel) */
+.ex2{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:56px 48px 0;
+  background:radial-gradient(70% 60% at 0% 0%,rgba(255,98,0,.22),rgba(255,98,0,0) 60%),radial-gradient(50% 50% at 100% 100%,rgba(216,169,75,.14),rgba(216,169,75,0) 60%),linear-gradient(160deg,#141012,#0B0A0D 60%,#120E0C);
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 60px 120px -60px rgba(0,0,0,.95)}
+.ex2::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(70% 60% at 30% 20%,#000,transparent 80%);mask-image:radial-gradient(70% 60% at 30% 20%,#000,transparent 80%)}
+.ex2-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.ex2-top .x-h2 span{display:block}
+.ex2-top .x-lead{max-width:520px;margin-top:0}
+.ex2-grid{margin-top:40px;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:stretch}
+.ex2-left{display:flex;flex-direction:column}
+.ex2-mosaic{flex:1;min-height:420px;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.ex2-mosaic figure{position:relative;margin:0;overflow:hidden;border-radius:20px;background:#1a1716}
+.ex2-mosaic figure.big{grid-row:span 2}
+.ex2-mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ex2-mosaic figure:hover img{transform:scale(1.05)}
+.ex2-mosaic figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);background:linear-gradient(180deg,transparent 60%,rgba(8,7,10,.55))}
+.ex2-mosaic figcaption{position:absolute;left:14px;bottom:12px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff}
+.ex2-stats{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr)}
+.ex2-stats div{padding:4px 22px}
+.ex2-stats div:first-child{padding-left:0}
+.ex2-stats div + div{border-left:1px solid rgba(255,255,255,.12)}
+.ex2-stats b{display:block;font-family:var(--display);font-weight:900;font-stretch:118%;font-size:34px;line-height:1;letter-spacing:-.03em;
+  background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ex2-stats span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.ex-form{position:relative;padding:28px;border-radius:26px;background:#fff;color:#111113;box-shadow:0 40px 90px -40px rgba(0,0,0,.95)}
+.ex-form .badge2{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#E8F6EE;color:#127A3A}
+.ex-form .badge2 i{width:7px;height:7px;border-radius:50%;background:#2BB56A;box-shadow:0 0 0 3px rgba(43,181,106,.2)}
+.ex-form h3{margin-top:12px;font-family:var(--display);font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:26px;line-height:1;letter-spacing:-.02em}
 .ex-form > p{margin-top:8px;font-size:14px;color:#6E6E76}
-.ex-perks{margin-top:14px;display:grid;gap:7px;list-style:none}
-.ex-perks li{display:flex;gap:9px;font-size:14px;color:#3B3B40}
-.ex-perks svg{flex:none;width:16px;height:16px;margin-top:3px;color:#FF6200}
-.ex-f{margin-top:18px;display:grid;gap:10px}
+.pk{margin-top:18px;display:grid;gap:8px}
+.pk-l{font-size:12.5px;font-weight:700;color:#3B3B40}
+.pk label{position:relative;display:block;cursor:pointer}
+.pk input{position:absolute;opacity:0;pointer-events:none}
+.pk .c{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid #E1E1E6;border-radius:14px;transition:border-color .15s,background .15s,box-shadow .15s}
+.pk .c:hover{border-color:#BDBDC5}
+.pk input:checked + .c{border-color:#FF6200;background:#FFF7F0;box-shadow:0 0 0 1px #FF6200}
+.pk input:focus-visible + .c{outline:2px solid #FF6200;outline-offset:2px}
+.pk .r{width:20px;height:20px;border-radius:50%;border:1.5px solid #CFCFD6;display:grid;place-items:center;background:#fff}
+.pk input:checked + .c .r{border-color:#FF6200;background:#FF6200}
+.pk input:checked + .c .r::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.pk .t{display:block;font-weight:700;font-size:15px}
+.pk .d{display:block;font-size:12.5px;color:#6E6E76}
+.pk .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#FFF1E6;color:#E04500;white-space:nowrap}
+.pk .unsure .c{padding:9px 14px;border-style:dashed}
+.ex-f{margin-top:16px;display:grid;gap:10px}
 .ex-f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ex-f label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#3B3B40}
-.ex-f input,.ex-f select,.ex-f textarea{width:100%;padding:12px 13px;border:1px solid #D6D6DC;border-radius:11px;background:#fff;font:inherit;font-size:15px;font-weight:400;color:#111113;outline:none;transition:border-color .15s,box-shadow .15s}
-.ex-f textarea{resize:vertical;min-height:84px}
-.ex-f input:focus,.ex-f select:focus,.ex-f textarea:focus{border-color:#111113;box-shadow:0 0 0 1px #111113}
+.ex-f input,.ex-f textarea{width:100%;padding:13px 14px;border:1px solid #D6D6DC;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:#111113;outline:none;transition:border-color .15s,box-shadow .15s}
+.ex-f input::placeholder,.ex-f textarea::placeholder{color:#8A8A93}
+.ex-f textarea{resize:vertical;min-height:78px}
+.ex-f input:focus,.ex-f textarea:focus{border-color:#111113;box-shadow:0 0 0 1px #111113}
 .ex-f .err{border-color:#D4351C;box-shadow:0 0 0 1px #D4351C}
 .ex-f .btn{margin-top:4px;width:100%;justify-content:space-between}
 .ex-note{font-size:12px;color:#6E6E76;text-align:center}
-.ex-ok{display:none;text-align:center;padding:24px 6px}
+.ex-ok{display:none;text-align:center;padding:30px 6px}
 .ex-ok i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto;border-radius:50%;background:#E8F6EE;color:#127A3A;font-style:normal;font-size:26px}
 .ex-ok h4{margin-top:14px;font-size:20px}
 .ex-ok p{margin-top:6px;font-size:14px;color:#6E6E76}
-.ex-form.sent .ex-f,.ex-form.sent .ex-perks{display:none}
+.ex-form.sent form{display:none}
 .ex-form.sent .ex-ok{display:block}
-@media(max-width:1000px){.ex{grid-template-columns:1fr}.ex-form{position:static}}
+.ex2-logos{margin:44px -48px 0;padding:22px 0 26px;border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.ex2-logos small{display:block;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ex2-band{margin-top:16px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ex2-track{display:flex;gap:12px;width:max-content;animation:marquee 40s linear infinite}
+.ex2-band:hover .ex2-track{animation-play-state:paused}
+.ex2-track span{flex:none;display:grid;place-items:center;width:150px;height:62px;padding:12px 16px;border-radius:14px;background:#fff}
+.ex2-track img{max-width:100%;max-height:32px;width:auto;height:auto;object-fit:contain}
+@media(max-width:1000px){.ex2-grid{grid-template-columns:1fr}.ex2{padding:44px 28px 0}.ex2-logos{margin:36px -28px 0}}
 @media(max-width:640px){
-  .ex-pics{grid-template-columns:1fr 1fr;grid-auto-rows:120px}
-  .ex-pics figure.w{grid-column:span 2}
-  .ex-why{grid-template-columns:1fr}
-  .ex-logos{grid-template-columns:repeat(3,1fr)}
-  .ex-logos span{height:54px}
+  .ex2{padding:32px 18px 0;border-radius:26px}
+  .ex2-logos{margin:30px -18px 0}
+  .ex2-top .x-h2{font-size:clamp(26px,8vw,40px)}
+  .ex2-mosaic{min-height:0;flex:none;grid-template-rows:170px 130px;grid-template-columns:1fr 1fr}
+  .ex2-mosaic figure.big{grid-column:span 2;grid-row:auto}
+  .ex2-stats b{font-size:24px}.ex2-stats div{padding:2px 12px}.ex2-stats span{font-size:12px}
   .ex-form{padding:22px 18px}
   .ex-f .two{grid-template-columns:1fr}
+  .ex2-track span{width:124px;height:54px}
 }
+@media(prefers-reduced-motion:reduce){.ex2-track{animation:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -613,7 +646,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
 <nav class="x-nav" id="xnav" aria-label="Seitennavigation">
   <img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit">
   <div class="l">
-    <a href="#aftermovie">Aftermovie</a><a href="#programm">Programm</a><a href="#stimmen">Stimmen</a><a href="#gewinnspiel">Gewinnspiel</a><a href="#aussteller">Aussteller</a><a href="#location">Location</a><a href="#hotels">Hotels</a><a href="#faq">FAQ</a>
+    <a href="#aftermovie">Aftermovie</a><a href="#programm">Programm</a><a href="#stimmen">Stimmen</a><a href="#gewinnspiel">Gewinnspiel</a><a href="#location">Location</a><a href="#hotels">Hotels</a><a href="#aussteller">Aussteller</a><a href="#faq">FAQ</a>
   </div>
   <a class="b" href="#tickets">Tickets</a>
 </nav>
@@ -776,67 +809,8 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
         <div class="g2-tag a"><small>Gewinn 1</small><b>Automat Nr. 1</b></div>
         <div class="g2-tag b"><small>Gewinn 2</small><b>Automat Nr. 2</b></div>
       </div>
-      <div class="g2-strip">
-        <div><small>Teilnahme</small><b>Automatisch mit deinem Ticket</b></div>
-        <div><small>Ziehung</small><b><em>16:00</em> Uhr · live</b></div>
-        <div><small>Datum</small><b>Sa, 12. Juni 2027</b></div>
-        <a class="btn" href="#tickets">Ticket sichern<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-      </div>
+      <div class="g2-cta"><a class="btn" href="#tickets">Ticket sichern<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a></div>
       <p class="g2-fine">Abbildungen beispielhaft. Welche Automaten verlost werden und die Teilnahmebedingungen geben wir rechtzeitig bekannt.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== AUSSTELLER ===== -->
-<section class="x-sec" id="aussteller" style="padding-top:40px">
-  <div class="x-wrap">
-    <div class="x-head">
-      <div class="x-eb">Für Hersteller, Händler &amp; Dienstleister</div>
-      <h2 class="x-h2">Werde Aussteller <span class="o">beim Vending Summit 2027</span></h2>
-      <p class="x-lead">Zeig deine Automaten, Lösungen und Angebote den Betreibern, die an diesem Tag <b>Kaufentscheidungen treffen</b>. Frag jetzt dein Aussteller-Paket an, wir melden uns meist am selben Tag.</p>
-    </div>
-    <div class="ex">
-      <div>
-        <div class="ex-pics"><figure class=""><img src="/img/entwurf/aussteller-senvend.webp" alt="Messestand von Senvend" loading="lazy"></figure><figure class=""><img src="/img/entwurf/aussteller-snaxpress.webp" alt="Messestand von Snaxpress24" loading="lazy"></figure><figure class=""><img src="/img/entwurf/aussteller-snackfinder.webp" alt="Messestand von Snack-Finder" loading="lazy"></figure><figure class=""><img src="/img/entwurf/aussteller-backbox.webp" alt="Messestand der BackBox" loading="lazy"></figure><figure class=""><img src="/img/entwurf/aussteller-kms.webp" alt="Messestand von KMS Handel mit Flipperautomat" loading="lazy"></figure><figure class=""><img src="/img/entwurf/aussteller-vapes.webp" alt="Messestand für Vapes und Trendprodukte" loading="lazy"></figure></div>
-        <div class="ex-why">
-          <div><b>250+</b><span>Teilnehmer 2026 aus der ganzen Branche</span></div>
-          <div><b>Messezeit</b><span>Eigene Zeit nur für Stände und Gespräche</span></div>
-          <div><b>1:1</b><span>Direkte Beratung am eigenen Stand</span></div>
-        </div>
-        <div class="ex-who"><small>Aussteller und Partner 2026</small><div class="ex-logos"><span title="Senvend"><img src="/img/entwurf/logos/senvend.webp" alt="Senvend" loading="lazy"></span><span title="Nayax"><img src="/img/entwurf/logos/nayax.webp" alt="Nayax" loading="lazy"></span><span title="SandenVendo"><img src="/img/entwurf/logos/sanden.webp" alt="SandenVendo" loading="lazy"></span><span title="Snack-Finder"><img src="/img/entwurf/logos/snack-finder.svg" alt="Snack-Finder" loading="lazy"></span><span title="KMS Handel"><img src="/img/entwurf/logos/kms-handel.webp" alt="KMS Handel" loading="lazy"></span><span title="UG-Vapes"><img src="/img/entwurf/logos/ug-vapes.webp" alt="UG-Vapes" loading="lazy"></span><span title="Snaxpress24"><img src="/img/entwurf/logos/snaxpress24.webp" alt="Snaxpress24" loading="lazy"></span><span title="ALBIS Leasing"><img src="/img/entwurf/logos/albis-leasing.svg" alt="ALBIS Leasing" loading="lazy"></span><span title="Boxfreund"><img src="/img/entwurf/logos/boxfreund.webp" alt="Boxfreund" loading="lazy"></span><span title="AutomatenNavi"><img src="/img/entwurf/logos/automatennavi.webp" alt="AutomatenNavi" loading="lazy"></span><span title="VENDVIBE"><img src="/img/entwurf/logos/vendvibe.svg" alt="VENDVIBE" loading="lazy"></span><span title="BackBox"><img src="/img/entwurf/logos/backbox.png" alt="BackBox" loading="lazy"></span></div></div>
-      </div>
-
-      <div class="ex-form" id="exBox">
-        <h3>Aussteller-Paket anfragen</h3>
-        <p>Kurz ausfüllen, wir melden uns mit Standflächen und Preisen.</p>
-        <ul class="ex-perks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Eigene Standfläche in der Halle</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Nennung auf der Eventseite und im Programm</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Optional: Bühnenslot oder Sponsoring</li>
-        </ul>
-        <form class="ex-f" id="exForm" novalidate>
-          <div class="two">
-            <label>Firma *<input type="text" name="firma" required autocomplete="organization"></label>
-            <label>Ansprechpartner *<input type="text" name="name" required autocomplete="name"></label>
-          </div>
-          <div class="two">
-            <label>E-Mail *<input type="email" name="mail" required autocomplete="email"></label>
-            <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
-          </div>
-          <label>Worum geht es?
-            <select name="thema">
-              <option>Standfläche auf der Messe</option>
-              <option>Standfläche und Bühnenslot</option>
-              <option>Sponsoring</option>
-              <option>Noch unklar, bitte beraten</option>
-            </select>
-          </label>
-          <label>Nachricht<textarea name="nachricht" rows="3" placeholder="Womit stellt ihr aus? Wie viel Fläche braucht ihr?"></textarea></label>
-          <button class="btn" type="submit"><span data-ex-label>Anfrage senden</span><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></button>
-          <p class="ex-note">Deine Anfrage geht direkt an das SpätiMat-Team.</p>
-        </form>
-        <div class="ex-ok" role="status" aria-live="polite" tabindex="-1"><i>✓</i><h4>Anfrage ist raus.</h4><p>Danke! Wir melden uns meist noch am selben Tag mit Standflächen und Preisen.</p></div>
-      </div>
     </div>
   </div>
 </section>
@@ -883,6 +857,58 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
       <div class="h2-list"><a class="h2-row" href="https://hotel-stadt-magdeburg.de/" target="_blank" rel="noopener"><img src="/img/entwurf/hotel-stadt-magdeburg.webp" alt="Hotel Stadt Magdeburg" loading="lazy"><div><h3>Hotel Stadt Magdeburg</h3><p>€ · günstig und praktisch</p><span class="km">🚗 5 Min. mit dem Auto</span></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="h2-row" href="https://www.elbe-resort.de/" target="_blank" rel="noopener"><img src="/img/entwurf/hotel-elbe-resort.webp" alt="Elbe Resort Alte Ölmühle" loading="lazy"><div><h3>Elbe Resort Alte Ölmühle</h3><p>€€ · Resort mit Spa, Wittenberge</p><span class="km">🚗 20 Min. mit dem Auto</span></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="h2-row" href="https://www.elbe-herz-appartement.de/" target="_blank" rel="noopener"><img src="/img/entwurf/hotel-elbe-herz.webp" alt="Elbe Herz Appartements" loading="lazy"><div><h3>Elbe Herz Appartements</h3><p>€€ · Appartements, Wittenberge</p><span class="km">🚗 20 Min. mit dem Auto</span></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a></div>
     </div>
     <p class="x-note">Preise variieren je nach Buchungszeitpunkt.</p>
+  </div>
+</section>
+
+<!-- ===== AUSSTELLER ===== -->
+<section class="x-sec" id="aussteller" style="padding-top:20px">
+  <div class="x-wrap">
+    <div class="ex2">
+      <div class="ex2-top">
+        <div>
+          <div class="x-eb">Für Hersteller, Händler &amp; Dienstleister</div>
+          <h2 class="x-h2"><span>Werde Aussteller</span><span class="o">beim Vending Summit 2027</span></h2>
+        </div>
+        <p class="x-lead">Zeig deine Automaten und Lösungen den Betreibern, die an diesem Tag <b>Kaufentscheidungen treffen</b>.</p>
+      </div>
+      <div class="ex2-grid">
+        <div class="ex2-left">
+          <div class="ex2-mosaic">
+            <figure class="big"><img src="/img/entwurf/aussteller-senvend.webp" alt="Messestand von Senvend" loading="lazy"><figcaption>Senvend</figcaption></figure>
+            <figure><img src="/img/entwurf/aussteller-snaxpress.webp" alt="Messestand von Snaxpress24" loading="lazy"><figcaption>Snaxpress24</figcaption></figure>
+            <figure><img src="/img/entwurf/aussteller-backbox.webp" alt="Messestand der BackBox" loading="lazy"><figcaption>BackBox</figcaption></figure>
+          </div>
+          <div class="ex2-stats">
+            <div><b>250+</b><span>Teilnehmer 2026</span></div>
+            <div><b>12</b><span>Aussteller &amp; Partner</span></div>
+            <div><b>1:1</b><span>Gespräche am Stand</span></div>
+          </div>
+        </div>
+        <div class="ex-form" id="exBox">
+          <span class="badge2"><i></i>Antwort meist am selben Tag</span>
+          <h3>Aussteller-Paket anfragen</h3>
+          <p>Wähle, was dich interessiert. Wir melden uns mit Standflächen und Preisen.</p>
+          <form id="exForm" novalidate>
+            <div class="pk" role="radiogroup" aria-label="Worum geht es?"><span class="pk-l">Worum geht es?</span><label><input type="radio" name="thema" value="Standfläche auf der Messe" checked><span class="c"><span class="r"></span><span><span class="t">Messestand</span><span class="d">Eigene Fläche in der Halle, Nennung auf der Eventseite</span></span><span class=tag>Beliebt</span></span></label><label><input type="radio" name="thema" value="Standfläche und Bühnenslot"><span class="c"><span class="r"></span><span><span class="t">Stand + Bühne</span><span class="d">Messestand plus eigener Vortrag auf der Hauptbühne</span></span><span></span></span></label><label><input type="radio" name="thema" value="Sponsoring"><span class="c"><span class="r"></span><span><span class="t">Sponsoring</span><span class="d">Maximale Sichtbarkeit rund um das ganze Event</span></span><span></span></span></label><label class="unsure"><input type="radio" name="thema" value="Noch unklar, bitte beraten"><span class="c"><span class="r"></span><span><span class="t" style="font-size:14px">Noch unklar, bitte beraten</span></span><span></span></span></label></div>
+            <div class="ex-f">
+              <div class="two">
+                <input type="text" name="firma" required autocomplete="organization" placeholder="Firma *" aria-label="Firma">
+                <input type="text" name="name" required autocomplete="name" placeholder="Ansprechpartner *" aria-label="Ansprechpartner">
+              </div>
+              <div class="two">
+                <input type="email" name="mail" required autocomplete="email" placeholder="E-Mail *" aria-label="E-Mail">
+                <input type="tel" name="tel" autocomplete="tel" placeholder="Telefon" aria-label="Telefon">
+              </div>
+              <textarea name="nachricht" rows="3" placeholder="Womit stellt ihr aus? Wie viel Fläche braucht ihr?" aria-label="Nachricht"></textarea>
+              <button class="btn" type="submit"><span data-ex-label>Anfrage senden</span><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></button>
+              <p class="ex-note">Deine Anfrage geht direkt an das SpätiMat-Team.</p>
+            </div>
+          </form>
+          <div class="ex-ok" role="status" aria-live="polite" tabindex="-1"><i>✓</i><h4>Anfrage ist raus.</h4><p>Danke! Wir melden uns meist noch am selben Tag mit Standflächen und Preisen.</p></div>
+        </div>
+      </div>
+      <div class="ex2-logos"><small>2026 waren unter anderem dabei</small><div class="ex2-band"><div class="ex2-track"><span><img src="/img/entwurf/logos/senvend.webp" alt="Senvend" loading="lazy"></span><span><img src="/img/entwurf/logos/nayax.webp" alt="Nayax" loading="lazy"></span><span><img src="/img/entwurf/logos/sanden.webp" alt="SandenVendo" loading="lazy"></span><span><img src="/img/entwurf/logos/snack-finder.svg" alt="Snack-Finder" loading="lazy"></span><span><img src="/img/entwurf/logos/kms-handel.webp" alt="KMS Handel" loading="lazy"></span><span><img src="/img/entwurf/logos/ug-vapes.webp" alt="UG-Vapes" loading="lazy"></span><span><img src="/img/entwurf/logos/snaxpress24.webp" alt="Snaxpress24" loading="lazy"></span><span><img src="/img/entwurf/logos/albis-leasing.svg" alt="ALBIS Leasing" loading="lazy"></span><span><img src="/img/entwurf/logos/boxfreund.webp" alt="Boxfreund" loading="lazy"></span><span><img src="/img/entwurf/logos/automatennavi.webp" alt="AutomatenNavi" loading="lazy"></span><span><img src="/img/entwurf/logos/vendvibe.svg" alt="VENDVIBE" loading="lazy"></span><span><img src="/img/entwurf/logos/backbox.png" alt="BackBox" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/senvend.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/nayax.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/sanden.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/snack-finder.svg" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/kms-handel.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/ug-vapes.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/snaxpress24.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/albis-leasing.svg" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/boxfreund.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/automatennavi.webp" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/vendvibe.svg" alt="" loading="lazy"></span><span aria-hidden="true"><img src="/img/entwurf/logos/backbox.png" alt="" loading="lazy"></span></div></div></div>
+    </div>
   </div>
 </section>
 
