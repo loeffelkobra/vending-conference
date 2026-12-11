@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<title>ENTWURF · Vending Summit 2027 | SpätiMat</title>
+<meta name="description" content="Vending Summit 2027 am Samstag, 12. Juni 2027 in Düpow: Bühne, Automatenmesse und Networking an einem Tag. Basic-Ticket 89 €, VIP-Ticket 499 € (netto).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpätiMat">
+<meta property="og:title" content="Vending Summit 2027 | 12. Juni 2027 in Düpow">
+<meta property="og:description" content="Die Automatenkonferenz geht in die zweite Runde. Samstag, 12. Juni 2027 in Düpow. Jetzt Tickets sichern.">
+<meta property="og:image" content="https://summit.spaetimat.com/img/og-summit-2027.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070A; --bg-2:#0F0D11; --line:rgba(255,255,255,.1); --txt:#F4F4F6; --muted:rgba(244,244,246,.62);
+  --orange:#FF6200; --orange-dk:#E04500; --orange-lt:#FF8A3D;
+  --gold:#D8A94B; --gold-lt:#F0D08A; --gold-dk:#A87C28;
+  --sans:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --display:'Archivo','Geist',Helvetica,Arial,sans-serif;
+  --silver:linear-gradient(180deg,#FFFFFF 0%,#F3F4F7 30%,#C3C8D0 52%,#EEF0F3 70%,#9AA0A9 100%);
+  --cta:linear-gradient(135deg,#FF7A1F 0%,var(--orange) 45%,var(--orange-dk) 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{font-family:var(--sans);color:var(--txt);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 16px 16px 26px;border-radius:14px;background:var(--cta);color:#fff;
+  font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 14px 34px -12px rgba(255,98,0,.7),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 18px 40px -12px rgba(255,98,0,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn .arr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--orange-dk)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;padding-bottom:36px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 45% at 50% 0%,rgba(255,98,0,.28) 0%,rgba(255,98,0,0) 70%),
+  radial-gradient(40% 30% at 50% 42%,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(70% 55% at 50% 30%,#000 10%,transparent 75%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px 0;max-width:1280px;width:100%;margin:0 auto}
+.top img{width:150px;height:auto}
+.top-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s}
+.top-btn:hover{background:rgba(255,255,255,.12)}
+
+.hero-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(18px,4vh,52px) 20px 0}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:up .7s .05s cubic-bezier(.2,.7,.2,1) both}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,98,0,.22)}
+.chip .s{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)}
+
+.title{margin-top:22px;display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;
+  font-size:clamp(46px,9vw,140px);line-height:.86;letter-spacing:-.035em;animation:up .8s .12s cubic-bezier(.2,.7,.2,1) both}
+.title .ln{display:flex;align-items:center;gap:.14em}
+.title .sv{display:block;padding:0 .02em;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%) 220% 0/260% 100% no-repeat,var(--silver);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 12px 40px rgba(0,0,0,.6));animation:shine 7s 1.2s ease-in-out infinite}
+/* Jahreszahl: gestapelt "20 / 27" auf Versalhöhe neben SUMMIT, in Orange-Metallic */
+.title .yr{display:flex;flex-direction:column;justify-content:center;font-size:.4em;line-height:.84;letter-spacing:-.03em;font-stretch:112%;
+  padding:.12em 0 .12em .3em;border-left:.06em solid rgba(255,255,255,.28)}
+.title .yr span{display:block;background:linear-gradient(180deg,#FFE1C2 0%,#FFA45C 38%,#FF6200 68%,#C93C00 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(255,98,0,.45))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes shine{0%{background-position:220% 0,0 0}45%,100%{background-position:-120% 0,0 0}}
+.sub{margin-top:20px;max-width:560px;font-size:18px;color:var(--muted);animation:up .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.sub b{color:#fff;font-weight:600}
+.cta{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:14px;animation:up .8s .28s cubic-bezier(.2,.7,.2,1) both}
+.cd{display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cd b{color:#fff;font-weight:700;font-size:15px}
+
+/* Galerie: zwei Reihen, laufen gegenläufig durch */
+.gal{position:relative;margin-top:clamp(28px,4.5vh,56px);display:grid;gap:14px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.row{overflow:hidden;--h:clamp(130px,17vh,230px)}
+.track{display:flex;width:max-content;animation:marquee 90s linear infinite}
+.row.b .track{animation-direction:reverse}
+.gal:hover .track{animation-play-state:paused}
+.track figure{flex:none;height:var(--h);margin-right:14px;border-radius:18px;overflow:hidden;position:relative;
+  box-shadow:0 20px 40px -22px rgba(0,0,0,.9);background:#1a1716}
+.track figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.track img{height:100%;width:auto;filter:saturate(1.05) contrast(1.03)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ===== Tickets ===== */
+.tickets{position:relative;padding:96px 0 104px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%)}
+.tickets::before{content:"";position:absolute;left:50%;top:0;width:min(900px,90%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+.t-head{text-align:center}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange-lt)}
+.t-head h2{margin-top:12px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-.03em;
+  background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.t-head p{margin-top:14px;color:var(--muted);font-size:16px}
+.cards{margin:118px auto 0;max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.card{position:relative;display:flex;flex-direction:column;padding:0 30px 30px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.025) 100%);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.card.vip{background:linear-gradient(180deg,rgba(216,169,75,.12) 0%,rgba(216,169,75,.03) 100%);border-color:rgba(216,169,75,.38);
+  box-shadow:0 30px 70px -30px rgba(168,124,40,.55)}
+.visual{margin:-70px -14px 20px;transform:rotate(-2deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  filter:drop-shadow(0 22px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(255,98,0,.22))}
+.vip .visual{transform:rotate(2deg);filter:drop-shadow(0 22px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(212,160,60,.32))}
+.card:hover .visual{transform:rotate(0) scale(1.03)}
+.visual img{width:100%;height:auto}
+.name{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-lt)}
+.vip .name{color:var(--gold-lt)}
+.for{margin-top:6px;font-size:14.5px;color:var(--muted);min-height:44px}
+.price{margin-top:16px;display:flex;align-items:baseline;gap:10px}
+.price .n{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:60px;line-height:1;letter-spacing:-.04em;
+  background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.vip .price .n{background:linear-gradient(180deg,#FFF3D6 0%,var(--gold-lt) 40%,var(--gold) 70%,#FFE7B0 100%);-webkit-background-clip:text;background-clip:text}
+.price .e{font-family:var(--display);font-weight:800;font-size:28px;color:rgba(255,255,255,.85)}
+.vip .price .e{color:var(--gold-lt)}
+.tax{margin-top:6px;font-size:13px;color:var(--muted)}
+.card .btn{margin-top:22px;justify-content:space-between;width:100%}
+.vip .btn{background:linear-gradient(135deg,var(--gold-lt) 0%,var(--gold) 50%,var(--gold-dk) 100%);color:#1E1503;
+  box-shadow:0 14px 34px -12px rgba(168,124,40,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.vip .btn .arr{background:rgba(30,21,3,.14);color:#1E1503}
+.list{list-style:none;margin-top:24px;padding-top:22px;border-top:1px dashed rgba(255,255,255,.14);display:grid;gap:11px}
+.vip .list{border-top-color:rgba(216,169,75,.3)}
+.list li{display:flex;gap:11px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.84)}
+.list li b{color:#fff;font-weight:600}
+.list svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--orange-lt)}
+.vip .list svg{color:var(--gold)}
+.list li.sep{margin-top:6px;display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
+.list li.sep::after{content:"";flex:1;height:1px;background:rgba(216,169,75,.25)}
+.fine{margin-top:30px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ===== Footer ===== */
+.foot{padding:34px 24px 44px;text-align:center;font-size:13px;color:rgba(255,255,255,.5);border-top:1px solid var(--line);background:var(--bg-2)}
+.foot-by{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+.foot a{color:rgba(255,255,255,.8)}
+.foot a:hover{color:#fff}
+.foot-links{margin-top:8px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+
+/* ===== Sticky (Handy) ===== */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 10px 10px 18px;border-radius:18px;background:rgba(15,13,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -16px rgba(0,0,0,.7);transform:translateY(150%);transition:transform .3s ease}
+.sticky.show{transform:none}
+.sticky .p{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.sticky .p b{display:block;font-size:16px;color:#fff}
+.sticky .btn{padding:12px 12px 12px 18px;font-size:15px;gap:10px}
+.sticky .btn .arr{width:26px;height:26px}
+
+@media(max-width:860px){
+  .cards{grid-template-columns:1fr;max-width:520px;gap:96px;margin-top:100px}
+}
+@media(max-width:640px){
+  .top{padding:18px 18px 0}
+  .top img{width:124px}
+  .top-btn{padding:8px 14px;font-size:13px}
+  .hero-c{padding-top:40px}
+  .chip{font-size:13px;padding:7px 14px;gap:8px}
+  .title{font-size:clamp(42px,15vw,74px);font-stretch:112%}
+  .sub{font-size:16px}
+  .cta .btn{width:100%;max-width:340px;justify-content:space-between}
+  .row{--h:150px}
+  .gal{gap:10px}
+  .track figure{margin-right:10px;border-radius:14px}
+  .tickets{padding:72px 0 84px}
+  .card{padding:0 22px 24px}
+  .visual{margin:-60px -8px 18px}
+  .price .n{font-size:54px}
+  .sticky{display:flex}
+  body{padding-bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .row{overflow-x:auto}
+}
+
+/* ===================== ENTWURF: zusätzliche Sektionen ===================== */
+.x-sec{position:relative;padding:110px 0}
+.x-head{max-width:760px}
+.x-head.c{margin:0 auto;text-align:center}
+.x-eb{font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange-lt)}
+.x-h2{margin-top:12px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(32px,5vw,58px);line-height:.95;letter-spacing:-.03em;
+  background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.x-h2 .o{background:linear-gradient(180deg,#FFE1C2 0%,#FFA45C 38%,#FF6200 68%,#C93C00 100%);-webkit-background-clip:text;background-clip:text}
+.x-lead{margin-top:16px;color:var(--muted);font-size:17px}
+.x-lead b{color:#fff;font-weight:600}
+.x-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Sticky-Navigation */
+.x-nav{position:fixed;top:12px;left:50%;z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  display:flex;align-items:center;gap:6px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(15,13,17,.82);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);max-width:calc(100% - 24px)}
+.x-nav.on{transform:translate(-50%,0)}
+.x-nav img{width:108px;height:auto;margin-right:8px}
+.x-nav .l{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.x-nav .l::-webkit-scrollbar{display:none}
+.x-nav .l a{flex:none;padding:8px 12px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.x-nav .l a:hover,.x-nav .l a.act{color:#fff;background:rgba(255,255,255,.08)}
+.x-nav .b{flex:none;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--cta);color:#fff}
+
+/* Hero: zweiter Button */
+.cta .x-pair{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn.x-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+.btn.x-ghost .arr{background:var(--orange);color:#fff}
+.btn.x-ghost .arr svg{width:12px;height:12px}
+
+/* Aftermovie */
+.x-movie{position:relative;margin-top:44px;aspect-ratio:16/9;border-radius:30px;overflow:hidden;isolation:isolate;cursor:pointer;
+  box-shadow:0 50px 100px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12),0 0 80px -20px rgba(255,98,0,.35)}
+.x-movie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.x-movie:hover img{transform:scale(1.06)}
+.x-movie::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(8,7,10,.15),rgba(8,7,10,.7)),linear-gradient(180deg,rgba(8,7,10,.2),rgba(8,7,10,.1) 40%,rgba(8,7,10,.85))}
+.x-play{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:112px;height:112px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff}
+.x-play::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,138,61,.6);animation:pulse 2.4s ease-out infinite}
+.x-play svg{width:40px;height:40px;margin-left:6px}
+@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.x-mv-meta{position:absolute;left:32px;right:32px;bottom:26px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.x-mv-meta b{display:block;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;line-height:1}
+.x-mv-meta span{font-size:14px;color:rgba(255,255,255,.7)}
+.x-mv-tag{flex:none;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(8,7,10,.6);border:1px solid rgba(255,255,255,.2)}
+.x-mv-bar{position:absolute;left:32px;right:32px;bottom:12px;z-index:2;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.x-mv-bar i{display:block;width:34%;height:100%;background:var(--cta)}
+.x-toast{position:absolute;left:50%;top:calc(50% + 86px);z-index:3;transform:translateX(-50%);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(8,7,10,.8);border:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .3s}
+.x-movie.msg .x-toast{opacity:1}
+
+/* Programm (Bento) */
+.x-bento{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
+.x-tile{position:relative;overflow:hidden;border-radius:24px;isolation:isolate;background:#1a1716;border:1px solid rgba(255,255,255,.1)}
+.x-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.x-tile:hover img{transform:scale(1.05)}
+.x-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,10,0) 35%,rgba(8,7,10,.92) 100%)}
+.x-tile .in{position:absolute;left:22px;right:22px;bottom:20px}
+.x-tile .k{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,98,0,.85);color:#fff}
+.x-tile h3{margin-top:10px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:22px;line-height:1.05;letter-spacing:-.02em}
+.x-tile p{margin-top:6px;font-size:14px;color:rgba(255,255,255,.78);max-width:420px}
+.x-tile.w2{grid-column:span 2}.x-tile.h2{grid-row:span 2}
+.x-tile.h2 h3{font-size:30px}
+.x-tile.vipt .k{background:linear-gradient(135deg,#F0D08A,#D8A94B);color:#1E1503}
+
+/* Tagesablauf */
+.x-day{margin-top:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.x-day div{position:relative;padding:18px 16px 16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.x-day div::before{content:"";position:absolute;left:16px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,98,0,.2)}
+.x-day b{display:block;font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--orange-lt)}
+.x-day span{display:block;margin-top:4px;font-size:14px;font-weight:600}
+.x-day .hl{background:linear-gradient(180deg,rgba(255,98,0,.18),rgba(255,98,0,.05));border-color:rgba(255,138,61,.45)}
+.x-note{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* Stimmen: Story-Handys */
+.x-stories{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.x-ring{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.x-ring span{display:block;width:62px;height:62px;padding:3px;border-radius:50%;background:conic-gradient(#FFD2A8,#FF6200,#C93C00,#FFA45C,#FFD2A8)}
+.x-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.x-ring small{font-size:11.5px;color:var(--muted)}
+.x-phones{margin-top:34px;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(24px,calc(50vw - 560px)) 40px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.x-phones::-webkit-scrollbar{display:none}
+.x-ph{flex:none;scroll-snap-align:center;position:relative;width:232px;aspect-ratio:9/19;border-radius:34px;padding:7px;background:linear-gradient(160deg,#3A3633,#121011 40%,#2A2623);
+  box-shadow:0 40px 60px -30px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.x-ph:nth-child(odd){transform:translateY(18px) rotate(-1.5deg)}
+.x-ph:nth-child(even){transform:translateY(-6px) rotate(1.5deg)}
+.x-ph:hover{transform:translateY(-10px) rotate(0) scale(1.03);z-index:2}
+.x-scr{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;background:#000}
+.x-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.x-scr::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)}
+.x-notch{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:72px;height:20px;border-radius:20px;background:#000;z-index:3}
+.x-prog{position:absolute;left:10px;right:10px;top:34px;display:flex;gap:3px;z-index:2}
+.x-prog i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.x-prog i:first-child::after{content:"";display:block;height:100%;width:0;background:#fff}
+.x-ph:hover .x-prog i:first-child::after{animation:prog 4s linear forwards}
+@keyframes prog{to{width:100%}}
+.x-who{position:absolute;left:12px;right:12px;top:46px;display:flex;align-items:center;gap:8px;z-index:2;font-size:12.5px;font-weight:700}
+.x-who img{position:static;width:28px;height:28px;border-radius:50%;border:2px solid #FF8A3D;object-fit:cover;z-index:0}
+.x-who small{font-weight:500;opacity:.7}
+.x-ph .x-p{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.x-ph .x-p svg{width:22px;height:22px;margin-left:3px}
+.x-q{position:absolute;left:12px;right:12px;bottom:14px;z-index:2}
+.x-q p{font-size:13.5px;line-height:1.35;font-weight:600}
+.x-q span{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+
+/* Gewinnspiel */
+.x-win{position:relative;overflow:hidden;margin-top:44px;border-radius:32px;display:grid;grid-template-columns:1.05fr .95fr;isolation:isolate;
+  background:radial-gradient(70% 90% at 0% 0%,rgba(255,98,0,.32),rgba(255,98,0,0) 60%),linear-gradient(160deg,#1A120D,#0C0A0C 60%,#140E0B);border:1px solid rgba(255,138,61,.35);
+  box-shadow:0 50px 100px -40px rgba(255,98,0,.35)}
+.x-win-l{padding:48px 44px}
+.x-big{display:flex;align-items:flex-end;gap:16px;margin-top:22px}
+.x-big b{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:clamp(90px,12vw,160px);line-height:.8;letter-spacing:-.05em;
+  background:linear-gradient(180deg,#FFE1C2 0%,#FFA45C 38%,#FF6200 68%,#C93C00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 12px 40px rgba(255,98,0,.45))}
+.x-big span{padding-bottom:10px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(22px,2.8vw,34px);line-height:1;letter-spacing:-.02em}
+.x-steps{margin-top:30px;display:grid;gap:12px}
+.x-steps div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.x-steps i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-style:normal;font-family:var(--display);font-weight:900;background:var(--cta)}
+.x-steps p{font-size:15px;color:rgba(255,255,255,.85)}
+.x-steps p b{color:#fff}
+.x-win-r{position:relative;min-height:440px}
+.x-win-r figure{position:absolute;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
+.x-win-r figure img{width:100%;height:100%;object-fit:cover}
+.x-win-r .m1{width:52%;height:72%;left:8%;top:12%;transform:rotate(-5deg)}
+.x-win-r .m2{width:52%;height:72%;right:6%;top:18%;transform:rotate(5deg)}
+.x-clock{position:absolute;left:50%;bottom:8%;z-index:2;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;
+  background:rgba(8,7,10,.82);border:1px solid rgba(255,138,61,.5);backdrop-filter:blur(10px);font-weight:700;white-space:nowrap;box-shadow:0 20px 40px -14px rgba(0,0,0,.9)}
+.x-clock b{font-family:var(--display);font-weight:900;font-size:22px;color:var(--orange-lt)}
+
+/* Location */
+.x-loc{margin-top:44px;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.x-loc figure{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#1a1716;border:1px solid rgba(255,255,255,.08)}
+.x-loc figure.big{grid-row:span 2}
+.x-loc img{width:100%;height:100%;object-fit:cover}
+.x-arr{margin-top:14px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px}
+.x-card{padding:24px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)}
+.x-card .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,98,0,.14);border:1px solid rgba(255,138,61,.3);color:var(--orange-lt)}
+.x-card .ic svg{width:21px;height:21px}
+.x-card h3{margin-top:14px;font-size:17px;font-weight:700}
+.x-card p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.x-card p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.x-card.addr{background:linear-gradient(160deg,rgba(255,98,0,.16),rgba(255,98,0,.04));border-color:rgba(255,138,61,.35)}
+.x-card.addr b{display:block;margin-top:14px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:22px;line-height:1.1}
+.x-link{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--orange-lt)}
+
+/* Hotels */
+.x-hotels{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.x-hotel{overflow:hidden;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column}
+.x-hotel .im{position:relative;aspect-ratio:7/4;overflow:hidden}
+.x-hotel .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.x-hotel:hover .im img{transform:scale(1.05)}
+.x-hotel .tag{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cta)}
+.x-hotel .bd{padding:20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.x-hotel h3{font-size:17px;font-weight:700}
+.x-hotel .d{font-size:13.5px;color:var(--orange-lt);font-weight:600}
+.x-hotel .p{font-size:13.5px;color:var(--muted)}
+.x-hotel a{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.x-hotel a span{color:var(--orange-lt)}
+
+/* FAQ */
+.x-faq{margin:44px auto 0;max-width:820px;display:grid;gap:10px}
+.x-faq details{border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:background .2s,border-color .2s}
+.x-faq details[open]{background:rgba(255,255,255,.06);border-color:rgba(255,138,61,.35)}
+.x-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-size:16px;font-weight:600}
+.x-faq summary::-webkit-details-marker{display:none}
+.x-faq summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:rgba(255,98,0,.16)}
+.x-faq summary i::before,.x-faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--orange-lt);transition:transform .25s}
+.x-faq summary i::after{transform:rotate(90deg)}
+.x-faq details[open] summary i::after{transform:rotate(0)}
+.x-faq .a{padding:0 22px 20px;color:var(--muted);font-size:15px}
+.x-faq .a b{color:#fff;font-weight:600}
+.x-faq .a a{color:#fff}
+
+/* Kontakt */
+.x-ask{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:34px 36px;border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}
+.x-ava{position:relative;width:124px;height:124px}
+.x-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 8px rgba(255,98,0,.14)}
+.x-ava .wa{position:absolute;right:-2px;bottom:4px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#25D366;border:3px solid #0F0D11}
+.x-ava .wa svg{width:20px;height:20px;fill:#fff}
+.x-ask h2{margin-top:8px;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(26px,3.2vw,36px);line-height:1;
+  background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.x-ask p{margin-top:10px;color:var(--muted);max-width:440px}
+.x-btns{display:grid;gap:10px;min-width:240px}
+.x-btns a{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:14px;font-weight:700;font-size:15px}
+.x-btns svg{flex:none;width:20px;height:20px}
+.x-btns .wa{background:#25D366;color:#06230F}
+.x-btns .wa svg{fill:#06230F}
+.x-btns .gl{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.x-btns .gl svg{color:var(--orange-lt)}
+
+/* Abschluss */
+.x-final{position:relative;overflow:hidden;border-radius:34px;padding:80px 30px;text-align:center;isolation:isolate}
+.x-final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.x-final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 50% 60%,rgba(8,7,10,.55),rgba(8,7,10,.92)),linear-gradient(180deg,rgba(255,98,0,.15),rgba(8,7,10,.4))}
+.x-final .x-h2{font-size:clamp(36px,6vw,76px)}
+.x-final p{margin:16px auto 0;max-width:520px;color:rgba(255,255,255,.8);font-size:17px}
+.x-final .btn{margin-top:28px}
+
+.x-draft{position:fixed;left:12px;bottom:12px;z-index:70;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#FFD400;color:#111}
+
+@media(max-width:1000px){
+  .x-bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px}
+  .x-tile.h2{grid-row:span 1}.x-tile.h2 h3{font-size:24px}
+  .x-day{grid-template-columns:repeat(3,1fr)}
+  .x-win{grid-template-columns:1fr}.x-win-r{min-height:360px}
+  .x-loc{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .x-loc figure{aspect-ratio:4/3}.x-loc figure.big{grid-column:span 2;grid-row:auto;aspect-ratio:16/9}
+  .x-arr{grid-template-columns:1fr 1fr}
+  .x-hotels{grid-template-columns:1fr 1fr}
+  .x-ask{grid-template-columns:auto 1fr}.x-btns{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .x-sec{padding:76px 0}
+  .x-wrap{padding:0 18px}
+  .x-nav img{display:none}
+  .x-movie{border-radius:20px;margin-left:-6px;margin-right:-6px}
+  .x-play{width:78px;height:78px}.x-play svg{width:28px;height:28px}
+  .x-mv-meta{left:16px;right:16px;bottom:18px}.x-mv-tag{display:none}
+  .x-mv-bar{left:16px;right:16px;bottom:8px}
+  .x-bento{grid-template-columns:1fr;grid-auto-rows:220px}
+  .x-tile.w2{grid-column:span 1}
+  .x-day{grid-template-columns:1fr 1fr}
+  .x-stories{gap:10px}.x-ring span{width:52px;height:52px}
+  .x-ph{width:200px}
+  .x-win-l{padding:32px 22px}
+  .x-win-r{min-height:300px}
+  .x-arr{grid-template-columns:1fr}
+  .x-hotels{grid-template-columns:1fr}
+  .x-ask{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 20px}
+  .x-ask p{margin-left:auto;margin-right:auto}.x-btns{width:100%;min-width:0}
+  .x-btns a{text-align:left}
+  .x-final{padding:60px 20px;border-radius:24px}
+  .cta .x-pair .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.x-ph,.x-ph:nth-child(odd),.x-ph:nth-child(even){transform:none}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1544241537270144');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head><body>
+
+<!-- ===== HERO ===== -->
+<nav class="x-nav" id="xnav" aria-label="Seitennavigation">
+  <img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit">
+  <div class="l">
+    <a href="#aftermovie">Aftermovie</a><a href="#programm">Programm</a><a href="#stimmen">Stimmen</a><a href="#gewinnspiel">Gewinnspiel</a><a href="#location">Location</a><a href="#hotels">Hotels</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="b" href="#tickets">Tickets</a>
+</nav>
+<header class="hero" id="top">
+  <div class="top">
+    <img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit">
+    <a class="top-btn" href="#aftermovie">▶ Aftermovie</a>
+  </div>
+
+  <div class="hero-c">
+    <span class="chip"><i class="dot" aria-hidden="true"></i>Samstag, 12. Juni 2027<i class="s" aria-hidden="true"></i>Düpow</span>
+    <h1 class="title"><span class="ln"><span class="sv">Vending</span></span><span class="sr"> </span><span class="ln"><span class="sv">Summit</span><span class="sr"> </span><span class="yr"><span>20</span><span>27</span></span></span></h1>
+    <p class="sub">Die Automatenkonferenz geht in die zweite Runde: <b>Bühne, Automatenmesse und Networking</b> an einem Tag.</p>
+    <div class="cta">
+      <div class="x-pair"><a class="btn" id="heroBtn" href="#tickets">Tickets sichern<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="btn x-ghost" href="#aftermovie">Aftermovie ansehen<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></a></div>
+      <div class="cd" data-cd aria-live="off">Noch <b data-d>–</b> Tage <b data-h>–</b> Std <b data-m>–</b> Min</div>
+    </div>
+  </div>
+
+  <div class="gal" aria-label="Fotos vom Vending Summit 2026">
+    <div class="row a"><div class="track" style="animation-duration:164s"><figure><img src="/img/galerie/vs26-110.webp" width="637" height="520" alt="Jonas Wieck betritt die Bühne, links und rechts Flammensäulen" decoding="async"></figure><figure><img src="/img/galerie/vs26-004.webp" width="374" height="520" alt="Getränkeautomat mit Dosen und Flaschen" decoding="async"></figure><figure><img src="/img/galerie/vs26-251.webp" width="720" height="520" alt="Lächelnde Teilnehmerin mit Snack" decoding="async"></figure><figure><img src="/img/galerie/vs26-428.webp" width="780" height="520" alt="Steak und grüner Spargel auf dem Grill" decoding="async"></figure><figure><img src="/img/galerie/vs26-018.webp" width="832" height="520" alt="Die festlich eingedeckte Halle kurz vor dem Einlass" decoding="async"></figure><figure><img src="/img/galerie/vs26-012.webp" width="374" height="520" alt="Box-Automat mit Punktanzeige" decoding="async"></figure><figure><img src="/img/galerie/vs26-052.webp" width="780" height="520" alt="Lachende Teilnehmer am Tisch während des Programms" decoding="async"></figure><figure><img src="/img/galerie/vs26-415.webp" width="780" height="520" alt="Frisches Obst am Frühstücksbuffet" decoding="async"></figure><figure><img src="/img/galerie/vs26-075.webp" width="688" height="520" alt="Opening mit Flammen und Nebel: Herzlich willkommen zum 1. Vending Summit" decoding="async"></figure><figure><img src="/img/galerie/vs26-206.webp" width="731" height="520" alt="Gespräch vor dem Automaten „Frische Backwaren“" decoding="async"></figure><figure><img src="/img/galerie/vs26-274.webp" width="588" height="520" alt="Zwei Teilnehmer posieren mit „Make Vending Great Again“-Caps" decoding="async"></figure><figure><img src="/img/galerie/vs26-453.webp" width="780" height="520" alt="Garnelen in der Pfanne" decoding="async"></figure><figure><img src="/img/galerie/vs26-094.webp" width="780" height="520" alt="Blick von der Bühne in den vollen Saal" decoding="async"></figure><figure><img src="/img/galerie/vs26-280.webp" width="374" height="520" alt="Snacks und Getränke im Automaten" decoding="async"></figure><figure><img src="/img/galerie/vs26-299.webp" width="682" height="520" alt="Gespräche am BackBox-Stand der Bäckerei Armster" decoding="async"></figure><figure><img src="/img/galerie/vs26-437.webp" width="780" height="520" alt="Tatar, angerichtet im Glasschälchen" decoding="async"></figure><figure><img src="/img/galerie/vs26-294.webp" width="605" height="520" alt="Moderatorin mit Mikrofon vor rotem Vorhang" decoding="async"></figure><figure><img src="/img/galerie/vs26-362.webp" width="717" height="520" alt="Teilnehmer spielt an einem Pokémon-Flipper" decoding="async"></figure><figure><img src="/img/galerie/vs26-137.webp" width="780" height="520" alt="Jonas Wieck in Nahaufnahme während seiner Keynote" decoding="async"></figure><figure><img src="/img/galerie/vs26-450.webp" width="695" height="520" alt="Tomahawk-Steak in der Grillpfanne" decoding="async"></figure><figure><img src="/img/galerie/vs26-014.webp" width="780" height="520" alt="Flipperautomaten auf der Messefläche" decoding="async"></figure><figure><img src="/img/galerie/vs26-281.webp" width="434" height="520" alt="Teilnehmerpaar lächelt in die Kamera" decoding="async"></figure><figure><img src="/img/galerie/vs26-007.webp" width="572" height="520" alt="Snackomatic-Automatenwand mit gekühlten Getränken und Snacks" decoding="async"></figure><figure><img src="/img/galerie/vs26-177.webp" width="780" height="520" alt="Hauptbühne mit Leinwand und vollem Saal" decoding="async"></figure><figure><img src="/img/galerie/vs26-419.webp" width="780" height="520" alt="Kuchen und Donuts am Dessertbuffet" decoding="async"></figure><figure><img src="/img/galerie/vs26-407.webp" width="600" height="520" alt="Teilnehmer beim gemeinsamen Essen am Tisch" decoding="async"></figure><figure><img src="/img/galerie/vs26-036.webp" width="374" height="520" alt="Teilnehmer an einem BackBox-Container" decoding="async"></figure><figure><img src="/img/galerie/vs26-358.webp" width="750" height="520" alt="Lachende Teilnehmerin vor dem Vending-Summit-Banner" decoding="async"></figure><figure><img src="/img/galerie/vs26-447.webp" width="780" height="520" alt="Lachs wird mit dem Brenner flambiert" decoding="async"></figure><figure><img src="/img/galerie/vs26-088.webp" width="832" height="520" alt="Publikum steht und jubelt in der Halle" decoding="async"></figure><figure><img src="/img/galerie/vs26-003.webp" width="662" height="520" alt="Backwaren in den Fächern eines Backautomaten" decoding="async"></figure><figure><img src="/img/galerie/vs26-254.webp" width="374" height="520" alt="Lachende Teilnehmerin vor der Halle" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-110.webp" width="637" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-004.webp" width="374" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-251.webp" width="720" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-428.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-018.webp" width="832" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-012.webp" width="374" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-052.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-415.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-075.webp" width="688" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-206.webp" width="731" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-274.webp" width="588" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-453.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-094.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-280.webp" width="374" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-299.webp" width="682" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-437.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-294.webp" width="605" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-362.webp" width="717" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-137.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-450.webp" width="695" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-014.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-281.webp" width="434" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-007.webp" width="572" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-177.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-419.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-407.webp" width="600" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-036.webp" width="374" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-358.webp" width="750" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-447.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-088.webp" width="832" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-003.webp" width="662" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-254.webp" width="374" height="520" alt="" decoding="async"></figure></div></div>
+    <div class="row b"><div class="track" style="animation-duration:171s"><figure><img src="/img/galerie/vs26-081.webp" width="780" height="520" alt="Moderator vor der großen 1 auf der Bühnenleinwand" decoding="async"></figure><figure><img src="/img/galerie/vs26-457.webp" width="548" height="520" alt="Steak wird aufgeschnitten" decoding="async"></figure><figure><img src="/img/galerie/vs26-149.webp" width="780" height="520" alt="Junge Teilnehmer machen sich Notizen" decoding="async"></figure><figure><img src="/img/galerie/vs26-265.webp" width="780" height="520" alt="Teilnehmer im Gespräch vor einem Snackautomaten" decoding="async"></figure><figure><img src="/img/galerie/vs26-278.webp" width="649" height="520" alt="Gespräch vor den Snackautomaten auf der Messefläche" decoding="async"></figure><figure><img src="/img/galerie/vs26-430.webp" width="780" height="520" alt="Steaks auf dem Grill mit Flammen" decoding="async"></figure><figure><img src="/img/galerie/vs26-021.webp" width="704" height="520" alt="Zwei Teilnehmerinnen an einem Messestand" decoding="async"></figure><figure><img src="/img/galerie/vs26-013.webp" width="374" height="520" alt="Bunter Kinder-Spielautomat" decoding="async"></figure><figure><img src="/img/galerie/vs26-117.webp" width="726" height="520" alt="Jonas Wieck vor der Leinwand „100+ Automaten“" decoding="async"></figure><figure><img src="/img/galerie/vs26-423.webp" width="780" height="520" alt="Kreidetafel mit der Dessertkarte" decoding="async"></figure><figure><img src="/img/galerie/vs26-413.webp" width="780" height="520" alt="Teilnehmer am Buffet" decoding="async"></figure><figure><img src="/img/galerie/vs26-184.webp" width="780" height="520" alt="Teilnehmer schauen sich Snackautomaten an" decoding="async"></figure><figure><img src="/img/galerie/vs26-098.webp" width="780" height="520" alt="Volle Halle während einer Session auf der Hauptbühne" decoding="async"></figure><figure><img src="/img/galerie/vs26-459.webp" width="780" height="520" alt="Vorspeise mit Kaviar im Glasteller" decoding="async"></figure><figure><img src="/img/galerie/vs26-373.webp" width="707" height="520" alt="Teilnehmerin und Teilnehmer mit Victory-Zeichen" decoding="async"></figure><figure><img src="/img/galerie/vs26-011.webp" width="780" height="520" alt="Leuchtender Arcade-Automat auf der Messefläche" decoding="async"></figure><figure><img src="/img/galerie/vs26-020.webp" width="631" height="520" alt="Teilnehmer spielt an einem Flipperautomaten" decoding="async"></figure><figure><img src="/img/galerie/vs26-417.webp" width="832" height="520" alt="Pancakes mit Beeren" decoding="async"></figure><figure><img src="/img/galerie/vs26-315.webp" width="780" height="520" alt="Jonas Wieck auf der Bühne" decoding="async"></figure><figure><img src="/img/galerie/vs26-282.webp" width="780" height="520" alt="Snackomatic-Automaten an der Hallenwand" decoding="async"></figure><figure><img src="/img/galerie/vs26-161.webp" width="780" height="520" alt="Konzentriertes Publikum an den Tischen" decoding="async"></figure><figure><img src="/img/galerie/vs26-238.webp" width="780" height="520" alt="Grillmeister am Schwenkgrill" decoding="async"></figure><figure><img src="/img/galerie/vs26-054.webp" width="780" height="520" alt="Voll besetzte Tische in der Halle" decoding="async"></figure><figure><img src="/img/galerie/vs26-301.webp" width="601" height="520" alt="Teilnehmer zeigt auf die Fächer des Backwarenautomaten" decoding="async"></figure><figure><img src="/img/galerie/vs26-363.webp" width="417" height="520" alt="Zwei Teilnehmer in „Die Snacker“-Hoodies auf dem Weg zum Buffet" decoding="async"></figure><figure><img src="/img/galerie/vs26-391.webp" width="780" height="520" alt="Jonas Wieck am Glücksrad für das Gewinnspiel" decoding="async"></figure><figure><img src="/img/galerie/vs26-290.webp" width="780" height="520" alt="Snackomatic-Schriftzug an einem Automatencontainer" decoding="async"></figure><figure><img src="/img/galerie/vs26-401.webp" width="780" height="520" alt="Gespräch am Tisch mit Laptop" decoding="async"></figure><figure><img src="/img/galerie/vs26-277.webp" width="468" height="520" alt="Teilnehmer mit Bratwurst und „Make Vending Great Again“-Cap" decoding="async"></figure><figure><img src="/img/galerie/vs26-154.webp" width="780" height="520" alt="Bühne mit Countdown-Uhr, davor das Publikum" decoding="async"></figure><figure><img src="/img/galerie/vs26-139.webp" width="780" height="520" alt="Jonas Wieck bei seiner Keynote über A-, B- und C-Standorte" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-081.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-457.webp" width="548" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-149.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-265.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-278.webp" width="649" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-430.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-021.webp" width="704" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-013.webp" width="374" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-117.webp" width="726" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-423.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-413.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-184.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-098.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-459.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-373.webp" width="707" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-011.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-020.webp" width="631" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-417.webp" width="832" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-315.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-282.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-161.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-238.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-054.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-301.webp" width="601" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-363.webp" width="417" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-391.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-290.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-401.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-277.webp" width="468" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-154.webp" width="780" height="520" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="/img/galerie/vs26-139.webp" width="780" height="520" alt="" decoding="async"></figure></div></div>
+  </div>
+</header>
+<!-- ===== AFTERMOVIE (Platzhalter) ===== -->
+<section class="x-sec" id="aftermovie" style="padding-bottom:40px">
+  <div class="x-wrap">
+    <div class="x-head c">
+      <div class="x-eb">Aftermovie 2026</div>
+      <h2 class="x-h2">So war der <span class="o">erste Summit</span></h2>
+      <p class="x-lead">Feuer auf der Bühne, eine volle Halle und ein Tag, über den die Branche noch spricht. Drei Minuten, die zeigen, warum du 2027 dabei sein willst.</p>
+    </div>
+    <div class="x-movie" id="movie" role="button" tabindex="0" aria-label="Aftermovie abspielen (Video folgt)" data-video="">
+      <img src="/img/galerie/vs26-110.webp" alt="" loading="lazy">
+      <span class="x-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+      <span class="x-toast">Aftermovie folgt in Kürze</span>
+      <div class="x-mv-meta"><div><b>Vending Summit 2026</b><span>Aftermovie · 28. November 2026 · Düpow</span></div><span class="x-mv-tag">▶ Video folgt</span></div>
+      <div class="x-mv-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== TICKETS ===== -->
+<section class="tickets" id="tickets">
+  <div class="wrap">
+    <div class="t-head">
+      <div class="eyebrow">Tickets 2027</div>
+      <h2>Sichere dir deinen Platz</h2>
+      <p>Samstag, 12. Juni 2027 · Dorfstraße 80/81, 19348 Düpow</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="visual"><img src="/img/ticket-basic-2027.webp" width="1000" height="324" alt="Basic-Ticket Vending Summit 2027"></div>
+        <div class="name">Basic</div>
+        <p class="for">Für alle, die den kompletten Konferenztag mitnehmen wollen.</p>
+        <div class="price"><span class="n">89</span><span class="e">€</span></div>
+        <div class="tax">pro Ticket, netto zzgl. MwSt.</div>
+        <a class="btn js-checkout" data-id="vs27-basic" data-value="89" href="https://myablefy.com/s/spaetimat/vending-summit-2/payment">Basic-Ticket kaufen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <ul class="list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Zugang zum Vending Summit 2027</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alle Sessions auf der Hauptbühne</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Automatenmesse mit allen Ausstellern</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Frühstück und Lunch inklusive</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Goodie Bag zur Begrüßung</span></li></ul>
+      </div>
+
+      <div class="card vip">
+        <div class="visual"><img src="/img/ticket-vip-2027.webp" width="1000" height="332" alt="VIP-Ticket Vending Summit 2027"></div>
+        <div class="name">VIP</div>
+        <p class="for">Für alle, die den Abend und die direkten Gespräche wollen.</p>
+        <div class="price"><span class="n">499</span><span class="e">€</span></div>
+        <div class="tax">pro Ticket, netto zzgl. MwSt.</div>
+        <a class="btn js-checkout" data-id="vs27-vip" data-value="499" href="https://myablefy.com/s/spaetimat/vending-summit-2/payment">VIP-Ticket kaufen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <ul class="list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alles aus dem Basic-Ticket</span></li><li class="sep">Zusätzlich nur im VIP</li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span><b>Exklusives VIP-Dinner</b> am Abend</span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span><b>Sitzplätze in den ersten Reihen</b></span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span><b>Direkter Austausch</b> mit Speakern und Ausstellern</span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span>Alle Präsentationen und Fotos im Nachgang</span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span>Weitere VIP-Boni, die wir bis zum Summit bekannt geben</span></li></ul>
+      </div>
+    </div>
+
+    <p class="fine">Alle Preise netto zzgl. MwSt. · Tickets sind auf andere Personen übertragbar.</p>
+  </div>
+</section>
+<!-- ===== PROGRAMM ===== -->
+<section class="x-sec" id="programm">
+  <div class="x-wrap">
+    <div class="x-head">
+      <div class="x-eb">Was dich erwartet</div>
+      <h2 class="x-h2">Ein Tag. <span class="o">Alles Vending.</span></h2>
+      <p class="x-lead">Vormittags <b>Bühne</b>, nachmittags <b>Messe und Gespräche</b>, um 16 Uhr das <b>große Gewinnspiel</b> und abends das <b>VIP-Dinner</b>.</p>
+    </div>
+    <div class="x-bento"><article class="x-tile w2 h2"><img src="/img/galerie/vs26-117.webp" alt="" loading="lazy"><div class="in"><span class="k">Bühne</span><h3>Keynotes & echte Zahlen</h3><p>Betreiber zeigen, was bei ihnen funktioniert: Standorte, Umsätze, Fehler und Abkürzungen. Ungeschönt und aus der Praxis.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-282.webp" alt="" loading="lazy"><div class="in"><span class="k">Automatenmesse</span><h3>Geräte zum Anfassen</h3><p>Hersteller und Händler mit ihren neuesten Automaten.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-075.webp" alt="" loading="lazy"><div class="in"><span class="k">Show</span><h3>Premieren & Opening</h3><p>Neue Geräte und Konzepte erstmals live auf der Bühne.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-299.webp" alt="" loading="lazy"><div class="in"><span class="k">Networking</span><h3>Die ganze Branche</h3><p>Einsteiger, Betreiber, Hersteller. Alle in einer Halle.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-428.webp" alt="" loading="lazy"><div class="in"><span class="k">Catering</span><h3>Vom Grill, frisch</h3><p>Frühstück und Lunch sind im Ticket enthalten.</p></div></article><article class="x-tile w2 vipt"><img src="/img/galerie/vs26-457.webp" alt="" loading="lazy"><div class="in"><span class="k">Nur mit VIP</span><h3>Das VIP-Dinner</h3><p>Am Abend in kleiner Runde: Steak, Gespräche mit Speakern und Ausstellern, Open End.</p></div></article><article class="x-tile w2"><img src="/img/galerie/vs26-280.webp" alt="" loading="lazy"><div class="in"><span class="k">Gewinnspiel · 16:00 Uhr</span><h3>Zwei Automaten werden verlost</h3><p>Mit jedem Ticket bist du automatisch im Lostopf.</p></div></article></div>
+    <div class="x-day" aria-label="Tagesablauf">
+      <div><b>Morgens</b><span>Einlass &amp; Frühstück</span></div>
+      <div><b>Vormittag</b><span>Keynotes auf der Bühne</span></div>
+      <div><b>Mittag</b><span>Lunch &amp; Networking</span></div>
+      <div><b>Nachmittag</b><span>Automatenmesse</span></div>
+      <div class="hl"><b>16:00 Uhr</b><span>Verlosung: 2 Automaten</span></div>
+      <div><b>Abends</b><span>VIP-Dinner</span></div>
+    </div>
+    <p class="x-note">Speaker, Agenda und genaue Uhrzeiten für 2027 geben wir rechtzeitig bekannt.</p>
+  </div>
+</section>
+
+<!-- ===== STIMMEN (9 Video-Testimonials, Platzhalter) ===== -->
+<section class="x-sec" id="stimmen" style="padding-bottom:70px">
+  <div class="x-wrap">
+    <div class="x-head c">
+      <div class="x-eb">Stimmen vom Summit 2026</div>
+      <h2 class="x-h2">Nicht wir sagen es. <span class="o">Sie.</span></h2>
+      <p class="x-lead">Neun Teilnehmer, neun ehrliche Videos direkt vom Event. Tippe auf ein Gesicht.</p>
+    </div>
+    <div class="x-stories"><button class="x-ring" type="button" data-go="ph0"><span><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"></span><small>Stimme 01</small></button><button class="x-ring" type="button" data-go="ph1"><span><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"></span><small>Stimme 02</small></button><button class="x-ring" type="button" data-go="ph2"><span><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"></span><small>Stimme 03</small></button><button class="x-ring" type="button" data-go="ph3"><span><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"></span><small>Stimme 04</small></button><button class="x-ring" type="button" data-go="ph4"><span><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"></span><small>Stimme 05</small></button><button class="x-ring" type="button" data-go="ph5"><span><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"></span><small>Stimme 06</small></button><button class="x-ring" type="button" data-go="ph6"><span><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"></span><small>Stimme 07</small></button><button class="x-ring" type="button" data-go="ph7"><span><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"></span><small>Stimme 08</small></button><button class="x-ring" type="button" data-go="ph8"><span><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"></span><small>Stimme 09</small></button></div>
+  </div>
+  <div class="x-phones" id="phones"><div class="x-ph" id="ph0"><div class="x-scr"><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-251.webp" alt="">Stimme 01<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph1"><div class="x-scr"><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-358.webp" alt="">Stimme 02<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph2"><div class="x-scr"><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-281.webp" alt="">Stimme 03<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph3"><div class="x-scr"><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-373.webp" alt="">Stimme 04<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph4"><div class="x-scr"><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-274.webp" alt="">Stimme 05<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph5"><div class="x-scr"><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-294.webp" alt="">Stimme 06<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph6"><div class="x-scr"><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-254.webp" alt="">Stimme 07<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph7"><div class="x-scr"><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-052.webp" alt="">Stimme 08<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph" id="ph8"><div class="x-scr"><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/galerie/vs26-265.webp" alt="">Stimme 09<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div></div>
+</section>
+
+<!-- ===== GEWINNSPIEL ===== -->
+<section class="x-sec" id="gewinnspiel" style="padding-top:40px">
+  <div class="x-wrap">
+    <div class="x-win">
+      <div class="x-win-l">
+        <div class="x-eb">Das große Gewinnspiel</div>
+        <div class="x-big"><b>2</b><span>Automaten<br>zu gewinnen</span></div>
+        <div class="x-steps">
+          <div><i>1</i><p><b>Ticket kaufen</b>: Mit jedem Ticket bist du automatisch im Lostopf.</p></div>
+          <div><i>2</i><p><b>Am 12. Juni 2027 um 16:00 Uhr</b> ziehen wir live vor Ort in der Halle.</p></div>
+          <div><i>3</i><p><b>Zwei Gewinner</b> bekommen je einen Automaten.</p></div>
+        </div>
+        <a class="btn" href="#tickets" style="margin-top:28px">Ticket sichern &amp; mitmachen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <p class="x-note">Welche Automaten verlost werden und die Teilnahmebedingungen geben wir rechtzeitig bekannt.</p>
+      </div>
+      <div class="x-win-r" aria-hidden="true">
+        <figure class="m1"><img src="/img/galerie/vs26-004.webp" alt="" loading="lazy"></figure>
+        <figure class="m2"><img src="/img/galerie/vs26-206.webp" alt="" loading="lazy"></figure>
+        <div class="x-clock">Ziehung <b>16:00</b> Uhr · live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCATION & ANREISE ===== -->
+<section class="x-sec" id="location">
+  <div class="x-wrap">
+    <div class="x-head">
+      <div class="x-eb">Location</div>
+      <h2 class="x-h2">Wieder in <span class="o">Düpow.</span></h2>
+      <p class="x-lead">Eine Halle für alles: <b>Bühne, Messefläche und Lounge</b> unter einem Dach, Parkplätze direkt vor der Tür.</p>
+    </div>
+    <div class="x-loc">
+      <figure class="big"><img src="/img/galerie/vs26-094.webp" alt="Blick von der Bühne in den vollen Saal" loading="lazy"></figure>
+      <figure><img src="/img/galerie/vs26-018.webp" alt="Die eingedeckte Halle vor dem Einlass" loading="lazy"></figure>
+      <figure><img src="/img/galerie/vs26-007.webp" alt="Automatenwand auf der Messefläche" loading="lazy"></figure>
+      <figure><img src="/img/galerie/vs26-054.webp" alt="Voll besetzte Tische" loading="lazy"></figure>
+      <figure><img src="/img/galerie/vs26-088.webp" alt="Jubelndes Publikum" loading="lazy"></figure>
+    </div>
+    <div class="x-arr">
+      <div class="x-card addr"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Dorfstraße 80/81<br>19348 Düpow</b><p>Brandenburg, zwischen Berlin und Hamburg</p>
+        <a class="x-link" href="https://www.google.com/maps/search/Dorfstra%C3%9Fe+80,+19348+D%C3%BCpow" target="_blank" rel="noopener">Route planen <span aria-hidden="true">→</span></a></div>
+      <div class="x-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17l-2 4M16 17l2 4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/></svg></span><h3>Mit der Bahn</h3><p>Direkt ab Berlin oder Hamburg bis Bahnhof Perleberg.</p></div>
+      <div class="x-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M9 7h6"/></svg></span><h3>Abholung</h3><p>Ab Bahnhof Perleberg auf Anfrage. Bitte vorher an <a href="mailto:service@spaetimat.com">service@spaetimat.com</a>.</p></div>
+      <div class="x-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></span><h3>Mit dem Auto</h3><p>Genügend Parkplätze direkt am Gelände.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOTELS ===== -->
+<section class="x-sec" id="hotels" style="padding-top:20px">
+  <div class="x-wrap">
+    <div class="x-head">
+      <div class="x-eb">Übernachten</div>
+      <h2 class="x-h2">Schlafen in <span class="o">der Nähe.</span></h2>
+      <p class="x-lead">Zwei Häuser direkt um die Ecke in Perleberg, zwei etwas komfortabler in Wittenberge. <b>Früh buchen lohnt sich.</b></p>
+    </div>
+    <div class="x-hotels"><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" width="700" height="400" alt="Hotel Deutscher Kaiser" loading="lazy"><span class="tag">Unsere Empfehlung</span></div>
+<div class="bd"><h3>Hotel Deutscher Kaiser</h3><span class="d">5 Min. mit dem Auto</span><span class="p">€ · zentral in Perleberg</span><a href="https://www.hoteldeutscherkaiser.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-stadt-magdeburg.webp" width="700" height="400" alt="Hotel Stadt Magdeburg" loading="lazy"></div>
+<div class="bd"><h3>Hotel Stadt Magdeburg</h3><span class="d">5 Min. mit dem Auto</span><span class="p">€ · günstig und praktisch</span><a href="https://hotel-stadt-magdeburg.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-elbe-resort.webp" width="700" height="400" alt="Elbe Resort Alte Ölmühle" loading="lazy"></div>
+<div class="bd"><h3>Elbe Resort Alte Ölmühle</h3><span class="d">20 Min. mit dem Auto</span><span class="p">€€ · Resort mit Spa, Wittenberge</span><a href="https://www.elbe-resort.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article><article class="x-hotel"><div class="im"><img src="/img/entwurf/hotel-elbe-herz.webp" width="700" height="400" alt="Elbe Herz Appartements" loading="lazy"></div>
+<div class="bd"><h3>Elbe Herz Appartements</h3><span class="d">20 Min. mit dem Auto</span><span class="p">€€ · Appartements, Wittenberge</span><a href="https://www.elbe-herz-appartement.de/" target="_blank" rel="noopener">Zum Hotel <span aria-hidden="true">→</span></a></div></article></div>
+    <p class="x-note">Preise variieren je nach Buchungszeitpunkt.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="x-sec" id="faq" style="padding-top:20px">
+  <div class="x-wrap">
+    <div class="x-head c">
+      <div class="x-eb">FAQ</div>
+      <h2 class="x-h2">Noch <span class="o">Fragen?</span></h2>
+    </div>
+    <div class="x-faq"><details><summary>Für wen ist der Vending Summit gedacht?<i aria-hidden="true"></i></summary><div class="a">Für <b>alle, die mit Automaten Geld verdienen oder damit starten wollen</b>: von nebenberuflichen Einsteigern über etablierte Betreiber bis zu großen Operatoren, dazu Hersteller und Dienstleister.</div></details><details><summary>Was ist der Unterschied zwischen Basic und VIP?<i aria-hidden="true"></i></summary><div class="a">Mit <b>Basic</b> bist du den ganzen Tag dabei: alle Sessions, Automatenmesse, Frühstück, Lunch und Goodie Bag. <b>VIP</b> enthält zusätzlich das VIP-Dinner am Abend, Plätze in den ersten Reihen, direkten Austausch mit Speakern und Ausstellern sowie Präsentationen und Fotos im Nachgang.</div></details><details><summary>Wie funktioniert das Gewinnspiel?<i aria-hidden="true"></i></summary><div class="a">Mit jedem Ticket bist du automatisch dabei. Am <b>12. Juni 2027 um 16:00 Uhr</b> verlosen wir vor Ort <b>zwei Automaten</b>. Details und Teilnahmebedingungen folgen.</div></details><details><summary>Brauche ich schon einen Automaten?<i aria-hidden="true"></i></summary><div class="a">Nein. Der Summit ist für <b>Einsteiger und erfahrene Betreiber</b> gleichermaßen gemacht. Auf der Messe siehst du alle Geräte und Konditionen an einem Tag.</div></details><details><summary>Wie komme ich hin, gibt es Parkplätze?<i aria-hidden="true"></i></summary><div class="a">Mit der Bahn ab Berlin oder Hamburg bis Perleberg, Abholung am Bahnhof auf Anfrage per E-Mail an <a href="mailto:service@spaetimat.com">service@spaetimat.com</a>. Mit dem Auto: <b>genügend Parkplätze direkt vor Ort</b>.</div></details><details><summary>Kann ich mein Ticket übertragen oder stornieren?<i aria-hidden="true"></i></summary><div class="a">Tickets sind <b>bis zum Veranstaltungstag auf eine andere Person übertragbar</b>. Eine Stornierung ist nicht möglich.</div></details><details><summary>Wer steht 2027 auf der Bühne?<i aria-hidden="true"></i></summary><div class="a">Speaker und Agenda geben wir <b>rechtzeitig auf dieser Seite</b> bekannt.</div></details></div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section class="x-sec" style="padding-top:30px;padding-bottom:40px">
+  <div class="x-wrap">
+    <div class="x-ask">
+      <div class="x-ava"><img src="/img/entwurf/jonas.webp" width="320" height="320" alt="Jonas Wieck"><span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .8-.3 1.5Z"/></svg></span></div>
+      <div><div class="x-eb">Dein Ansprechpartner</div><h2>Schreib Jonas direkt</h2><p>Jonas Wieck, Veranstalter des Vending Summit, beantwortet deine Fragen persönlich.</p></div>
+      <div class="x-btns">
+        <a class="wa" href="https://wa.me/4915227872000?text=Hallo%20Jonas%2C%20ich%20habe%20eine%20Frage%20zum%20Vending%20Summit%202027." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .8-.3 1.5Z"/></svg>WhatsApp schreiben</a>
+        <a class="gl" href="tel:+4915227872000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+49 152 27872000</a>
+        <a class="gl" href="mailto:service@spaetimat.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>service@spaetimat.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABSCHLUSS ===== -->
+<section class="x-sec" style="padding-top:40px">
+  <div class="x-wrap">
+    <div class="x-final">
+      <img src="/img/galerie/vs26-088.webp" alt="" loading="lazy">
+      <div class="x-eb">Samstag, 12. Juni 2027 · Düpow</div>
+      <h2 class="x-h2" style="margin-top:14px">Wir sehen uns <span class="o">in Düpow.</span></h2>
+      <p>Tickets sichern, Automat gewinnen, Branche treffen.</p>
+      <a class="btn" href="#tickets">Tickets ab 89 €<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="foot">
+  <div class="foot-by"><span>Ein Event von</span><img src="/email/img/v2/logo-spaetimat.png" width="30" height="30" alt="SpätiMat"></div>
+  <div>© 2026 SpätiMat GmbH</div>
+  <div class="foot-links">
+    <a href="https://www.spaetimat.com/privacy-policy">Impressum</a>
+    <a href="https://www.spaetimat.com/datenschutz">Datenschutz</a>
+    <a href="https://www.spaetimat.com/agb">AGB</a>
+  </div>
+</footer>
+
+<!-- ===== Sticky-Leiste (Handy) ===== -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="p"><b>ab 89 €</b>Vending Summit 2027</div>
+  <a class="btn" href="#tickets" tabindex="-1">Tickets<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* UTM-Attribution: 90 Tage in localStorage ("vs_attr"), dieselbe Logik wie in danke.html */
+var UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'];
+var attr = (function(){
+  var a = {}, now = Date.now(), uq = new URLSearchParams(location.search), hit = {}, ref = '';
+  try{ a = JSON.parse(localStorage.getItem('vs_attr') || '{}') || {}; }catch(e){}
+  if(now - ((a.last || a.first || {}).ts || 0) > 90 * 864e5) a = {};
+  UTM_KEYS.forEach(function(k){ var v = (uq.get(k) || '').trim(); if(v) hit[k] = v.slice(0, 100); });
+  try{ ref = document.referrer ? new URL(document.referrer).hostname : ''; }catch(e){}
+  if(ref === location.hostname || /(^|\.)(myablefy|ablefy|elopage)\.(com|io|de)$/.test(ref)) ref = '';
+  if(Object.keys(hit).length){
+    hit.landing_page = location.pathname; hit.ts = now;
+    if(ref) hit.referrer = ref;
+    if(!a.first) a.first = hit;
+    a.last = hit;
+  } else if(!a.first){
+    a.first = { referrer: ref || '(direct)', landing_page: location.pathname, ts: now };
+  }
+  try{ localStorage.setItem('vs_attr', JSON.stringify(a)); }catch(e){}
+  return a;
+})();
+function attrParams(){
+  var p = {}, l = attr.last || {}, f = attr.first || {};
+  UTM_KEYS.forEach(function(k){ if(l[k]) p[k] = l[k]; });
+  ['utm_source','utm_medium','utm_campaign','referrer'].forEach(function(k){ if(f[k]) p['first_' + k] = f[k]; });
+  if(l.landing_page || f.landing_page) p.landing_page = l.landing_page || f.landing_page;
+  return p;
+}
+
+/* UTMs der Seite an die Kauf-Links hängen */
+var pageUtm = new URLSearchParams();
+new URLSearchParams(location.search).forEach(function(v,k){ if(/^utm_/.test(k)) pageUtm.set(k,v); });
+var buy = document.querySelectorAll('a.js-checkout');
+buy.forEach(function(a){
+  if(![...pageUtm].length) return;
+  var u = new URL(a.href); pageUtm.forEach(function(v,k){ u.searchParams.set(k,v); }); a.href = u.toString();
+});
+
+/* Meta Pixel: InitiateCheckout pro Sitzung und Ticket nur einmal (Cookie "vs_ic", feste eventID) */
+function icSent(){ var m = document.cookie.match(/(?:^|;\s*)vs_ic=([^;]*)/); return m ? decodeURIComponent(m[1]).split(',') : []; }
+function icSid(){
+  var m = document.cookie.match(/(?:^|;\s*)vs_sid=([^;]*)/); if(m) return m[1];
+  var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  document.cookie = 'vs_sid=' + id + '; path=/; SameSite=Lax'; return id;
+}
+var icMem = {};
+buy.forEach(function(a){
+  a.addEventListener('click', function(){
+    if(typeof fbq !== 'function') return;
+    var id = a.getAttribute('data-id'), p = attrParams();
+    p.content_name = 'Vending Summit 2027, ' + (id === 'vs27-vip' ? 'VIP' : 'Basic') + '-Ticket';
+    p.content_type = 'product'; p.content_ids = [id]; p.num_items = 1;
+    p.value = Number(a.getAttribute('data-value')); p.currency = 'EUR';
+    var sent = icSent();
+    if(icMem[id] || sent.indexOf(id) > -1) return;
+    icMem[id] = true; sent.push(id);
+    document.cookie = 'vs_ic=' + encodeURIComponent(sent.join(',')) + '; path=/; SameSite=Lax';
+    fbq('track', 'InitiateCheckout', p, { eventID: 'ic_' + icSid() + '_' + id });
+  });
+});
+
+/* Countdown bis Sa, 12.06.2027, 9:00 Uhr */
+var target = new Date('2027-06-12T09:00:00+02:00').getTime(), cd = document.querySelector('[data-cd]');
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function tick(){
+  var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  cd.querySelector('[data-d]').textContent = Math.floor(s / 86400);
+  cd.querySelector('[data-h]').textContent = pad(Math.floor(s % 86400 / 3600));
+  cd.querySelector('[data-m]').textContent = pad(Math.floor(s % 3600 / 60));
+}
+if(cd){ tick(); setInterval(tick, 15000); }
+
+/* Sticky-Leiste: sichtbar, wenn der Hero-Button weg ist und die Tickets noch nicht im Bild sind */
+var sticky = document.getElementById('sticky'), heroBtn = document.getElementById('heroBtn'), tk = document.getElementById('tickets');
+if('IntersectionObserver' in window && sticky && heroBtn && tk){
+  var past = false, inTk = false;
+  function upd(){ var show = past && !inTk; sticky.classList.toggle('show', show); sticky.setAttribute('aria-hidden', show ? 'false' : 'true'); sticky.querySelector('a').tabIndex = show ? 0 : -1; }
+  new IntersectionObserver(function(e){ past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(heroBtn);
+  new IntersectionObserver(function(e){ inTk = e[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -30% 0px' }).observe(tk.querySelector('.cards'));
+}
+})();
+</script>
+<div class="x-draft">Entwurf</div>
+<script>
+(function(){
+/* Sticky-Navigation nach dem Hero einblenden + aktiven Abschnitt markieren */
+var nav=document.getElementById('xnav'), hero=document.getElementById('top');
+if(nav&&hero&&'IntersectionObserver' in window){
+  new IntersectionObserver(function(e){ nav.classList.toggle('on', !e[0].isIntersecting); },{rootMargin:'-60% 0px 0px 0px'}).observe(hero);
+  var links=[].slice.call(nav.querySelectorAll('.l a'));
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle('act', a.getAttribute('href')==='#'+e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){ var s=document.querySelector(a.getAttribute('href')); if(s) io.observe(s); });
+}
+/* Aftermovie: solange kein Video hinterlegt ist, Hinweis zeigen. Später data-video mit YouTube-ID oder MP4-URL füllen. */
+var mv=document.getElementById('movie');
+function playMovie(){
+  var v=mv.getAttribute('data-video');
+  if(!v){ mv.classList.add('msg'); setTimeout(function(){ mv.classList.remove('msg'); },2200); return; }
+  mv.innerHTML = /\.mp4($|\?)/.test(v) ? '<video src="'+v+'" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'
+    : '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?autoplay=1&rel=0" title="Aftermovie" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+}
+if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playMovie(); } }); }
+/* Story-Ringe springen zum passenden Handy */
+document.querySelectorAll('.x-ring').forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById(b.getAttribute('data-go')); if(t) t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }); });
+})();
+</script>
+</body></html>
