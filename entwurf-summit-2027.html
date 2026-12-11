@@ -440,7 +440,9 @@ a{color:inherit;text-decoration:none}
 .g2-t span{display:block}
 .g2-t .sv{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .g2-t .am{background:linear-gradient(180deg,#FFE1C2 0%,#FFA45C 38%,#FF6200 68%,#C93C00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 40px rgba(255,98,0,.5))}
-.g2-sub{margin:18px auto 0;max-width:560px;color:rgba(255,255,255,.75);font-size:17px}
+.g2-big{margin:22px auto 0;max-width:760px;font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.g2-big span{color:#FFB06B}
+.g2-sub{margin:12px auto 0;max-width:600px;color:rgba(255,255,255,.7);font-size:16px}
 .g2-sub b{color:#fff}
 .g2-stage{position:relative;height:clamp(380px,42vw,520px);margin-top:20px}
 .g2-beam{position:absolute;top:-40px;width:46%;height:120%;pointer-events:none;mix-blend-mode:screen;opacity:.75;
@@ -472,6 +474,9 @@ a{color:inherit;text-decoration:none}
 .g2-fine{position:relative;z-index:2;margin:0 -40px;padding:12px 26px 16px;font-size:12px;color:var(--muted);background:rgba(8,7,10,.75);text-align:center}
 
 /* Hotels v2: Empfehlung groß, weitere Unterkünfte als Liste */
+#hotels .x-head{max-width:none}
+.h2-title .l1,.h2-title .l2{display:block}
+.h2-title{font-size:clamp(34px,5.4vw,72px)}
 .h2-grid{margin-top:44px;display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch}
 .h2-feat{position:relative;min-height:480px;border-radius:30px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;
   box-shadow:0 50px 100px -50px rgba(0,0,0,.95);border:1px solid rgba(255,255,255,.1)}
@@ -603,7 +608,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
         <p class="for">Für alle, die den kompletten Konferenztag mitnehmen wollen.</p>
         <div class="price"><span class="n">89</span><span class="e">€</span></div>
         <div class="tax">pro Ticket, netto zzgl. MwSt.</div>
-        <a class="btn js-checkout" data-id="vs27-basic" data-value="89" href="https://myablefy.com/s/spaetimat/vending-summit-2/payment">Basic-Ticket kaufen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a class="btn js-checkout" data-id="vs27-basic" data-value="89" href="/entwurf-checkout?t=basic">Basic-Ticket kaufen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
         <ul class="list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Zugang zum Vending Summit 2027</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alle Sessions auf der Hauptbühne</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Automatenmesse mit allen Ausstellern</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Frühstück und Lunch inklusive</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Goodie Bag zur Begrüßung</span></li></ul>
       </div>
 
@@ -613,7 +618,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
         <p class="for">Für alle, die den Abend und die direkten Gespräche wollen.</p>
         <div class="price"><span class="n">499</span><span class="e">€</span></div>
         <div class="tax">pro Ticket, netto zzgl. MwSt.</div>
-        <a class="btn js-checkout" data-id="vs27-vip" data-value="499" href="https://myablefy.com/s/spaetimat/vending-summit-2/payment">VIP-Ticket kaufen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a class="btn js-checkout" data-id="vs27-vip" data-value="499" href="/entwurf-checkout?t=vip">VIP-Ticket kaufen<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
         <ul class="list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alles aus dem Basic-Ticket</span></li><li class="sep">Zusätzlich nur im VIP</li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span><b>Exklusives VIP-Dinner</b> am Abend</span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span><b>Sitzplätze in den ersten Reihen</b></span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span><b>Direkter Austausch</b> mit Speakern und Ausstellern</span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span>Alle Präsentationen und Fotos im Nachgang</span></li><li class="plus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span>Weitere VIP-Boni, die wir bis zum Summit bekannt geben</span></li></ul>
       </div>
     </div>
@@ -647,8 +652,8 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
   <div class="x-wrap">
     <div class="x-head c">
       <div class="x-eb">Stimmen vom Summit 2026</div>
-      <h2 class="x-h2">Nicht wir sagen es. <span class="o">Sie.</span></h2>
-      <p class="x-lead">Neun Teilnehmer, neun ehrliche Videos direkt vom Event. Tippe auf ein Gesicht.</p>
+      <h2 class="x-h2">250+ begeisterte Teilnehmer: <span class="o">das sagen sie</span></h2>
+      <p class="x-lead">Betreiber, Einsteiger und Hersteller erzählen, wie sie den Vending Summit 2026 erlebt haben. Tippe auf ein Gesicht und schau dir das Video an.</p>
     </div>
     <div class="x-stories"><button class="x-ring" type="button" data-go="ph0"><span><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"></span><small>Stimme 01</small></button><button class="x-ring" type="button" data-go="ph1"><span><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"></span><small>Stimme 02</small></button><button class="x-ring" type="button" data-go="ph2"><span><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"></span><small>Stimme 03</small></button><button class="x-ring" type="button" data-go="ph3"><span><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"></span><small>Stimme 04</small></button><button class="x-ring" type="button" data-go="ph4"><span><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"></span><small>Stimme 05</small></button><button class="x-ring" type="button" data-go="ph5"><span><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"></span><small>Stimme 06</small></button><button class="x-ring" type="button" data-go="ph6"><span><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"></span><small>Stimme 07</small></button><button class="x-ring" type="button" data-go="ph7"><span><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"></span><small>Stimme 08</small></button><button class="x-ring" type="button" data-go="ph8"><span><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"></span><small>Stimme 09</small></button></div>
   </div>
@@ -697,7 +702,8 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
     <div class="g2">
       <span class="g2-k">🎁 Das große Gewinnspiel</span>
       <h2 class="g2-t"><span class="sv">Wir verlosen</span><span class="am">2 Automaten</span></h2>
-      <p class="g2-sub">Jedes Ticket ist ein Los. <b>Am 12. Juni 2027 um 16:00 Uhr</b> ziehen wir live auf der Bühne zwei Gewinner.</p>
+      <p class="g2-big">Jeder, der beim Event dabei ist, <span>nimmt automatisch am Gewinnspiel teil.</span></p>
+      <p class="g2-sub">Kein Formular, keine Anmeldung: Dein Ticket ist deine Teilnahme. <b>Am 12. Juni 2027 um 16:00 Uhr</b> ziehen wir live auf der Bühne zwei Gewinner.</p>
       <div class="g2-stage" aria-hidden="true">
         <span class="g2-beam l"></span><span class="g2-beam r"></span><span class="g2-floor"></span>
         <div class="g2-m a"><img src="/img/entwurf/gewinn-snackautomat.webp" alt=""></div>
@@ -706,7 +712,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
         <div class="g2-tag b"><small>Gewinn 2</small><b>Automat Nr. 2</b></div>
       </div>
       <div class="g2-strip">
-        <div><small>So nimmst du teil</small><b>Ticket kaufen = 1 Los</b></div>
+        <div><small>Teilnahme</small><b>Automatisch mit deinem Ticket</b></div>
         <div><small>Ziehung</small><b><em>16:00</em> Uhr · live</b></div>
         <div><small>Datum</small><b>Sa, 12. Juni 2027</b></div>
         <a class="btn" href="#tickets">Ticket sichern<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
@@ -728,7 +734,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
       <figure class="big"><img src="/img/entwurf/buehne-208.webp" alt="Blick auf die Bühne mit großer Leinwand und vollem Saal" loading="lazy"></figure>
       <figure><img src="/img/galerie/vs26-154.webp" alt="Bühne mit Countdown-Uhr, davor das Publikum" loading="lazy"></figure>
       <figure><img src="/img/entwurf/buehne-122.webp" alt="Keynote auf der Bühne vor der LED-Wand" loading="lazy"></figure>
-      <figure><img src="/img/galerie/vs26-018.webp" alt="Die eingedeckte Halle vor dem Einlass" loading="lazy"></figure>
+      <figure><img src="/img/galerie/vs26-088.webp" alt="Volle Halle, das Publikum steht und jubelt" loading="lazy"></figure>
       <figure><img src="/img/galerie/vs26-007.webp" alt="Automatenwand auf der Messefläche" loading="lazy"></figure>
     </div>
     <div class="x-arr">
@@ -746,7 +752,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
   <div class="x-wrap">
     <div class="x-head">
       <div class="x-eb">Übernachten</div>
-      <h2 class="x-h2 long">Schlaf&shy;unterkünfte <span class="o">rund um Düpow</span></h2>
+      <h2 class="x-h2 long h2-title"><span class="l1">Schlaf&shy;unterkünfte</span><span class="o l2">rund um Düpow</span></h2>
       <p class="x-lead">Zwei Häuser direkt um die Ecke in Perleberg, zwei etwas komfortabler in Wittenberge. <b>Früh buchen lohnt sich.</b></p>
     </div>
     <div class="h2-grid">

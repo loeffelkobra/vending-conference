@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<title>Checkout · Vending Summit 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111113;--ink2:#3B3B40;--muted:#6E6E76;--line:#E4E4E8;--line2:#D6D6DC;--bg:#FFFFFF;--side:#F6F6F8;
+  --orange:#FF6200;--orange-dk:#E04500;--orange-soft:#FFF1E6;--gold:#B8862D;--gold-soft:#FBF3E2;--green:#127A3A;--green-soft:#E8F6EE;
+  --sans:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--display:'Archivo','Geist',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--sans);color:var(--ink);background:linear-gradient(90deg,var(--bg) 0 50%,var(--side) 50% 100%);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+img{display:block;max-width:100%}
+.page{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.main{justify-self:end;width:min(100%,700px);padding:40px 56px 60px 24px;border-right:1px solid var(--line);background:var(--bg)}
+.side{width:min(100%,480px);padding:40px 24px 60px 44px}
+.side-in{position:sticky;top:28px}
+
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand a.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:20px;letter-spacing:-.02em}
+.brand a.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-style:normal;font-size:12px}
+.brand a.logo span{color:var(--orange)}
+.secure{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.secure svg{width:14px;height:14px}
+.crumbs{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.crumbs b{color:var(--ink);font-weight:600}
+.event{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.event span{padding:6px 11px;border-radius:999px;background:var(--side);border:1px solid var(--line);font-size:13px;font-weight:600}
+
+h2{margin-top:34px;font-size:19px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:12.5px}
+.hint{margin-top:4px;font-size:13.5px;color:var(--muted)}
+
+/* Schritt 1: Ticketart */
+.seg{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+.opt:hover .box{border-color:#B9B9C1}
+.opt input:checked + .box{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:#FCFCFD}
+.opt input:focus-visible + .box{outline:2px solid var(--orange);outline-offset:2px}
+.tk-thumb{flex:none;width:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.opt .t{font-weight:700;font-size:16px}
+.opt .s{font-size:13px;color:var(--muted)}
+.tx{display:flex;flex-direction:column;min-width:0}
+.tx .s{line-height:1.35}
+.p2{margin-top:6px;font-size:13px;color:var(--muted)}
+.p2 b{font-size:16px;color:var(--ink)}
+.opt .p{margin-left:auto;text-align:right;font-weight:700;font-size:15px;white-space:nowrap}
+.opt .p small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.radio{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;background:#fff}
+.opt input:checked + .box .radio{border-color:var(--ink);background:var(--ink)}
+.opt input:checked + .box .radio::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.vipbox .t span{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;background:var(--gold-soft);color:var(--gold)}
+
+/* Schritt 2: Paket */
+.packs{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pack .box{flex-direction:column;align-items:flex-start;gap:2px;padding:16px;height:100%}
+.pack .row1{display:flex;align-items:center;justify-content:space-between;width:100%}
+.pack .n{font-weight:700;font-size:16px}
+.pack .people{display:flex;gap:3px;margin-top:8px}
+.pack .people i{width:16px;height:16px;border-radius:50%;background:#D9D9DE;position:relative}
+.pack .people i::after{content:"";position:absolute;left:4px;top:3px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.opt input:checked + .box .people i{background:var(--orange)}
+.pack .pr{margin-top:10px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.02em;line-height:1}
+.pack .pp{font-size:12.5px;color:var(--muted)}
+.save{margin-top:8px;display:inline-block;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;background:var(--green-soft);color:var(--green)}
+.save.none{background:transparent;color:transparent;user-select:none}
+
+/* Formulare */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields{margin-top:14px;display:grid;gap:10px}
+.fl{position:relative;display:block}
+.fl input,.fl select{width:100%;height:52px;padding:20px 14px 6px;border:1px solid var(--line2);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;appearance:none}
+.fl span{position:absolute;left:15px;top:16px;font-size:15px;color:var(--muted);pointer-events:none;transition:all .15s}
+.fl input:focus,.fl select:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fl input:focus + span,.fl input:not(:placeholder-shown) + span,.fl select + span{top:7px;font-size:11.5px}
+.fl.err input{border-color:#D4351C;box-shadow:0 0 0 1px #D4351C}
+.att{margin-top:10px;display:grid;gap:10px}
+.att-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink2);margin-top:4px}
+.att-h i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--orange-soft);color:var(--orange-dk);font-style:normal;font-size:11px;font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;color:var(--ink2);cursor:pointer}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--ink)}
+
+/* Zahlung */
+.pay{margin-top:14px;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.pay .opt .box{border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+.pay .opt:last-child .box{border-bottom:0}
+.pay .opt input:checked + .box{background:#F7F7F9;box-shadow:none}
+.pay .logos{margin-left:auto;display:flex;gap:5px}
+.pay .logos b{padding:3px 6px;border-radius:5px;border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:700;color:var(--ink2)}
+.card{display:none;padding:14px 16px 16px;background:#F7F7F9;border-bottom:1px solid var(--line)}
+.card.on{display:grid;gap:10px}
+.stripe-note{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+
+.buy{margin-top:24px;width:100%;height:58px;border:0;border-radius:12px;background:var(--orange);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px -10px rgba(255,98,0,.7);transition:background .15s,transform .15s}
+.buy:hover{background:var(--orange-dk)}
+.buy:active{transform:translateY(1px)}
+.legal{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+.legal a{color:var(--ink2)}
+.foot-links{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px}
+.foot-links a{color:var(--muted)}
+
+/* Zusammenfassung */
+.item{display:flex;align-items:center;gap:14px}
+.item .th{position:relative;flex:none;width:92px;padding:6px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.item .th b{position:absolute;right:-8px;top:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#6B6B73;color:#fff;font-size:12px;display:grid;place-items:center}
+.item .nm{font-weight:700;font-size:15px}
+.item .ds{font-size:13px;color:var(--muted)}
+.item .am{margin-left:auto;font-weight:700;white-space:nowrap}
+.code{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:10px}
+.code button{height:52px;padding:0 18px;border:1px solid var(--line2);border-radius:10px;background:#EDEDF0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.sum{margin-top:22px;display:grid;gap:9px;font-size:14.5px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .green{color:var(--green);font-weight:600}
+.sum .tot{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:700;align-items:baseline}
+.sum .tot b{font-size:24px;letter-spacing:-.02em}
+.sum .tot small{font-size:12px;color:var(--muted);font-weight:500;margin-right:6px}
+.perks{margin-top:24px;display:grid;gap:10px;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.perks div{display:flex;gap:10px;font-size:13.5px;color:var(--ink2)}
+.perks svg{flex:none;width:18px;height:18px;color:var(--orange)}
+.win{margin-top:12px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#FFF4EA,#FFE7D2);border:1px solid #FFD2AD;font-size:13.5px;color:#5A2A00}
+.win b{color:#2A1300}
+.win em{font-style:normal;font-size:22px}
+
+.mobile-sum{display:none}
+.draft{position:fixed;left:12px;bottom:12px;z-index:70;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#FFD400;color:#111}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(17,17,19,.45);padding:20px}
+.modal.on{display:grid}
+.modal div{max-width:420px;padding:26px;border-radius:18px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.modal h3{font-size:18px}
+.modal p{margin-top:8px;font-size:14.5px;color:var(--ink2)}
+.modal button{margin-top:16px;height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+@media(max-width:960px){
+  body{background:var(--bg)}
+  .page{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:20px 18px 40px;border-right:0}
+  .mobile-sum{display:block;margin:18px -18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--side)}
+  .mobile-sum summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-size:14px;font-weight:600;color:var(--orange-dk);cursor:pointer}
+  .mobile-sum summary::-webkit-details-marker{display:none}
+  .mobile-sum summary b{color:var(--ink);font-size:17px}
+  .mobile-sum .inner{padding:4px 18px 18px}
+}
+@media(max-width:560px){
+  .brand a.logo{font-size:16px}
+  .brand a.logo i{width:30px;height:30px}
+  .secure{display:none}
+  .seg{grid-template-columns:1fr}
+  .packs{grid-template-columns:1fr}
+  .pack .box{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+  .pack .row1{grid-column:1/-1}
+  .pack .people{grid-column:1/-1}
+  .grid2{grid-template-columns:1fr}
+  .opt .p{font-size:14px}
+}
+</style>
+</head><body>
+<div class="page">
+  <main class="main">
+    <div class="brand">
+      <a class="logo" href="/entwurf-summit-2027"><i>VS</i>Vending Summit <span>2027</span></a>
+      <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sicherer Checkout</span>
+    </div>
+    <div class="crumbs"><b>Tickets</b> › Daten › Zahlung</div>
+    <div class="event"><span>📅 Sa, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span><span>🎁 2 Automaten werden verlost</span></div>
+
+    <details class="mobile-sum"><summary>Bestellübersicht anzeigen <b data-total-m>–</b></summary><div class="inner" data-summary-m></div></details>
+
+    <form id="co" novalidate>
+      <h2><em>1</em>Welches Ticket?</h2>
+      <div class="seg">
+        <label class="opt"><input type="radio" name="type" value="basic" checked><span class="box"><span class="radio"></span><img class="tk-thumb" src="/img/ticket-basic-2027.webp" alt=""><span class="tx"><span class="t">Basic</span><span class="s">Der ganze Konferenztag</span><span class="p2"><b>89 €</b> pro Person</span></span></span></label>
+        <label class="opt vipbox"><input type="radio" name="type" value="vip"><span class="box"><span class="radio"></span><img class="tk-thumb" src="/img/ticket-vip-2027.webp" alt=""><span class="tx"><span class="t">VIP</span><span class="s">Inkl. VIP-Dinner am Abend</span><span class="p2"><b>499 €</b> pro Person</span></span></span></label>
+      </div>
+
+      <h2><em>2</em>Wie viele Personen?</h2>
+      <p class="hint">Mit mehreren zusammen kommen? Duo und Team sind günstiger.</p>
+      <div class="packs" data-packs></div>
+
+      <h2><em>3</em>Deine Daten</h2>
+      <div class="fields">
+        <label class="fl"><input name="email" type="email" placeholder=" " autocomplete="email" required><span>E-Mail-Adresse</span></label>
+        <div class="grid2">
+          <label class="fl"><input name="first" placeholder=" " autocomplete="given-name" required><span>Vorname</span></label>
+          <label class="fl"><input name="last" placeholder=" " autocomplete="family-name" required><span>Nachname</span></label>
+        </div>
+        <label class="fl"><input name="company" placeholder=" " autocomplete="organization"><span>Firma (optional)</span></label>
+        <label class="fl"><input name="phone" type="tel" placeholder=" " autocomplete="tel"><span>Telefon (optional)</span></label>
+      </div>
+      <div data-att></div>
+
+      <h2><em>4</em>Rechnungsadresse</h2>
+      <div class="fields">
+        <label class="fl"><input name="street" placeholder=" " autocomplete="street-address" required><span>Straße und Hausnummer</span></label>
+        <div class="grid2">
+          <label class="fl"><input name="zip" placeholder=" " autocomplete="postal-code" required><span>PLZ</span></label>
+          <label class="fl"><input name="city" placeholder=" " autocomplete="address-level2" required><span>Ort</span></label>
+        </div>
+        <div class="grid2">
+          <label class="fl"><select name="country" autocomplete="country"><option>Deutschland</option><option>Österreich</option><option>Schweiz</option><option>Andere</option></select><span>Land</span></label>
+          <label class="fl"><input name="vat" placeholder=" "><span>USt-IdNr. (optional)</span></label>
+        </div>
+      </div>
+
+      <h2><em>5</em>Zahlung</h2>
+      <p class="hint">Alle Zahlungen sind verschlüsselt.</p>
+      <div class="pay">
+        <label class="opt"><input type="radio" name="pay" value="card" checked><span class="box"><span class="radio"></span><span class="t">Kreditkarte</span><span class="logos"><b>VISA</b><b>MC</b><b>AMEX</b></span></span></label>
+        <div class="card on" data-card>
+          <label class="fl"><input placeholder=" " inputmode="numeric" autocomplete="cc-number"><span>Kartennummer</span></label>
+          <div class="grid2"><label class="fl"><input placeholder=" " autocomplete="cc-exp"><span>Ablaufdatum (MM/JJ)</span></label><label class="fl"><input placeholder=" " autocomplete="cc-csc"><span>Prüfnummer</span></label></div>
+          <span class="stripe-note">🔒 Abwicklung über Stripe. Kartendaten erreichen unseren Server nie.</span>
+        </div>
+        <label class="opt"><input type="radio" name="pay" value="paypal"><span class="box"><span class="radio"></span><span class="t">PayPal</span><span class="logos"><b>PayPal</b></span></span></label>
+        <label class="opt"><input type="radio" name="pay" value="klarna"><span class="box"><span class="radio"></span><span class="t">Klarna</span><span class="logos"><b>Klarna</b></span></span></label>
+        <label class="opt"><input type="radio" name="pay" value="sepa"><span class="box"><span class="radio"></span><span class="t">SEPA-Lastschrift</span><span class="logos"><b>SEPA</b></span></span></label>
+      </div>
+
+      <label class="check"><input type="checkbox" name="agb" required><span>Ich akzeptiere die <a href="https://www.spaetimat.com/agb" target="_blank" rel="noopener">AGB</a> und habe die <a href="https://www.spaetimat.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
+      <button class="buy" type="submit"><span data-buy>Jetzt kaufen</span></button>
+      <p class="legal">Deine Tickets kommen direkt nach dem Kauf per E-Mail, mit QR-Code für den Einlass.</p>
+    </form>
+    <div class="foot-links"><a href="https://www.spaetimat.com/privacy-policy">Impressum</a><a href="https://www.spaetimat.com/datenschutz">Datenschutz</a><a href="https://www.spaetimat.com/agb">AGB</a></div>
+  </main>
+
+  <aside class="side"><div class="side-in" data-summary></div></aside>
+</div>
+
+<div class="modal" id="modal"><div><h3>Entwurf: noch keine Zahlung</h3><p>Der Checkout ist ein Design-Entwurf. Die Zahlung über Stripe wird im nächsten Schritt angebunden.</p><button type="button" data-close>Verstanden</button></div></div>
+<div class="draft">Entwurf</div>
+
+<script>
+(function(){
+var DATA = {"basic": {"name": "Basic", "img": "/img/ticket-basic-2027.webp", "single": 89, "packs": [["single", "Einzelticket", 1, 89], ["duo", "Duo", 2, 159], ["team", "Team", 4, 299]]}, "vip": {"name": "VIP", "img": "/img/ticket-vip-2027.webp", "single": 499, "packs": [["single", "Einzelticket", 1, 499], ["duo", "Duo", 2, 899], ["team", "Team", 4, 1699]]}}, VAT = 0.19;
+var form = document.getElementById('co');
+var eur = function(n){ return n.toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
+var q = new URLSearchParams(location.search);
+if(q.get('t') && DATA[q.get('t')]) form.querySelector('input[name=type][value="'+q.get('t')+'"]').checked = true;
+var packWanted = q.get('p') || 'single';
+
+function cur(){
+  var t = form.querySelector('input[name=type]:checked').value, d = DATA[t];
+  var pv = (form.querySelector('input[name=pack]:checked') || {}).value || packWanted;
+  var p = d.packs.filter(function(x){ return x[0] === pv; })[0] || d.packs[0];
+  return {t:t, d:d, key:p[0], label:p[1], qty:p[2], price:p[3], full:d.single * p[2]};
+}
+function renderPacks(){
+  var c = cur(), box = form.querySelector('[data-packs]');
+  box.innerHTML = c.d.packs.map(function(p){
+    var full = c.d.single * p[2], save = full - p[3], per = p[3] / p[2];
+    var ppl = ''; for(var i=0;i<p[2];i++) ppl += '<i></i>';
+    return '<label class="opt pack"><input type="radio" name="pack" value="'+p[0]+'"'+(p[0]===c.key?' checked':'')+'><span class="box">'
+      + '<span class="row1"><span class="n">'+p[1]+'</span><span class="radio"></span></span>'
+      + '<span class="s">'+(p[2]===1?'1 Person':p[2]+' Personen')+'</span><span class="people">'+ppl+'</span>'
+      + '<span class="pr">'+eur(p[3])+'</span><span class="pp">'+(p[2]>1?eur(Math.round(per*100)/100)+' pro Person':'pro Person')+'</span>'
+      + '<span class="save'+(save>0?'':' none')+'">'+(save>0?'Du sparst '+eur(save):'–')+'</span></span></label>';
+  }).join('');
+  box.querySelectorAll('input').forEach(function(i){ i.addEventListener('change', function(){ packWanted = i.value; update(); }); });
+}
+function renderAttendees(){
+  var c = cur(), box = form.querySelector('[data-att]'), html = '';
+  if(c.qty > 1){
+    html += '<p class="hint" style="margin-top:14px">Namen der weiteren Teilnehmer (für die Tickets, auch später nachreichbar):</p><div class="att">';
+    for(var i=2;i<=c.qty;i++){
+      var old = form.querySelector('input[name=att'+i+']');
+      html += '<div class="att-h"><i>'+i+'</i>Teilnehmer '+i+'</div><div class="grid2"><label class="fl"><input name="att'+i+'" placeholder=" " value="'+(old?old.value.replace(/"/g,'&quot;'):'')+'"><span>Vor- und Nachname</span></label>'
+        + '<label class="fl"><input name="att'+i+'mail" type="email" placeholder=" "><span>E-Mail (optional)</span></label></div>';
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html;
+}
+function summary(){
+  var c = cur(), net = c.price, vat = Math.round(net * VAT * 100) / 100, gross = Math.round((net + vat) * 100) / 100, save = c.full - c.price;
+  var h = '<div class="item"><span class="th"><img src="'+c.d.img+'" alt=""><b>'+c.qty+'</b></span><span><span class="nm">'+c.d.name+'-Ticket · '+c.label+'</span><br><span class="ds">Vending Summit 2027 · '+(c.qty===1?'1 Person':c.qty+' Personen')+'</span></span><span class="am">'+eur(net)+'</span></div>'
+    + '<div class="code"><label class="fl"><input placeholder=" "><span>Rabattcode</span></label><button type="button">Anwenden</button></div>'
+    + '<div class="sum"><div><span>Zwischensumme (netto)</span><span>'+eur(c.full)+'</span></div>'
+    + (save>0 ? '<div class="green"><span>'+c.label+'-Rabatt</span><span>−'+eur(save)+'</span></div>' : '')
+    + '<div><span>zzgl. 19 % MwSt.</span><span>'+eur(vat)+'</span></div>'
+    + '<div class="tot"><span>Gesamt</span><span><small>EUR</small><b>'+eur(gross)+'</b></span></div></div>'
+    + '<div class="win"><em>🎁</em><span>Mit '+(c.qty===1?'deinem Ticket bist du':'diesen Tickets seid ihr')+' <b>automatisch im Gewinnspiel</b>: Am 12.06. um 16:00 Uhr verlosen wir 2 Automaten.</span></div>'
+    + '<div class="perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tickets sofort per E-Mail, mit QR-Code</div>'
+    + '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Auf andere Personen übertragbar</div>'
+    + '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Rechnung mit ausgewiesener MwSt.</div></div>';
+  document.querySelector('[data-summary]').innerHTML = h;
+  document.querySelector('[data-summary-m]').innerHTML = h;
+  document.querySelector('[data-total-m]').textContent = eur(gross);
+  document.querySelector('[data-buy]').textContent = 'Jetzt kaufen · ' + eur(gross);
+}
+function update(){ renderPacks(); renderAttendees(); summary(); }
+form.querySelectorAll('input[name=type]').forEach(function(i){ i.addEventListener('change', update); });
+form.querySelectorAll('input[name=pay]').forEach(function(i){ i.addEventListener('change', function(){ document.querySelector('[data-card]').classList.toggle('on', i.value==='card' && i.checked); }); });
+form.addEventListener('submit', function(e){
+  e.preventDefault(); var ok = true;
+  form.querySelectorAll('[required]').forEach(function(el){
+    var bad = el.type==='checkbox' ? !el.checked : !el.value.trim() || (el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));
+    var wrap = el.closest('.fl'); if(wrap) wrap.classList.toggle('err', bad); if(bad && ok){ el.focus(); ok = false; }
+  });
+  if(ok) document.getElementById('modal').classList.add('on');
+});
+document.querySelector('[data-close]').addEventListener('click', function(){ document.getElementById('modal').classList.remove('on'); });
+update();
+})();
+</script>
+</body></html>
