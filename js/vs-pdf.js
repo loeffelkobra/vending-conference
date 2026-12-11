@@ -186,7 +186,7 @@
     rows.push([o.tname + '-Ticket ' + EVENT.name, tierTxt + ' · ' + EVENT.date + ', Düpow', o.qty, o.tnet / o.qty, '19 %', o.tnet]);
     if (o.disc) rows.push(['Rabattcode ' + (o.promo || ''), 'Rabatt auf die Tickets', 1, -o.disc, '19 %', -o.disc]);
     if (o.hotel && o.rooms) rows.push(['Hotel Deutscher Kaiser, Perleberg', '1 Nacht 12.–13.06.2027 · Doppelzimmer für 2 Personen', o.rooms, o.hnet / o.rooms, '7 %', o.hnet]);
-    if (o.upQty) rows.push([o.tname + '-Ticket ' + EVENT.name + ' (Nachkauf)', '25 % Dankeschön-Rabatt', o.upQty, o.upNet / o.upQty, '19 %', o.upNet]);
+    if (o.upQty) rows.push([o.tname + '-Ticket ' + EVENT.name + ' (Nachkauf)', 'über 30 % Dankeschön-Rabatt', o.upQty, o.upNet / o.upQty, '19 %', o.upNet]);
     rows.forEach(function (r, i) {
       d.text(cols.pos, y + 18, String(i + 1), { size: 9.5, color: mut });
       d.text(cols.desc, y + 18, r[0], { size: 9.5, bold: true, maxW: 280 });

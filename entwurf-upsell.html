@@ -175,7 +175,7 @@ main{transition:opacity .3s}
 
 <main class="wrap">
   <div class="alert" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>Deine Bestellung ist noch nicht abgeschlossen</div>
-  <h1><span class="l1">Bring dein <br class="mb">Team mit</span><br><em>25 % auf jedes weitere Ticket</em></h1>
+  <h1><span class="l1">Bring dein <br class="mb">Team mit</span><br><em>30 % auf jedes weitere Ticket</em></h1>
   <p class="sub">Als Dankeschön für deinen Kauf bekommst du <b>nur hier und nur jetzt</b> zusätzliche Tickets günstiger. Perfekt für Kollegen, Partner oder Mitarbeiter.</p>
 
   <div class="vid" id="vid" role="button" tabindex="0" aria-label="Video abspielen (Video folgt)" data-video="">
@@ -194,7 +194,7 @@ main{transition:opacity .3s}
             <div class="f"><span>Datum<b>12.06.2027</b></span><span>Einlass<b>ab 8:30 Uhr</b></span><span>Ort<b>Düpow</b></span></div></div>
           <div class="r"><span data-qr></span><small>EINLASS-CODE</small></div>
         </div>
-        <span class="stamp">−25%<small>RABATT</small></span>
+        <span class="stamp">−30%<small>RABATT</small></span>
         <span class="cnt" data-cnt>× 2</span>
       </div>
     </div>
@@ -247,7 +247,7 @@ function demo(){
   var type = q.get('type') === 'vip' ? 'vip' : 'basic', qty = parseInt(q.get('qty'),10) || 1;
   var P = {basic:[8900,7450,6225], vip:[49900,42450,34975]}[type];
   var reg = qty >= 4 ? P[2] : qty >= 2 ? P[1] : P[0];
-  S = { unit: Math.round(reg*0.75), regular: reg, max: 10, oneClick: true, payment: q.get('pay') || '', tname: type === 'vip' ? 'VIP' : 'Basic', vip: type === 'vip', transfer: q.get('pay') === 'Überweisung' };
+  S = { unit: Math.floor(reg*0.7/1000)*1000-1, regular: reg, max: 10, oneClick: true, payment: q.get('pay') || '', tname: type === 'vip' ? 'VIP' : 'Basic', vip: type === 'vip', transfer: q.get('pay') === 'Überweisung' };
 }
 function thanks(extra){
   if(sid) return '/entwurf-danke?session_id=' + encodeURIComponent(sid);

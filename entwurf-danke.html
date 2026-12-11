@@ -398,7 +398,7 @@ function fromParams(){
   return { disc:disc, promo:promo, first:first, last:last, email:email, type:type, qty:qty, hotel:hotel, rooms:rooms, att:att, tname:PK.name,
     order:g('order','VS27-104823'), pay:g('pay','Kreditkarte'), paid: g('pay','') !== 'Überweisung', tnet:tnet, hnet:hnet, vat:vat, vatH:vatH,
     total: Math.round((tnet-disc+vat+hnet+vatH)*100)/100, upQty: parseInt(g('upq','0'),10) || 0, upTotal: parseFloat(g('upt','0')) || 0,
-    upUnit: Math.round(per*100*0.75)/100, company:g('company',''), street:g('street',''), zip:g('zip',''), city:g('city',''), country:'' };
+    upUnit: (Math.floor(per*100*0.7/1000)*1000-1)/100, company:g('company',''), street:g('street',''), zip:g('zip',''), city:g('city',''), country:'' };
 }
 /* Demo: Ticket-Codes im gleichen Format wie der Server (echte Codes kommen aus /api/order) */
 function demoTickets(D){
@@ -465,7 +465,7 @@ var lines = '<div><span>'+PK.name+'-Ticket · '+(D.qty===1?'Einzelticket':D.qty+
   + (D.disc ? '<div class="up"><span>Rabattcode '+esc(D.promo)+'</span><span>−'+eur(D.disc)+'</span></div>' : '')
   + (hotel ? '<div><span>Hotel Deutscher Kaiser · '+rooms+' DZ</span><span>'+eur(hnet)+'</span></div>' : '')
   + '<div><span>MwSt. 19 %</span><span>'+eur(vat)+'</span></div>' + (hotel ? '<div><span>MwSt. 7 %</span><span>'+eur(vatH)+'</span></div>' : '')
-  + (D.upQty ? '<div class="up"><span>+ '+D.upQty+' Zusatz-Ticket'+(D.upQty>1?'s':'')+' (−25 %) inkl. MwSt.'+(D.upPending?' · Zahlung offen':'')+'</span><span>'+eur(D.upTotal)+'</span></div>' : '')
+  + (D.upQty ? '<div class="up"><span>+ '+D.upQty+' Zusatz-Ticket'+(D.upQty>1?'s':'')+' (−30 %) inkl. MwSt.'+(D.upPending?' · Zahlung offen':'')+'</span><span>'+eur(D.upTotal)+'</span></div>' : '')
   + '<div class="tot"><span>'+(D.paid?'Bezahlt':'Offen')+'</span><b>'+eur(Math.round((total + (D.upTotal||0))*100)/100)+'</b></div>';
 document.querySelector('[data-lines]').innerHTML = lines;
 if(D.invoice && D.invoice.url){ var iv = document.querySelector('[data-invoice]'); iv.href = D.invoice.url; iv.hidden = false; }

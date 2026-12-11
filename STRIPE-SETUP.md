@@ -96,7 +96,7 @@ Ablaufdatum: beliebig in der Zukunft. CVC: beliebig.
   - optional: maximale Einlösungen und Ablaufdatum
 - **In Stripe:** Jeder Code entsteht dort als Coupon mit Promotion Code und kann jederzeit deaktiviert und wieder aktiviert werden.
 - **Im Checkout:** Der Kunde gibt den Code ein, die Seite prüft ihn sofort (`/api/promo`) und zeigt den neuen Preis. Der Server prüft beim Kauf noch einmal. Stripe zieht den Rabatt dann auf der Bezahlseite und in der Rechnung ab.
-- **Nur Tickets:** Rabatte gelten nur auf Tickets, nie auf das Hotel und nicht auf den Nachkauf (der hat schon −25 %). Dafür legt die Seite in Stripe zwei Produkte an: „Basic-Ticket“ und „VIP-Ticket“.
+- **Nur Tickets:** Rabatte gelten nur auf Tickets, nie auf das Hotel und nicht auf den Nachkauf (der hat schon über −30 %). Dafür legt die Seite in Stripe zwei Produkte an: „Basic-Ticket“ und „VIP-Ticket“.
 - **Nur eigene Codes:** Es gelten nur Codes, die über das Admin angelegt wurden. Codes, die direkt im Stripe-Dashboard entstehen, ignoriert der Checkout.
 
 ## Admin-Dashboard `/admin`

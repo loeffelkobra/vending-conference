@@ -24,7 +24,7 @@ const HOTEL = {
 const VAT_TICKET = 19;
 const VAT_HOTEL = 7;
 const MAX_QTY = 20;
-const UPSELL_DISCOUNT = 0.25;
+const UPSELL_DISCOUNT = 0.30;
 const UPSELL_MAX = 10;
 
 function clampInt(v, min, max, def) {
@@ -74,12 +74,14 @@ function quote(input) {
   };
 }
 
-/* Upsell: weitere Tickets mit 25 % auf den bezahlten Preis pro Person */
+/* Upsell: mind. 30 % auf den bezahlten Preis pro Person, dann abgerundet auf den nächsten
+   Preis auf ,99 im 10-€-Raster (z. B. 89 € → 59,99 €, 74,50 € → 49,99 €) */
+function charm(cents) { return Math.max(99, Math.floor(cents / 1000) * 1000 - 1); }
 function upsellQuote(type, origQty, n) {
   type = type === 'vip' ? 'vip' : 'basic';
   n = clampInt(n, 1, UPSELL_MAX, 1);
   const regular = perPerson(type, clampInt(origQty, 1, MAX_QTY, 1));
-  const unit = Math.round(regular * (1 - UPSELL_DISCOUNT));
+  const unit = charm(regular * (1 - UPSELL_DISCOUNT));
   const net = unit * n;
   const tax = vat(net, VAT_TICKET);
   return { type, n, regular, unit, net, vat: tax, total: net + tax, ticketName: TICKETS[type].name, unitGross: unit + vat(unit, VAT_TICKET), regularGross: regular + vat(regular, VAT_TICKET) };
