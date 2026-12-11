@@ -5,6 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VS Admin">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,8 +80,87 @@ h1{margin-top:28px;font-size:26px;letter-spacing:-.02em}
 .res b{font-size:16px}
 .res .act{margin-left:auto;display:flex;gap:8px}
 
+
+/* Ticket-Ergebnis (Prüfen + Scanner) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.gr{background:#12803C}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.res{display:block;padding:0;background:none}
+.tr{width:100%;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;text-align:left}
+.tr-h{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff}
+.tr-h i{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;font-style:normal;font-weight:800}
+.tr-h i svg{width:22px;height:22px}
+.tr-h b{display:block;font-size:18px;line-height:1.2;letter-spacing:-.01em}
+.tr-h span{display:block;font-size:13px;opacity:.92;margin-top:1px}
+.tr-h.ok{background:#12803C}.tr-h.open{background:#C77A00}.tr-h.bad{background:#C0352B}.tr-h.done{background:#3B3B40}
+.tr-b{padding:14px 16px 16px;display:grid;gap:14px}
+.tr-p .nm2{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.tr-p .role{margin-top:2px;font-size:13.5px;color:var(--ink2)}
+.tr-tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 16px;font-size:13.5px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tr-g small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.tr-g b{font-weight:600;overflow-wrap:anywhere}
+.tr-g a{color:inherit}
+.tr-t small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.tr-t div{display:flex;flex-wrap:wrap;gap:6px}
+.tr-t span{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;background:var(--bg);font-size:12.5px}
+.tr-t span svg{width:13px;height:13px}
+.tr-t span.in{background:var(--green-soft);color:var(--green)}
+.tr-t span.me{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tr-a{display:flex;gap:8px;flex-wrap:wrap}
+.tr-a .btn{flex:1 1 150px;height:50px;font-size:15px}
+.chk .btns{display:flex;gap:8px}
+.chk > div{min-width:0;flex:1 1 240px}
+.chk p{overflow-wrap:anywhere}
+.chk form .in{min-width:0;width:100%}
+
+/* Scanner */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:none;align-items:center;gap:8px;height:56px;padding:0 22px;border:0;border-radius:28px;background:var(--orange);color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 10px 28px rgba(255,98,0,.4)}
+.fab svg{width:22px;height:22px}
+.scn{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}
+.scn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scn-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 24px;background:linear-gradient(rgba(0,0,0,.65),transparent)}
+.scn-top b{font-size:17px}
+.scn-top small{display:block;font-size:12px;opacity:.75;font-weight:500}
+.scn-x{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.scn-x svg{width:20px;height:20px}
+.scn-f{position:absolute;left:50%;top:42%;width:min(68vw,300px);height:min(68vw,300px);transform:translate(-50%,-50%);border-radius:26px;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 200vmax rgba(0,0,0,.42);z-index:2;transition:border-color .15s,transform .15s}
+.scn-f.hit{border-color:#3DDC84;transform:translate(-50%,-50%) scale(.97)}
+.scn-hint{position:absolute;left:16px;right:16px;top:calc(42% + min(34vw,150px) + 20px);text-align:center;z-index:2;font-size:15px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.scn-man{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:8px}
+.scn-man .in{height:48px;border:0;background:rgba(255,255,255,.96);color:var(--ink);font-size:16px}
+.scn-man .btn{height:48px}
+.scn-sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:90%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 12px calc(14px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.scn-sheet.on{transform:none}
+.scn-sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 10px}
+.scn-sheet .tr{border:0}
+
+/* Rabattcodes */
+.promos{margin:14px 0 50px}
+.promos .oh p{font-size:13px;color:var(--muted);margin-top:2px}
+.promos .tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:var(--bg);font-size:11.5px;font-weight:600;color:var(--muted);vertical-align:2px}
+.pf{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:#FBFBFC;align-items:end}
+.pf label small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.pf .in{width:100%;max-width:none}
+.pf select.in{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E6E76' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:28px}
+.pf .pv{display:flex;gap:6px}
+.pf .pv select{flex:0 0 64px}
+.pf-act{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.perr{font-size:13px;font-weight:600;color:var(--red)}
+.pt code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700;letter-spacing:.02em}
+.sw{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font-size:13px;font-weight:600;color:var(--muted)}
+.sw i{width:38px;height:22px;border-radius:11px;background:var(--line2);position:relative;transition:background .15s;flex:none}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.sw.on{color:var(--green)}
+.sw.on i{background:#12A150}
+.sw.on i::after{left:18px}
+.pt tr.off td{color:var(--muted)}
+.pt tr.off code{text-decoration:line-through}
+.login label.keep{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;color:var(--muted)}
+
 /* Bestellungen */
-.orders{margin:14px 0 50px}
+.orders{margin:14px 0 0}
 .oh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 18px;border-bottom:1px solid var(--line)}
 .oh h2{font-size:16px}
 .oh .sp{flex:1}
@@ -126,6 +208,19 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
   .mini{grid-template-columns:1fr 1fr}
   .kpi .v{font-size:38px}
   .top .lbl{display:none}
+  .fab{display:inline-flex}
+  main.wrap{padding-bottom:96px}
+  .chk form{min-width:0;max-width:none;flex-basis:100%}
+  .chk .btns .btn{padding:0 12px}
+  .pf{grid-template-columns:1fr 1fr}
+  .pf label:first-child{grid-column:1/-1}
+  tr.p{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+  tr.p td{padding:0;border:0;width:auto}
+  tr.p td.p-code{grid-column:1;grid-row:1}
+  tr.p td.p-st{grid-column:2;grid-row:1/3;justify-self:end}
+  tr.p td.p-disc{grid-column:1;grid-row:2;font-weight:600}
+  tr.p td.p-meta{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+  tr.p td.p-scope,tr.p td.p-used,tr.p td.p-exp{display:none}
   .top-in{gap:8px}
   .logo{gap:8px;font-size:14px}
   .logo img{height:22px}
@@ -167,6 +262,7 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
   <p>Ticketverkauf Vending Summit 2027</p>
   <form data-login-form>
     <input class="in" type="password" name="pw" placeholder="Passwort" autocomplete="current-password" required>
+    <label class="keep"><input type="checkbox" name="keep" checked> Auf diesem Gerät angemeldet bleiben</label>
     <button class="btn or" type="submit">Anmelden</button>
     <div class="err" data-login-err></div>
   </form>
@@ -206,8 +302,8 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
 
   <section class="card row2">
     <div class="chk">
-      <div><h2>Ticket prüfen</h2><p>QR-Code scannen oder Code eintippen, z. B. VS27-123456-01-ABCDEF</p></div>
-      <form data-check><input class="in" name="code" placeholder="Ticket-Code" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Prüfen</button></form>
+      <div><h2>Ticket prüfen</h2><p>Mit der Kamera scannen oder Code eintippen, z. B. VS27-123456-01-ABCDEF</p></div>
+      <form data-check><input class="in" name="code" placeholder="Ticket-Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><span class="btns"><button class="btn" type="submit">Prüfen</button><button class="btn or" type="button" data-scan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="7" width="4" height="4" rx=".5"/><rect x="7" y="13" width="4" height="4" rx=".5"/><path d="M13 13h1.5v1.5M17 17h-1.5v-1.5M17 13v.01M13 17v.01"/></svg>Scannen</button></span></form>
       <div class="res" data-res hidden></div>
     </div>
   </section>
@@ -225,7 +321,39 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
     </table></div>
     <div class="empty" data-empty hidden>Keine Bestellungen gefunden.</div>
   </section>
+
+  <section class="card promos" data-promos>
+    <div class="oh">
+      <div><h2>Rabattcodes <span class="tag" data-pmode></span></h2><p>Gelten nur für Tickets, nicht fürs Hotel. Werden in Stripe angelegt und gelten sofort im Checkout.</p></div>
+      <div class="sp"></div>
+      <button class="btn" type="button" data-pnew>+ Neuer Code</button>
+    </div>
+    <form class="pf" data-pform hidden>
+      <label><small>Code</small><input class="in" name="code" placeholder="z. B. SUMMIT10" required maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+      <label><small>Rabatt</small><span class="pv"><input class="in" name="value" inputmode="decimal" placeholder="10" required><select class="in" name="kind"><option value="percent">%</option><option value="amount">€</option></select></span></label>
+      <label><small>Gilt für</small><select class="in" name="scope"><option value="all">Alle Tickets</option><option value="basic">Nur Basic</option><option value="vip">Nur VIP</option></select></label>
+      <label><small>Max. Einlösungen</small><input class="in" name="max" inputmode="numeric" placeholder="unbegrenzt"></label>
+      <label><small>Gültig bis</small><input class="in" type="date" name="expires"></label>
+      <div class="pf-act"><button class="btn or" type="submit">Code anlegen</button><button class="btn ghost" type="button" data-pcancel>Abbrechen</button><span class="perr" data-perr></span></div>
+    </form>
+    <div class="tw"><table class="pt">
+      <thead><tr><th>Code</th><th>Rabatt</th><th>Gilt für</th><th class="num">Eingelöst</th><th>Gültig bis</th><th>Status</th></tr></thead>
+      <tbody data-prows></tbody>
+    </table></div>
+    <div class="empty" data-pempty hidden>Noch keine Rabattcodes. Lege oben einen an.</div>
+  </section>
 </main>
+
+<button class="fab" type="button" data-scan data-auth hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="7" width="4" height="4" rx=".5"/><rect x="7" y="13" width="4" height="4" rx=".5"/><path d="M13 13h1.5v1.5M17 17h-1.5v-1.5M17 13v.01M13 17v.01"/></svg>QR scannen</button>
+
+<div class="scn" data-scn hidden>
+  <video data-vid playsinline muted autoplay></video>
+  <div class="scn-top"><div><b>Ticket scannen</b><small data-scn-mode>Vending Summit 2027 · Einlass</small></div><button class="scn-x" type="button" data-scn-x aria-label="Scanner schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="scn-f" data-scn-f></div>
+  <div class="scn-hint" data-scn-hint>Kamera wird gestartet …</div>
+  <form class="scn-man" data-scn-man><input class="in" name="code" placeholder="Oder Code eintippen" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn or" type="submit">Prüfen</button></form>
+  <div class="scn-sheet" data-scn-sheet></div>
+</div>
 
 <script>
 (function(){
@@ -234,7 +362,7 @@ var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, fun
 var eur = function(c){ return (c/100).toLocaleString('de-DE',{minimumFractionDigits:0, maximumFractionDigits:2}) + ' €'; };
 var num = function(n){ return Number(n).toLocaleString('de-DE'); };
 var KEY = 'vs27_admin', mode = 'live', filter = 'all', data = null, demo = false, open = {};
-var pw = ''; try { pw = sessionStorage.getItem(KEY) || ''; } catch(_){}
+var pw = ''; try { pw = sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ''; } catch(_){}
 
 function api(qs, body){
   return fetch('/api/admin' + (qs || ''), body ? { method:'POST', headers:{'Content-Type':'application/json','x-admin-key':pw}, body:JSON.stringify(body) } : { headers:{'x-admin-key':pw}, cache:'no-store' })
@@ -253,7 +381,7 @@ function demoData(){
     var total = Math.round(per*Q[i]*1.19) + Math.round(rooms*16000*1.07), paid = P[i] !== 'Überweisung' || i === 5;
     var att = []; for(var k=1;k<=Q[i];k++) att.push({ code:'VS27-'+(104800+i*37)+'-0'+k+'-'+'K3F9QAZZ81PLH2J7WEABCDEF'.substr((i+k)%18,6), name: k===1 ? n : (k===2 && i%2 ? '' : 'Begleitung '+k), checked_in:false });
     return { order_no:'VS27-'+(104800+i*37), created_at:new Date(Date.now()-i*86400000*1.7).toISOString(), name:n, company:C[i], email:n.toLowerCase().replace(/ /g,'.').replace(/ö/g,'oe').replace(/ü/g,'ue')+'@example.com',
-      type:T[i], tickets:Q[i], hotel_rooms:rooms, pay_method:P[i], paid:paid, paid_manually:i===5, total:total, attendees:att };
+      type:T[i], tickets:Q[i], hotel_rooms:rooms, pay_method:P[i], paid:paid, paid_manually:i===5, total:total, attendees:att, promo: i%4===2 ? 'SUMMIT10' : '' };
   });
   return compute(orders);
 }
@@ -268,11 +396,11 @@ function compute(orders){
 function load(){
   if(demo){ render(); return; }
   return api('?view=dashboard&mode=' + mode).then(function(d){
-    if(d._s === 401){ pw = ''; try{ sessionStorage.removeItem(KEY); }catch(_){} show(false); $('[data-login-err]').textContent = 'Passwort falsch.'; return; }
+    if(d._s === 401){ pw = ''; try{ sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); }catch(_){} show(false); $('[data-login-err]').textContent = 'Passwort falsch.'; return; }
     if(d._s !== 200){ demo = true; data = demoData(); }
     else data = d;
-    show(true); render();
-  }).catch(function(){ demo = true; data = demoData(); show(true); render(); });
+    show(true); render(); loadPromos(); openFromHash();
+  }).catch(function(){ demo = true; data = demoData(); show(true); render(); loadPromos(); openFromHash(); });
 }
 
 function render(){
@@ -313,7 +441,7 @@ function rows(){
       : o.paid_manually ? '<button class="sm" type="button" data-unpay="'+o.order_no+'">Markierung aufheben</button>' : '';
     var h = '<tr class="o" data-o="'+o.order_no+'"><td class="c-date">'+d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' · '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'</td>'
       + '<td class="mono c-no">'+esc(o.order_no)+'</td>'
-      + '<td class="nm c-buyer"><b>'+esc(o.company || o.name)+'</b><span>'+esc(o.company ? o.name + ' · ' + o.email : o.email)+'</span></td>'
+      + '<td class="nm c-buyer"><b>'+esc(o.company || o.name)+'</b><span>'+esc(o.company ? o.name + ' · ' + o.email : o.email)+(o.promo ? ' · Code '+esc(o.promo) : '')+'</span></td>'
       + '<td class="c-type"><span class="chip '+(o.type==='vip'?'vip':'basic')+'">'+(o.type==='vip'?'VIP':'Basic')+'</span></td>'
       + '<td class="num c-qty">'+o.tickets+' Pers.'+(o.hotel_rooms ? ' <span title="Hotelzimmer" style="color:var(--muted)">· '+o.hotel_rooms+' DZ</span>' : '')+'</td>'
       + '<td class="c-pay">'+esc(o.pay_method || '')+'</td>'
@@ -330,8 +458,8 @@ function markPaid(no, paid){
 }
 
 /* Ereignisse */
-$('[data-login-form]').addEventListener('submit', function(e){ e.preventDefault(); pw = e.target.pw.value; try{ sessionStorage.setItem(KEY, pw); }catch(_){} $('[data-login-err]').textContent = ''; load(); });
-$('[data-logout]').addEventListener('click', function(){ pw = ''; try{ sessionStorage.removeItem(KEY); }catch(_){} demo = false; show(false); });
+$('[data-login-form]').addEventListener('submit', function(e){ e.preventDefault(); pw = e.target.pw.value; try{ sessionStorage.setItem(KEY, pw); if(e.target.keep.checked) localStorage.setItem(KEY, pw); else localStorage.removeItem(KEY); }catch(_){} $('[data-login-err]').textContent = ''; load(); });
+$('[data-logout]').addEventListener('click', function(){ pw = ''; try{ sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); }catch(_){} demo = false; show(false); });
 $('[data-reload]').addEventListener('click', load);
 $$('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-mode'); $$('[data-mode]').forEach(function(x){ x.classList.toggle('on', x === b); }); load(); }); });
 $$('[data-f]').forEach(function(b){ b.addEventListener('click', function(){ filter = b.getAttribute('data-f'); $$('[data-f]').forEach(function(x){ x.classList.toggle('on', x === b); }); rows(); }); });
@@ -342,30 +470,212 @@ $('[data-rows]').addEventListener('click', function(e){
   if(u){ e.stopPropagation(); return markPaid(u.getAttribute('data-unpay'), false); }
   var tr = e.target.closest('tr.o'); if(tr){ var no = tr.getAttribute('data-o'); open[no] = !open[no]; rows(); }
 });
+/* ---------- Ticket prüfen: gemeinsame Ergebniskarte für Formular und Scanner ---------- */
+var CODE_RE = /VS27-\d{6}-\d{2}-[A-Z0-9]{6}/i;
+var ICO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+var ICO_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>';
+var ICO_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+var tm = function(iso){ return new Date(iso).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}); };
+var dt = function(iso){ return new Date(iso).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}); };
+
+function ticketCard(d, ctx){
+  ctx = ctx || {};
+  var next = ctx.scanner ? '<button class="btn ghost" type="button" data-next>Nächstes Ticket scannen</button>' : '';
+  if(!d.valid) return '<div class="tr"><div class="tr-h bad"><i>'+ICO_X+'</i><div><b>Ungültig, kein Einlass</b><span>'+esc(d.reason || 'Ticket nicht gefunden')+'</span></div></div>'
+    + '<div class="tr-b">' + (d.code ? '<div class="tr-g"><div><small>Gescannt</small><b>'+esc(String(d.code).slice(0,80))+'</b></div></div>' : '') + (next ? '<div class="tr-a">'+next+'</div>' : '') + '</div></div>';
+  var o = d.order || {}, done = !!d.checked_in_at, just = ctx.just;
+  var h = just ? ['ok', ICO_OK, 'Eingecheckt', 'Viel Spaß, ' + (d.name ? esc(d.name.split(' ')[0]) : 'und willkommen') + '!' + (o.paid ? '' : ' · Zahlung noch offen')]
+    : done ? ['done', ICO_WARN, 'Schon eingecheckt', 'um ' + tm(d.checked_in_at) + ' Uhr. Dieses Ticket wurde bereits benutzt.']
+    : o.paid ? ['ok', ICO_OK, 'Bezahlt · Einlass ok', (d.type === 'vip' ? 'VIP-Ticket' : 'Basic-Ticket') + ' · Ticket ' + d.idx + ' von ' + (d.tickets||[]).length]
+    : ['open', ICO_CLOCK, 'Zahlung offen', eur(o.total) + ' noch nicht eingegangen' + (o.pay_method ? ' (' + esc(o.pay_method) + ')' : '') + ' · Einlass trotzdem möglich'];
+  var role = d.is_buyer ? 'Käufer' + (o.company ? ' · ' + esc(o.company) : '') : 'Begleitung von ' + esc(o.company || o.buyer || '');
+  var tags = '<span class="chip '+(d.type==='vip'?'vip':'basic')+'">'+(d.type==='vip'?'VIP':'Basic')+'</span>' + status(o.paid)
+    + (d.is_upsell ? '<span class="chip basic">Zusatzticket</span>' : '') + (o.paid_manually ? '<span class="chip basic">manuell bestätigt</span>' : '') + (o.upsell_open ? '<span class="chip open">Nachkauf offen</span>' : '');
+  var g = [['Bestellung', esc(o.order_no)], ['Käufer', esc(o.buyer || '') + (o.company ? '<br><span style="color:var(--muted);font-weight:500">' + esc(o.company) + '</span>' : '')],
+    o.email ? ['E-Mail', '<a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a>'] : null, o.phone ? ['Telefon', '<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>'] : null,
+    ['Zahlung', esc(o.pay_method || '–')], ['Betrag', eur(o.total || 0) + (o.paid ? ' · bezahlt' : ' · offen')],
+    o.hotel_rooms ? ['Hotel', o.hotel_rooms + ' Doppelzimmer'] : null, o.promo_code ? ['Rabattcode', esc(o.promo_code)] : null, o.created_at ? ['Gekauft am', dt(o.created_at)] : null]
+    .filter(Boolean).map(function(x){ return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'; }).join('');
+  var tl = d.tickets || [], nIn = tl.filter(function(t){ return t.checked_in; }).length;
+  var tix = tl.map(function(t){ return '<span class="'+(t.checked_in?'in ':'')+(t.code===d.code?'me':'')+'">'+(t.checked_in?ICO_OK:'')+t.idx+'. '+esc(t.name || 'Name offen')+'</span>'; }).join('');
+  var acts = '';
+  if(!done && !just) acts += '<button class="btn gr" type="button" data-ci="'+esc(d.code)+'">'+ICO_IN+'Einchecken</button>';
+  if(!o.paid) acts += '<button class="btn ghost" type="button" data-mp="'+esc(o.order_no)+'" data-code="'+esc(d.code)+'">Als bezahlt markieren</button>';
+  acts += next;
+  return '<div class="tr"><div class="tr-h '+h[0]+'"><i>'+h[1]+'</i><div><b>'+h[2]+'</b><span>'+h[3]+'</span></div></div><div class="tr-b">'
+    + '<div class="tr-p"><div class="nm2">'+(d.name ? esc(d.name) : '<span style="color:var(--muted)">Name noch offen</span>')+'</div><div class="role">'+role+'</div><div class="tr-tags">'+tags+'</div></div>'
+    + '<div class="tr-g">'+g+'</div>'
+    + (tl.length ? '<div class="tr-t"><small>Tickets dieser Bestellung · '+nIn+' von '+tl.length+' eingecheckt</small><div>'+tix+'</div></div>' : '')
+    + (acts ? '<div class="tr-a">'+acts+'</div>' : '') + '</div></div>';
+}
+
+function demoTicket(code){
+  var hit = null;
+  data.orders.forEach(function(o){ (o.attendees||[]).forEach(function(a, i){ if(a.code === code) hit = { valid:true, code:code, idx:i+1, name:a.name, type:o.type, is_buyer:i===0, is_upsell:false, checked_in_at:a.checked_in_at || null,
+    order:{ order_no:o.order_no, buyer:o.name, company:o.company, email:o.email, phone:'', paid:o.paid, paid_manually:o.paid_manually, pay_method:o.pay_method, total:o.total, hotel_rooms:o.hotel_rooms, created_at:o.created_at, promo_code:o.promo || '' },
+    tickets:o.attendees.map(function(x, j){ return { code:x.code, idx:j+1, name:x.name, checked_in:!!x.checked_in }; }) }; }); });
+  return hit || { valid:false, code:code, reason:'Code nicht im System (Demo-Daten).' };
+}
+function lookup(raw){
+  var m = CODE_RE.exec(String(raw || '')), code = m ? m[0].toUpperCase() : String(raw || '').trim();
+  if(!m) return Promise.resolve({ valid:false, code:code, reason:'Das ist kein Vending-Summit-Ticket.' });
+  if(demo) return Promise.resolve(demoTicket(code));
+  return api('?view=ticket&code=' + encodeURIComponent(code)).then(function(d){
+    if(d._s === 200) return d;
+    return { valid:false, code:code, reason: d._s === 401 ? 'Nicht angemeldet. Bitte neu anmelden.' : 'Server gerade nicht erreichbar (' + d._s + '). Bitte erneut scannen.' };
+  }, function(){ return { valid:false, code:code, reason:'Keine Internetverbindung. Bitte erneut scannen.' }; });
+}
+function checkIn(code){
+  if(demo){ var at = new Date().toISOString(); data.orders.forEach(function(o){ (o.attendees||[]).forEach(function(a){ if(a.code === code && !a.checked_in){ a.checked_in = true; a.checked_in_at = at; } }); }); data = compute(data.orders); render(); return Promise.resolve({ ok:true, checked_in_at:at }); }
+  return api('', { action:'check_in', code:code }).then(function(r){ load(); return r; });
+}
+function setPaid(no){
+  if(!confirm('Bestellung ' + no + ' als bezahlt markieren?')) return Promise.resolve(false);
+  if(demo){ data.orders.forEach(function(o){ if(o.order_no === no){ o.paid = true; o.paid_manually = true; } }); data = compute(data.orders); render(); return Promise.resolve(true); }
+  return api('', { action:'mark_paid', order_no:no, paid:true }).then(function(d){ load(); return !!d.ok; });
+}
+
+/* Formular */
+var resBox = $('[data-res]');
+function showRes(d, ctx){ resBox.hidden = false; resBox.innerHTML = ticketCard(d, ctx); }
 $('[data-check]').addEventListener('submit', function(e){
-  e.preventDefault(); var code = e.target.code.value.trim().toUpperCase(), box = $('[data-res]'); if(!code) return;
-  function out(d){
-    box.hidden = false;
-    if(!d.valid){ box.className = 'res bad'; box.innerHTML = '<b>✕ Ungültig</b><span>'+esc(d.reason || 'Ticket nicht gefunden')+'</span>'; return; }
-    box.className = 'res ' + (d.paid ? 'ok' : 'open');
-    box.innerHTML = status(d.paid) + '<span><b>'+esc(d.name || 'Name offen')+'</b> · '+(d.type==='vip'?'VIP':'Basic')+' · '+esc(d.order_no)+' · Käufer: '+esc(d.company || d.buyer)+'</span>'
-      + (d.paid ? '' : '<span>Offen: <b>'+eur(d.total)+'</b> ('+esc(d.pay_method||'')+')</span>')
-      + '<span class="act">' + (d.checked_in_at ? '<span class="chip basic">Eingecheckt '+new Date(d.checked_in_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'</span>' : '<button class="sm go" type="button" data-checkin="'+esc(d.code)+'">Einchecken</button>') + '</span>';
-  }
-  if(demo){ var hit = null; data.orders.forEach(function(o){ (o.attendees||[]).forEach(function(a){ if(a.code === code) hit = {valid:true, code:code, name:a.name, type:o.type, order_no:o.order_no, buyer:o.name, company:o.company, paid:o.paid, total:o.total, pay_method:o.pay_method, checked_in_at:a.checked_in ? new Date().toISOString() : null}; }); });
-    return out(hit || {valid:false, reason:'Code nicht gefunden (Demo)'}); }
-  api('?view=ticket&code=' + encodeURIComponent(code)).then(out);
+  e.preventDefault(); var v = e.target.code.value; if(!v.trim()) return;
+  lookup(v).then(function(d){ showRes(d); });
 });
-$('[data-res]').addEventListener('click', function(e){
-  var b = e.target.closest('[data-checkin]'); if(!b) return; var code = b.getAttribute('data-checkin');
-  if(demo){ data.orders.forEach(function(o){ (o.attendees||[]).forEach(function(a){ if(a.code === code) a.checked_in = true; }); }); data = compute(data.orders); render(); $('[data-check]').requestSubmit(); return; }
-  api('', {action:'check_in', code:code}).then(function(){ load(); $('[data-check]').requestSubmit(); });
+resBox.addEventListener('click', function(e){
+  var ci = e.target.closest('[data-ci]'), mp = e.target.closest('[data-mp]');
+  if(ci){ ci.disabled = true; var c = ci.getAttribute('data-ci'); checkIn(c).then(function(r){ return lookup(c).then(function(d){ showRes(d, { just: r && !r.already }); }); }); }
+  if(mp){ var c2 = mp.getAttribute('data-code'); setPaid(mp.getAttribute('data-mp')).then(function(ok){ if(ok) lookup(c2).then(function(d){ showRes(d); }); }); }
+});
+
+/* ---------- Kamera-Scanner (iPhone: Safari, jsQR) ---------- */
+var scn = { stream:null, raf:0, busy:false, last:'', lastAt:0, cv:null, cx:null, ac:null, cur:null };
+var sheet = $('[data-scn-sheet]'), hint = function(t){ $('[data-scn-hint]').textContent = t; };
+function loadJsQR(){ return window.jsQR ? Promise.resolve() : new Promise(function(res, rej){ var sc = document.createElement('script'); sc.src = '/js/jsqr.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+function beep(ok){
+  try{ var a = scn.ac; if(!a) return; var o = a.createOscillator(), g = a.createGain(); o.frequency.value = ok ? 1320 : 330; o.type = 'sine';
+    g.gain.setValueAtTime(.0001, a.currentTime); g.gain.exponentialRampToValueAtTime(.25, a.currentTime + .01); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + (ok ? .14 : .35));
+    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .4); }catch(_){}
+}
+function openScanner(){
+  $('[data-scn]').hidden = false; document.body.style.overflow = 'hidden';
+  $('[data-scn-mode]').textContent = 'Vending Summit 2027 · Einlass' + (demo ? ' · Demo-Daten' : '');
+  sheet.classList.remove('on'); $('[data-scn-f]').classList.remove('hit'); scn.busy = false; scn.last = ''; hint('Kamera wird gestartet …');
+  try{ scn.ac = scn.ac || new (window.AudioContext || window.webkitAudioContext)(); if(scn.ac.state === 'suspended') scn.ac.resume(); }catch(_){}
+  if(location.hash !== '#scan') history.replaceState(null, '', '#scan');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ hint('Kamera nicht verfügbar (nur über https). Code unten eintippen.'); return; }
+  Promise.all([navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false }), loadJsQR()])
+    .then(function(r){ scn.stream = r[0]; var v = $('[data-vid]'); v.srcObject = scn.stream; return v.play(); })
+    .then(function(){ hint('QR-Code ins Feld halten'); loop(); })
+    .catch(function(e){ hint(e && e.name === 'NotAllowedError' ? 'Kein Kamera-Zugriff. iPhone: Einstellungen › Safari › Kamera › „Erlauben“, dann Seite neu laden.' : 'Kamera konnte nicht starten. Code unten eintippen.'); });
+}
+function closeScanner(){
+  cancelAnimationFrame(scn.raf); if(scn.stream) scn.stream.getTracks().forEach(function(t){ t.stop(); }); scn.stream = null;
+  $('[data-vid]').srcObject = null; $('[data-scn]').hidden = true; document.body.style.overflow = ''; sheet.classList.remove('on'); scn.busy = false;
+  if(location.hash === '#scan') history.replaceState(null, '', location.pathname + location.search);
+}
+function loop(){
+  cancelAnimationFrame(scn.raf);
+  var v = $('[data-vid]'), t0 = 0;
+  function tick(ts){
+    scn.raf = requestAnimationFrame(tick);
+    if(scn.busy || !v.videoWidth || ts - t0 < 100) return; t0 = ts;
+    var w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 720 / Math.max(w, h)), cw = Math.round(w * k), ch = Math.round(h * k);
+    if(!scn.cv){ scn.cv = document.createElement('canvas'); scn.cx = scn.cv.getContext('2d', { willReadFrequently:true }); }
+    if(scn.cv.width !== cw || scn.cv.height !== ch){ scn.cv.width = cw; scn.cv.height = ch; }
+    scn.cx.drawImage(v, 0, 0, cw, ch);
+    var r = window.jsQR && jsQR(scn.cx.getImageData(0, 0, cw, ch).data, cw, ch, { inversionAttempts:'dontInvert' });
+    if(r && r.data) found(r.data);
+  }
+  scn.raf = requestAnimationFrame(tick);
+}
+function found(text, manual){
+  var m = CODE_RE.exec(text), key = m ? m[0].toUpperCase() : text;
+  if(!manual && key === scn.last && Date.now() - scn.lastAt < 2500) return;
+  scn.busy = true; scn.last = key; scn.lastAt = Date.now();
+  $('[data-scn-f]').classList.add('hit'); if(navigator.vibrate) navigator.vibrate(50);
+  lookup(text).then(function(d){ scn.cur = d; beep(d.valid && !d.checked_in_at); showSheet(d); });
+}
+function showSheet(d, ctx){ sheet.innerHTML = ticketCard(d, Object.assign({ scanner:true }, ctx || {})); sheet.scrollTop = 0; sheet.classList.add('on'); }
+function resume(){ sheet.classList.remove('on'); $('[data-scn-f]').classList.remove('hit'); scn.lastAt = Date.now(); setTimeout(function(){ scn.busy = false; }, 250); }
+sheet.addEventListener('click', function(e){
+  var ci = e.target.closest('[data-ci]'), mp = e.target.closest('[data-mp]');
+  if(e.target.closest('[data-next]')) return resume();
+  if(ci){ ci.disabled = true; var c = ci.getAttribute('data-ci');
+    checkIn(c).then(function(r){ return lookup(c).then(function(d){ showSheet(d, { just: r && !r.already }); if(r && !r.already) setTimeout(function(){ if(sheet.classList.contains('on') && scn.cur && scn.cur.code === c) resume(); }, 1600); }); }); }
+  if(mp){ var c2 = mp.getAttribute('data-code'); setPaid(mp.getAttribute('data-mp')).then(function(ok){ if(ok) lookup(c2).then(function(d){ scn.cur = d; showSheet(d); }); }); }
+});
+$$('[data-scan]').forEach(function(b){ b.addEventListener('click', openScanner); });
+$('[data-scn-x]').addEventListener('click', closeScanner);
+$('[data-scn-man]').addEventListener('submit', function(e){ e.preventDefault(); var v = e.target.code.value.trim(); if(!v) return; e.target.code.blur(); found(v, true); e.target.code.value = ''; });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('[data-scn]').hidden) closeScanner(); });
+function openFromHash(){ if(location.hash === '#scan' && $('[data-scn]').hidden) openScanner(); }
+
+/* ---------- Rabattcodes ---------- */
+var promos = [], promoDemo = false;
+function demoPromos(){
+  var d = function(s){ return Math.floor(new Date(s + 'T23:59:59+01:00').getTime() / 1000); };
+  return [
+    { id:'promo_d1', code:'SUMMIT10', active:true, label:'−10 %', kind:'percent', value:10, scope:'all', scopeLabel:'alle Tickets', used:4, max:50, expires_at:d('2027-03-31') },
+    { id:'promo_d2', code:'VIP100', active:true, label:'−100 €', kind:'amount', value:10000, scope:'vip', scopeLabel:'nur VIP-Tickets', used:1, max:10, expires_at:null },
+    { id:'promo_d3', code:'FRUEHBUCHER', active:false, label:'−20 %', kind:'percent', value:20, scope:'all', scopeLabel:'alle Tickets', used:23, max:null, expires_at:d('2026-12-01') } ];
+}
+function loadPromos(){
+  return api('?view=promos').then(function(d){
+    if(d._s === 200){ promos = d.promos || []; promoDemo = false; $('[data-pmode]').textContent = d.live ? 'Stripe live' : 'Stripe Testmodus'; }
+    else { if(!promoDemo) promos = demoPromos(); promoDemo = true; $('[data-pmode]').textContent = 'Demo, Stripe-Schlüssel fehlt'; }
+    renderPromos();
+  }, function(){ if(!promoDemo) promos = demoPromos(); promoDemo = true; renderPromos(); });
+}
+function renderPromos(){
+  var now = Date.now() / 1000;
+  $('[data-pempty]').hidden = promos.length > 0;
+  $('[data-prows]').innerHTML = promos.map(function(p){
+    var exp = p.expires_at ? new Date(p.expires_at * 1000).toLocaleDateString('de-DE',{ day:'2-digit', month:'2-digit', year:'numeric' }) : 'unbegrenzt';
+    var expired = p.expires_at && p.expires_at < now, full = p.max && p.used >= p.max;
+    var used = p.used + (p.max ? ' / ' + p.max : '');
+    var stateTxt = !p.active ? 'Inaktiv' : expired ? 'Abgelaufen' : full ? 'Aufgebraucht' : 'Aktiv';
+    return '<tr class="p'+(p.active && !expired && !full ? '' : ' off')+'"><td class="p-code"><code>'+esc(p.code)+'</code></td><td class="p-disc">'+esc(p.label)+'</td>'
+      + '<td class="p-scope">'+esc(p.scopeLabel)+'</td><td class="p-used num">'+used+'</td><td class="p-exp">'+exp+'</td>'
+      + '<td class="p-meta" hidden></td>'
+      + '<td class="p-st"><button type="button" class="sw'+(p.active?' on':'')+'" role="switch" aria-checked="'+p.active+'" data-tg="'+esc(p.id)+'"><i></i>'+stateTxt+'</button></td></tr>';
+  }).join('');
+  if(matchMedia('(max-width:760px)').matches) $$('[data-prows] tr.p').forEach(function(tr, i){ var p = promos[i], m = tr.querySelector('.p-meta'); m.hidden = false;
+    m.textContent = p.scopeLabel + ' · ' + p.used + (p.max ? '/' + p.max : '') + ' eingelöst' + (p.expires_at ? ' · bis ' + new Date(p.expires_at * 1000).toLocaleDateString('de-DE') : ''); });
+}
+$('[data-prows]').addEventListener('click', function(e){
+  var b = e.target.closest('[data-tg]'); if(!b) return;
+  var id = b.getAttribute('data-tg'), p = promos.filter(function(x){ return x.id === id; })[0], to = !p.active;
+  if(!to && !confirm('Code ' + p.code + ' deaktivieren? Er kann danach im Checkout nicht mehr eingelöst werden.')) return;
+  if(promoDemo){ p.active = to; return renderPromos(); }
+  b.disabled = true;
+  api('', { action:'toggle_promo', id:id, active:to }).then(function(d){ if(d.ok){ promos = promos.map(function(x){ return x.id === id ? d.promo : x; }); } else alert(d.message || 'Das hat nicht geklappt.'); renderPromos(); });
+});
+var pform = $('[data-pform]');
+$('[data-pnew]').addEventListener('click', function(){ pform.hidden = !pform.hidden; if(!pform.hidden) pform.code.focus(); });
+$('[data-pcancel]').addEventListener('click', function(){ pform.hidden = true; $('[data-perr]').textContent = ''; });
+pform.addEventListener('submit', function(e){
+  e.preventDefault(); var f = pform, err = $('[data-perr]'); err.textContent = '';
+  var body = { action:'create_promo', code:f.code.value.trim().toUpperCase(), kind:f.kind.value, value:f.value.value.trim(), scope:f.scope.value, max:f.max.value.trim(), expires:f.expires.value };
+  if(!/^[A-Z0-9][A-Z0-9_-]{1,29}$/.test(body.code)){ err.textContent = 'Code: 2–30 Zeichen, nur A–Z, 0–9, - und _.'; return; }
+  var val = parseFloat(body.value.replace(',', '.'));
+  if(!(val > 0) || (body.kind === 'percent' && val > 100)){ err.textContent = body.kind === 'percent' ? 'Prozent: 1 bis 100.' : 'Bitte einen Betrag in Euro angeben.'; return; }
+  var btn = f.querySelector('[type=submit]'); btn.disabled = true;
+  var done = function(){ btn.disabled = false; };
+  if(promoDemo){
+    if(promos.some(function(x){ return x.code === body.code && x.active; })){ err.textContent = 'Diesen Code gibt es schon.'; return done(); }
+    promos.unshift({ id:'promo_d' + Date.now(), code:body.code, active:true, kind:body.kind, value:val, label: body.kind === 'percent' ? '−' + String(val).replace('.', ',') + ' %' : '−' + val.toLocaleString('de-DE') + ' €',
+      scope:body.scope, scopeLabel:{ all:'alle Tickets', basic:'nur Basic-Tickets', vip:'nur VIP-Tickets' }[body.scope], used:0, max: parseInt(body.max, 10) || null,
+      expires_at: body.expires ? Math.floor(new Date(body.expires + 'T23:59:59+01:00').getTime() / 1000) : null });
+    f.reset(); f.hidden = true; renderPromos(); return done();
+  }
+  api('', body).then(function(d){ done(); if(d.ok){ promos.unshift(d.promo); f.reset(); f.hidden = true; renderPromos(); } else err.textContent = d.message || 'Das hat nicht geklappt.'; }, function(){ done(); err.textContent = 'Keine Verbindung.'; });
 });
 
 if(pw) load(); else {
   /* Ohne gespeichertes Passwort: prüfen, ob die API überhaupt eingerichtet ist */
-  api('?view=dashboard').then(function(d){ if(d._s === 401) show(false); else { demo = d._s !== 200; data = demo ? demoData() : d; show(true); render(); } })
-    .catch(function(){ demo = true; data = demoData(); show(true); render(); });
+  api('?view=dashboard').then(function(d){ if(d._s === 401) show(false); else { demo = d._s !== 200; data = demo ? demoData() : d; show(true); render(); loadPromos(); openFromHash(); } })
+    .catch(function(){ demo = true; data = demoData(); show(true); render(); loadPromos(); openFromHash(); });
 }
 })();
 </script>

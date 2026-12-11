@@ -107,4 +107,23 @@ async function taxRate(pct) {
   return (taxCache[pct] = created.id);
 }
 
-module.exports = { EVENT, TICKETS, HOTEL, VAT_TICKET, VAT_HOTEL, MAX_QTY, UPSELL_DISCOUNT, UPSELL_MAX, quote, upsellQuote, perPerson, packLabel, taxRate, clampInt };
+/* Ticket-Produkte in Stripe (einmal angelegt, wiederverwendet). Rabattcodes können so gezielt nur auf Tickets wirken, nie aufs Hotel. */
+const prodCache = {};
+async function ticketProduct(type) {
+  type = type === 'vip' ? 'vip' : 'basic';
+  const envId = process.env['STRIPE_PRODUCT_' + type.toUpperCase()];
+  if (envId) return envId;
+  if (prodCache[type]) return prodCache[type];
+  const key = 'vs27_ticket_' + type;
+  const list = await stripe('GET', '/products', { active: true, limit: 100 });
+  const found = (list.data || []).find((p) => p.metadata && p.metadata.vs_key === key);
+  if (found) return (prodCache[type] = found.id);
+  const created = await stripe('POST', '/products', {
+    name: EVENT.name + ' · ' + TICKETS[type].name + '-Ticket',
+    description: EVENT.date + ' · ' + EVENT.place,
+    metadata: { vs_key: key },
+  }, { idempotencyKey: 'product_' + key });
+  return (prodCache[type] = created.id);
+}
+
+module.exports = { ticketProduct, EVENT, TICKETS, HOTEL, VAT_TICKET, VAT_HOTEL, MAX_QTY, UPSELL_DISCOUNT, UPSELL_MAX, quote, upsellQuote, perPerson, packLabel, taxRate, clampInt };

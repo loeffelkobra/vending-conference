@@ -188,6 +188,14 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .item .am{margin-left:auto;font-weight:700;white-space:nowrap}
 .code{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:10px}
 .code button{height:52px;padding:0 18px;border:1px solid var(--line2);border-radius:10px;background:#EDEDF0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.code button.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.code.on{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:10px;background:#EAF7EF;border:1px solid #BFE3CB}
+.code.on .pc{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--green);min-width:0}
+.code.on .pc svg{width:18px;height:18px;flex:none}
+.code.on .pc b{letter-spacing:.02em}
+.code.on button{height:auto;padding:4px 2px;background:none;border:0;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
+.code-msg{margin-top:8px;font-size:13px;font-weight:600;color:#C0352B}
+.code-msg.ok{color:var(--muted);font-weight:500}
 .sum{margin-top:22px;display:grid;gap:9px;font-size:14.5px}
 .sum div{display:flex;justify-content:space-between;gap:12px}
 .sum .green{color:var(--green);font-weight:600}
@@ -384,15 +392,47 @@ function renderAttendees(){
   }
   box.innerHTML = html;
 }
+/* Rabattcode: Prüfung über /api/promo (Stripe). Gilt nur für Tickets, nie fürs Hotel. */
+var promo = null, promoMsg = '', promoDraft = '', promoBusy = false;
+var escH = function(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
+function promoApplies(c){ return !!promo && (promo.scope === 'all' || promo.scope === c.t); }
+function promoDisc(c){ if(!promoApplies(c)) return 0; return promo.kind === 'percent' ? Math.round(c.price * promo.value) / 100 : Math.min(promo.value / 100, c.price); }
+function applyPromo(code){
+  code = String(code || '').trim().toUpperCase(); if(!code || promoBusy) return;
+  promoBusy = true; promoDraft = code; promoMsg = 'Code wird geprüft …'; summary();
+  var c = cur(), qs = new URLSearchParams({code:code, type:c.t, qty:c.qty, hotel:hotelOn() ? '1' : '0', rooms:rooms});
+  fetch('/api/promo?' + qs.toString(), {cache:'no-store'}).then(function(r){ if(r.status === 503 || r.status === 404 || r.status === 405) throw 'demo'; return r.json(); })
+    .then(function(d){
+      if(d.valid){ promo = {code:d.code, label:d.label, kind:d.kind, value:d.value, scope:d.scope}; promoMsg = ''; promoDraft = ''; }
+      else { promo = null; promoMsg = d.message || 'Dieser Code ist ungültig.'; }
+    }, function(e){
+      /* Entwurf ohne Stripe: Beispielcode SUMMIT10 */
+      if(e === 'demo' && code === 'SUMMIT10'){ promo = {code:code, label:'−10 %', kind:'percent', value:10, scope:'all'}; promoMsg = ''; promoDraft = ''; }
+      else { promo = null; promoMsg = e === 'demo' ? 'Dieser Code ist ungültig oder abgelaufen.' : 'Code konnte gerade nicht geprüft werden. Bitte versuche es noch einmal.'; }
+    }).then(function(){ promoBusy = false; summary(); });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-promo-btn]'); if(b){ var inp = b.parentNode.querySelector('[data-promo-in]'); applyPromo(inp && inp.value); return; }
+  if(e.target.closest('[data-promo-rm]')){ promo = null; promoMsg = ''; summary(); }
+});
+document.addEventListener('input', function(e){ if(e.target.matches('[data-promo-in]')){ promoDraft = e.target.value; promoMsg = '';
+  document.querySelectorAll('[data-promo-btn]').forEach(function(x){ x.classList.toggle('go', !!promoDraft.trim()); }); } });
+document.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.matches('[data-promo-in]')){ e.preventDefault(); applyPromo(e.target.value); } });
+
 function summary(){
   var c = cur(), net = c.price, save = c.full - c.price, hn = hotelOn() ? rooms * ROOM : 0;
-  var vat = Math.round(net * VAT * 100) / 100, vatH = Math.round(hn * VAT_HOTEL * 100) / 100;
-  var gross = Math.round((net + vat + hn + vatH) * 100) / 100;
+  var pd = promoDisc(c), pnet = Math.round((net - pd) * 100) / 100;
+  var vat = Math.round(pnet * VAT * 100) / 100, vatH = Math.round(hn * VAT_HOTEL * 100) / 100;
+  var gross = Math.round((pnet + vat + hn + vatH) * 100) / 100;
+  var miss = promo && !promoApplies(c) ? 'Code '+promo.code+' gilt nur für '+(promo.scope === 'vip' ? 'VIP' : 'Basic')+'-Tickets.' : '';
   var h = '<div class="item"><span class="th"><img src="'+c.d.img+'" alt=""><b>'+c.qty+'</b></span><span><span class="nm">'+c.d.name+'-Ticket · '+c.label+'</span><br><span class="ds">Vending Summit 2027 · '+(c.qty===1?'1 Person':c.qty+' Personen')+'</span></span><span class="am">'+eur(net)+'</span></div>'
     + (hn ? '<div class="item" style="margin-top:14px"><span class="th"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="" style="border-radius:6px"><b>'+rooms+'</b></span><span><span class="nm">Hotel Deutscher Kaiser</span><br><span class="ds">1 Nacht · '+(rooms===1?'1 Doppelzimmer':rooms+' Doppelzimmer')+' · bis '+(rooms*2)+' Personen</span></span><span class="am">'+eur(hn)+'</span></div>' : '')
-    + '<div class="code"><label class="fl"><input placeholder=" "><span>Rabattcode</span></label><button type="button">Anwenden</button></div>'
+    + (promo ? '<div class="code on"><span class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>'+escH(promo.code)+'</b> · '+escH(promo.label)+' auf Tickets</span></span><button type="button" data-promo-rm>Entfernen</button></div>'
+      : '<div class="code"><label class="fl"><input data-promo-in placeholder=" " autocapitalize="characters" autocomplete="off" spellcheck="false" value="'+escH(promoDraft)+'"><span>Rabattcode</span></label><button type="button" data-promo-btn'+(promoDraft.trim()?' class="go"':'')+'>'+(promoBusy?'…':'Anwenden')+'</button></div>')
+    + (promoMsg || miss ? '<p class="code-msg'+(promoBusy?' ok':'')+'">'+escH(promoMsg || miss)+'</p>' : '')
     + '<div class="sum"><div><span>Tickets (netto)</span><span>'+eur(c.full)+'</span></div>'
     + (save>0 ? '<div class="green"><span>Rabatt ('+c.disc+')</span><span>−'+eur(save)+'</span></div>' : '')
+    + (pd>0 ? '<div class="green"><span>Rabattcode '+escH(promo.code)+' ('+escH(promo.label)+')</span><span>−'+eur(pd)+'</span></div>' : '')
     + (hn ? '<div><span>Übernachtung (netto)</span><span>'+eur(hn)+'</span></div>' : '')
     + '<div><span>zzgl. 19 % MwSt.'+(hn?' (Tickets)':'')+'</span><span>'+eur(vat)+'</span></div>'
     + (hn ? '<div><span>zzgl. 7 % MwSt. (Übernachtung)</span><span>'+eur(vatH)+'</span></div>' : '')
@@ -441,6 +481,7 @@ form.addEventListener('submit', function(e){
   var val = function(n){ return f[n] ? String(f[n].value || '').trim() : ''; };
   var data = { type:c.t, qty:c.qty, hotel:hotelOn(), rooms:rooms, pay:payVal, first:val('first'), last:val('last'), email:val('email'), phone:val('phone'),
     company:val('company'), vat_id:val('vat'), street:val('street'), zip:val('zip'), city:val('city'), country:val('country'), attendees:att };
+  if(promoApplies(c)){ data.promo = promo.code; data.promoDisc = promoDisc(c); }
   try { var ref = localStorage.getItem('vs_ref'); if(ref) data.ref = ref; } catch(_){}
   var btn = form.querySelector('.buy'), err = form.querySelector('[data-pay-err]');
   btn.disabled = true; btn.classList.add('busy'); err.classList.remove('on');
@@ -451,6 +492,7 @@ form.addEventListener('submit', function(e){
     .then(function(d){
       if(d.url) return location.href = d.url;                       /* weiter zu Stripe */
       if(d._status === 503 || d._status === 404 || d._status === 405) return demoFlow(data);  /* Stripe noch nicht eingerichtet -> Demo */
+      if(d.error === 'invalid_promo'){ promo = null; promoMsg = d.message; summary(); }
       reset(d.message || 'Die Zahlung konnte gerade nicht gestartet werden. Bitte versuche es noch einmal.');
     })
     .catch(function(){ demoFlow(data); });
@@ -463,7 +505,8 @@ function demoFlow(d){
   u.set('type', d.type); u.set('qty', d.qty); u.set('hotel', d.hotel ? '1' : '0'); u.set('rooms', d.rooms); u.set('pay', payLabel);
   u.set('order', 'VS27-' + String(Date.now()).slice(-6));
   d.attendees.forEach(function(a, i){ if(a.name) u.set('att'+(i+2), a.name); });
-  location.href = (d.pay === 'transfer' ? '/entwurf-danke?' : '/entwurf-upsell?') + u.toString();
+  if(d.promo){ u.set('promo', d.promo); u.set('disc', d.promoDisc); }
+  location.href = '/entwurf-upsell?' + u.toString();
 }
 document.querySelector('[data-close]').addEventListener('click', function(){ document.getElementById('modal').classList.remove('on'); });
 update();

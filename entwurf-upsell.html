@@ -223,7 +223,7 @@ main{transition:opacity .3s}
 
   <div class="trust">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sichere Zahlung über Stripe</span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Deine erste Bestellung ist bereits bezahlt</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><i data-trust style="font-style:normal">Deine erste Bestellung ist bereits bezahlt</i></span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>Tickets kommen per E-Mail</span>
   </div>
 </main>
@@ -235,7 +235,7 @@ main{transition:opacity .3s}
 var q = new URLSearchParams(location.search), sid = q.get('session_id');
 var $ = function(s){ return document.querySelector(s); };
 var eur = function(c){ var n = c/100; return n.toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
-var S = { unit: 6675, regular: 8900, max: 10, oneClick: true, payment: '', tname: 'Basic', vip: false };
+var S = { unit: 6675, regular: 8900, max: 10, oneClick: true, payment: '', tname: 'Basic', vip: false, transfer: false };
 var n = 1, busy = false;
 /* Deko-QR auf dem Ticket */
 if(window.qrcode){ var Q = qrcode(0,'L'); Q.addData('https://summit.spaetimat.com'); Q.make(); var m = Q.getModuleCount(), d = '';
@@ -247,7 +247,7 @@ function demo(){
   var type = q.get('type') === 'vip' ? 'vip' : 'basic', qty = parseInt(q.get('qty'),10) || 1;
   var P = {basic:[8900,7450,6225], vip:[49900,42450,34975]}[type];
   var reg = qty >= 4 ? P[2] : qty >= 2 ? P[1] : P[0];
-  S = { unit: Math.round(reg*0.75), regular: reg, max: 10, oneClick: true, payment: q.get('pay') || '', tname: type === 'vip' ? 'VIP' : 'Basic', vip: type === 'vip' };
+  S = { unit: Math.round(reg*0.75), regular: reg, max: 10, oneClick: true, payment: q.get('pay') || '', tname: type === 'vip' ? 'VIP' : 'Basic', vip: type === 'vip', transfer: q.get('pay') === 'Überweisung' };
 }
 function thanks(extra){
   if(sid) return '/entwurf-danke?session_id=' + encodeURIComponent(sid);
@@ -267,9 +267,12 @@ function render(){
   $('[data-sum-l]').textContent = n + (n === 1 ? ' Ticket' : ' Tickets') + ' · ' + eur(net) + ' + 19 % MwSt.';
   $('[data-sum]').textContent = eur(tot);
   $('[data-yes-main]').textContent = (n === 1 ? 'Ticket' : n + ' Tickets') + ' hinzufügen';
-  $('[data-yes-sub]').textContent = eur(tot) + ' inkl. MwSt. · ein Klick, keine neue Eingabe';
+  $('[data-yes-sub]').textContent = eur(tot) + ' inkl. MwSt. · ' + (S.transfer ? 'kommt mit auf deine Überweisung' : 'ein Klick, keine neue Eingabe');
+  $('[data-trust]').textContent = S.transfer ? 'Alles in einer Überweisung, an dieselbe IBAN' : 'Deine erste Bestellung ist bereits bezahlt';
   $('[data-qty-hint]').textContent = 'Du sparst ' + eur(gross(S.regular*n) - tot) + ' gegenüber deinem Preis';
-  $('[data-how]').textContent = S.oneClick
+  $('[data-how]').textContent = S.transfer
+    ? 'Kommt einfach mit auf deine Überweisung: gleiche IBAN, ein Gesamtbetrag. Die Tickets bekommst du sofort, die Proforma-Rechnung zeigt den neuen Betrag.'
+    : S.oneClick
     ? 'Wird mit einem Klick über ' + (S.payment ? S.payment : 'deine bisherige Zahlungsart') + ' abgerechnet, ohne erneute Eingabe. Du bekommst eine eigene Rechnung.'
     : 'Du bestätigst die Zahlung im nächsten Schritt kurz bei ' + (S.payment || 'deinem Zahlungsanbieter') + '. Du bekommst eine eigene Rechnung.';
 }
@@ -284,7 +287,7 @@ $('[data-yes]').addEventListener('click', function(){
   fetch('/api/upsell', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({session_id: sid, qty: n, action:'accept'})})
     .then(function(r){ return r.json().then(function(d){ d._ok = r.ok; return d; }); })
     .then(function(d){
-      if(d.status === 'paid') return location.replace(d.redirect || thanks());
+      if(d.status === 'paid' || d.status === 'pending') return location.replace(d.redirect || thanks());
       if(d.status === 'redirect' && d.url) return location.href = d.url;
       if(d.error === 'not_paid' || d.error === 'not_completed') return location.replace(thanks());
       fail(d.message || 'Das hat gerade nicht geklappt. Deine Bestellung ist trotzdem sicher.');
@@ -312,9 +315,9 @@ if(sid){
     .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
     .then(function(o){
       var u = o.upsell || {};
-      /* Kein Angebot, wenn noch nicht bezahlt (Überweisung) oder schon entschieden */
-      if(!o.paid || u.status !== 'open') return location.replace(thanks());
-      S = { unit: u.unit, regular: u.regular, max: u.max || 10, oneClick: !!u.oneClick, payment: o.payment, tname: o.ticketName, vip: o.type === 'vip' };
+      /* Kein Angebot, wenn schon entschieden (Überweisung: Angebot ja, kommt mit auf die Überweisung) */
+      if(u.status !== 'open') return location.replace(thanks());
+      S = { unit: u.unit, regular: u.regular, max: u.max || 10, oneClick: !!u.oneClick, payment: o.payment, tname: o.ticketName, vip: o.type === 'vip', transfer: !!u.transfer };
       render(); document.body.classList.remove('ld');
     })
     .catch(function(){ location.replace(thanks()); });

@@ -22,6 +22,9 @@ create table if not exists public.vs27_orders (
   paid_at         timestamptz,
   amount_total    integer not null default 0,      -- Cent, brutto, Erstbestellung
   upsell_total    integer not null default 0,      -- Cent, brutto, Nachkauf
+  upsell_status   text,                            -- open / declined / pending (Überweisung offen) / paid
+  promo_code      text,                            -- verwendeter Rabattcode
+  discount_total  integer not null default 0,      -- Cent, netto, Rabatt durch Code
   ref             text
 );
 
@@ -42,3 +45,6 @@ create index if not exists vs27_orders_created_idx on public.vs27_orders(created
 
 alter table public.vs27_orders  enable row level security;
 alter table public.vs27_tickets enable row level security;
+
+-- Nachträglich ergänzt (idempotent):
+alter table public.vs27_orders add column if not exists upsell_status text, add column if not exists promo_code text, add column if not exists discount_total integer not null default 0;

@@ -184,6 +184,7 @@
     y += 24;
     var rows = [], tierTxt = o.qty >= 4 ? 'Team-Preis' : o.qty >= 2 ? 'Duo-Preis' : 'Einzelpreis';
     rows.push([o.tname + '-Ticket ' + EVENT.name, tierTxt + ' · ' + EVENT.date + ', Düpow', o.qty, o.tnet / o.qty, '19 %', o.tnet]);
+    if (o.disc) rows.push(['Rabattcode ' + (o.promo || ''), 'Rabatt auf die Tickets', 1, -o.disc, '19 %', -o.disc]);
     if (o.hotel && o.rooms) rows.push(['Hotel Deutscher Kaiser, Perleberg', '1 Nacht 12.–13.06.2027 · Doppelzimmer für 2 Personen', o.rooms, o.hnet / o.rooms, '7 %', o.hnet]);
     if (o.upQty) rows.push([o.tname + '-Ticket ' + EVENT.name + ' (Nachkauf)', '25 % Dankeschön-Rabatt', o.upQty, o.upNet / o.upQty, '19 %', o.upNet]);
     rows.forEach(function (r, i) {
@@ -194,11 +195,11 @@
       d.text(cols.unit, y + 18, eur(r2(r[3])), { size: 9.5, align: 'right' });
       d.text(cols.vat, y + 18, r[4], { size: 9.5, align: 'right', color: mut });
       d.text(cols.tot, y + 18, eur(r[5]), { size: 9.5, bold: true, align: 'right' });
-      y += 42; d.line(L, y, R, y);
+      y += rows.length > 3 ? 37 : 42; d.line(L, y, R, y);
     });
 
     /* Summen */
-    var net = r2(o.tnet + (o.hnet || 0) + (o.upNet || 0)), v19 = r2(o.vat + (o.upVat || 0)), v7 = r2(o.vatH || 0), total = r2(net + v19 + v7);
+    var net = r2(o.tnet - (o.disc || 0) + (o.hnet || 0) + (o.upNet || 0)), v19 = r2(o.vat + (o.upVat || 0)), v7 = r2(o.vatH || 0), total = r2(net + v19 + v7);
     y += 18;
     var sx = 340;
     [['Zwischensumme netto', net], ['zzgl. 19 % MwSt.', v19]].concat(v7 ? [['zzgl. 7 % MwSt.', v7]] : []).forEach(function (r) {
@@ -220,14 +221,16 @@
       y += 66;
     } else {
       var t = o.transfer || {};
-      var bh = 112;
+      var parts = t.parts && t.parts.length > 1 ? t.parts : null;
+      var bh = parts ? 128 : 112;
       d.rect(L, y, R - L, bh, { fill: '#FFF8EC', stroke: '#F5DDB0', lw: 0.8, r: 8 });
       d.text(L + 18, y + 24, 'Bitte überweise ' + eur(t.amount != null ? t.amount : total) + ' an:', { size: 11, bold: true });
       var by = y + 44, bank = [['Empfänger', t.holder || SELLER.name], ['IBAN', t.iban || '(wird nach Bestellung angezeigt)'], ['BIC', t.bic || ''], ['Verwendungszweck', t.reference || o.order]];
       bank.forEach(function (b) { if (!b[1]) return; d.text(L + 18, by, b[0], { size: 8.5, color: mut }); d.text(L + 130, by, b[1], { size: 9.5, bold: true }); by += 15; });
       d.text(R - 18, y + 24, 'Wichtig: Verwendungszweck', { size: 7.5, bold: true, color: '#8A5A00', align: 'right' });
       d.text(R - 18, y + 35, 'genau so angeben', { size: 7.5, color: '#8A5A00', align: 'right' });
-      y += bh + 20;
+      if (parts) d.text(L + 18, y + bh - 12, 'Gesamtbetrag in einer Überweisung: ' + parts.map(function (p) { return p.label + ' ' + eur(p.amount); }).join(' + '), { size: 8, color: '#8A5A00', maxW: R - L - 36 });
+      y += bh + (parts ? 14 : 20);
     }
     d.wrap(L, y, 'Dein Ticket mit QR-Code ist bereits gültig. Beim Einlass sehen wir automatisch, ob die Zahlung eingegangen ist. Fragen? ' + SELLER.mail, { size: 8.5, color: mut, maxW: R - L, lh: 12 });
 

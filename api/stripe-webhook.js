@@ -11,15 +11,9 @@
 const { stripe, verifyWebhook, rawBody, send } = require('./_lib/stripe');
 const { loadSession, summarize } = require('./_lib/order');
 const { markUpsellFromSession } = require('./_lib/upsell');
-const { ticketsFor, syncOrder } = require('./_lib/tickets');
-
-async function deliver(payload) {
-  console.log('[fulfill]', JSON.stringify({ kind: payload.kind, order: payload.order, qty: payload.qty, total: payload.total }));
-  const url = process.env.FULFILLMENT_WEBHOOK_URL;
-  if (!url) return;
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-  if (!r.ok) throw new Error('fulfillment_webhook ' + r.status);
-}
+const { ticketsFor, syncOrder, ticketCode } = require('./_lib/tickets');
+const { deliver } = require('./_lib/fulfill');
+const { markOriginal } = require('./_lib/upsell');
 
 async function fulfillTickets(sid) {
   const s = await loadSession(sid);
@@ -41,9 +35,11 @@ async function fulfillTickets(sid) {
 }
 
 async function fulfillUpsell(meta, amount, refId, setFlag) {
+  const n = Number(meta.qty) || 0, base = Number(meta.orig_qty) || 0;
   await deliver({
     kind: 'upsell', order: meta.order, parent_session: meta.parent_session,
-    type: meta.type, qty: Number(meta.qty), total: amount / 100, currency: 'EUR', ref: refId,
+    type: meta.type, qty: n, total: amount / 100, currency: 'EUR', paid: true, ref: refId,
+    tickets: base ? Array.from({ length: n }, (_, i) => ({ idx: base + i + 1, code: ticketCode(meta.order, base + i + 1) })) : undefined,
   });
   await setFlag();
 }
@@ -83,12 +79,19 @@ module.exports = async function handler(req, res) {
         console.warn('[webhook] Überweisung/asynchrone Zahlung fehlgeschlagen', meta.order);
         break;
       case 'invoice.paid':
-        /* 1-Klick-Nachkauf (Rechnung direkt belastet) */
+        /* Nachkauf bezahlt: 1-Klick (Karte) oder Überweisung (zweite Rechnung) */
         if (meta.kind === 'upsell' && meta.parent_session) {
-          const parent = await loadSession(meta.parent_session);
+          let parent = await loadSession(meta.parent_session);
+          const pim = (parent.payment_intent && parent.payment_intent.metadata) || {};
+          if (pim.upsell_ref === obj.id && pim.upsell_status !== 'paid') {
+            await markOriginal(parent, { upsell_status: 'paid', upsell_total: String(obj.amount_paid || pim.upsell_total || 0) });
+            parent = await loadSession(meta.parent_session);
+          }
           await syncOrder(summarize(parent), parent).catch((e) => console.error('[webhook] supabase', e.message));
         }
-        if (meta.kind === 'upsell' && !obj.subscription && meta.fulfilled !== '1') {
+        if (meta.kind === 'upsell' && meta.pay === 'transfer') {
+          await deliver({ kind: 'payment_received', order: meta.order, part: 'upsell', invoice: obj.id, total: obj.amount_paid / 100, currency: 'EUR' });
+        } else if (meta.kind === 'upsell' && !obj.subscription && meta.fulfilled !== '1') {
           await fulfillUpsell(meta, obj.amount_paid, obj.id, () => stripe('POST', '/invoices/' + obj.id, { metadata: { fulfilled: '1' } }));
         }
         break;

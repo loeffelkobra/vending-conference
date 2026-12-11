@@ -27,7 +27,7 @@ function validCode(code) {
 function ticketsFor(o) {
   const list = [{ idx: 1, name: (o.first + ' ' + o.last).trim(), email: o.email, is_upsell: false }];
   (o.attendees || []).forEach((a, i) => list.push({ idx: i + 2, name: a.name || '', email: a.mail || '', is_upsell: false }));
-  const up = o.upsell && o.upsell.status === 'paid' ? o.upsell.qty : 0;
+  const up = o.upsell && (o.upsell.status === 'paid' || o.upsell.status === 'pending') ? o.upsell.qty : 0;
   for (let i = 0; i < up; i++) list.push({ idx: o.qty + i + 1, name: '', email: '', is_upsell: true });
   return list.map((t) => Object.assign(t, { code: ticketCode(o.order, t.idx) }));
 }
@@ -36,12 +36,14 @@ function ticketsFor(o) {
 async function syncOrder(o, s) {
   if (!sbConfigured() || !o || !o.order) return false;
   const paid = !!o.paid;
+  const hasUp = !!o.upsell && (o.upsell.status === 'paid' || o.upsell.status === 'pending');
   await sb('POST', 'vs27_orders?on_conflict=order_no', [{
     order_no: o.order, session_id: s.id, livemode: !!s.livemode, updated_at: new Date().toISOString(),
     first_name: o.first, last_name: o.last, email: o.email, phone: (s.metadata || {}).phone || null, company: o.company || null,
-    ticket_type: o.type, qty: o.qty, upsell_qty: o.upsell && o.upsell.status === 'paid' ? o.upsell.qty : 0,
+    ticket_type: o.type, qty: o.qty, upsell_qty: hasUp ? o.upsell.qty : 0, upsell_status: o.upsell ? o.upsell.status : null,
     hotel_rooms: o.hotel ? o.rooms : 0, pay_method: o.payment, payment_status: paid ? 'paid' : 'unpaid',
-    amount_total: o.totals.total || 0, upsell_total: o.upsell && o.upsell.status === 'paid' ? o.upsell.total : 0,
+    amount_total: o.totals.total || 0, upsell_total: hasUp ? o.upsell.total : 0,
+    promo_code: o.promo || null, discount_total: o.totals.discount || 0,
     ref: (s.metadata || {}).ref || null,
   }], 'resolution=merge-duplicates,return=minimal');
   if (paid) await sb('PATCH', 'vs27_orders?order_no=eq.' + encodeURIComponent(o.order) + '&paid_at=is.null', { paid_at: new Date().toISOString() }, 'return=minimal');

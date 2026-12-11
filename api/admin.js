@@ -4,11 +4,17 @@
  *   GET  ?view=ticket&code=VS27-...        Ticket prüfen (für den Einlass)
  *   POST { action: "mark_paid", order_no, paid }   Zahlung manuell bestätigen (z. B. Überweisung aufs Firmenkonto)
  *   POST { action: "check_in", code }              Ticket einchecken
+ *   GET  ?view=promos                               Rabattcodes (aus Stripe)
+ *   POST { action: "create_promo", code, kind: "percent"|"amount", value, scope: "all"|"basic"|"vip", max?, expires? }
+ *   POST { action: "toggle_promo", id, active }      Rabattcode aktivieren / deaktivieren
  */
 const crypto = require('crypto');
-const { send, jsonBody, isLive } = require('./_lib/stripe');
+const { stripe, configured, send, jsonBody, isLive } = require('./_lib/stripe');
+const P = require('./_lib/pricing');
+const R = require('./_lib/promo');
+const { loadSession, summarize } = require('./_lib/order');
 const { sb, sbConfigured } = require('./_lib/supabase');
-const { validCode } = require('./_lib/tickets');
+const { validCode, syncOrder } = require('./_lib/tickets');
 
 function authorized(req) {
   const pw = process.env.ADMIN_PASSWORD || '';
@@ -43,33 +49,104 @@ async function dashboard(mode) {
       checkedIn: tickets.filter((t) => t.checked_in_at).length,
       revenuePaid: sum(orders.filter(isPaid), gross),
       revenueOpen: sum(orders.filter((o) => !isPaid(o)), gross),
+      discountNet: sum(orders, (o) => o.discount_total || 0),
+      promoOrders: orders.filter((o) => o.promo_code).length,
     },
     orders: orders.map((o) => ({
       order_no: o.order_no, created_at: o.created_at, name: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
       type: o.ticket_type, tickets: (byOrder[o.order_no] || []).length, hotel_rooms: o.hotel_rooms, pay_method: o.pay_method,
       paid: isPaid(o), paid_manually: o.paid_manually, total: gross(o),
+      promo: o.promo_code || '', upsell_qty: o.upsell_qty || 0, upsell_open: o.upsell_status === 'pending',
       attendees: (byOrder[o.order_no] || []).sort((a, b) => a.code < b.code ? -1 : 1).map((t) => ({ code: t.code, name: t.name, checked_in: !!t.checked_in_at })),
     })),
   };
 }
 
+/* Bestellung fehlt in Supabase (z. B. Webhook noch nicht eingerichtet)? Dann direkt aus Stripe holen. */
+async function syncFromStripe(orderNo) {
+  if (!configured()) return false;
+  const r = await stripe('GET', '/payment_intents/search', { query: "metadata['order']:'" + orderNo + "'", limit: 10 });
+  const pi = (r.data || []).find((x) => x.metadata && x.metadata.kind === 'tickets' && x.metadata.event === 'vs27');
+  if (!pi) return false;
+  const cs = await stripe('GET', '/checkout/sessions', { payment_intent: pi.id, limit: 1 });
+  const sid = cs.data && cs.data[0] && cs.data[0].id;
+  if (!sid) return false;
+  const s = await loadSession(sid);
+  if (s.status !== 'complete') return false;
+  return syncOrder(summarize(s), s);
+}
+
+async function ticketInfo(raw) {
+  const code = String(raw || '').trim().toUpperCase();
+  if (!validCode(code)) return { valid: false, code, reason: 'Kein gültiges Vending-Summit-Ticket (Code unbekannt oder verändert).' };
+  const get = () => sb('GET', 'vs27_tickets?select=*&code=eq.' + encodeURIComponent(code));
+  let t = (await get())[0];
+  if (!t) {
+    await syncFromStripe(code.slice(0, 11)).catch((e) => console.error('[admin] sync', e.message));
+    t = (await get())[0];
+  }
+  if (!t) return { valid: false, code, reason: 'Der Code ist echt, aber die Bestellung ist nicht im System. Bitte Bestellnummer ' + code.slice(0, 11) + ' prüfen.' };
+  const o = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + encodeURIComponent(t.order_no)))[0] || {};
+  const all = (await sb('GET', 'vs27_tickets?select=code,idx,name,checked_in_at,is_upsell&order_no=eq.' + encodeURIComponent(t.order_no) + '&order=idx.asc'));
+  return {
+    valid: true, code, idx: t.idx, name: t.name, email: t.email, type: t.ticket_type, is_upsell: t.is_upsell, is_buyer: t.idx === 1,
+    checked_in_at: t.checked_in_at,
+    order: {
+      order_no: t.order_no, buyer: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
+      paid: isPaid(o), paid_manually: !!o.paid_manually, pay_method: o.pay_method, total: (o.amount_total || 0) + (o.upsell_total || 0),
+      upsell_open: o.upsell_status === 'pending', hotel_rooms: o.hotel_rooms || 0, created_at: o.created_at, promo_code: o.promo_code, livemode: o.livemode,
+    },
+    tickets: all.map((x) => ({ code: x.code, idx: x.idx, name: x.name, checked_in: !!x.checked_in_at, is_upsell: x.is_upsell })),
+  };
+}
+
+async function listPromos() {
+  const r = await stripe('GET', '/promotion_codes', { limit: 100, expand: ['data.coupon'] });
+  return (r.data || []).filter((pc) => pc.coupon && pc.coupon.metadata && pc.coupon.metadata.vs27 === '1').map(R.view);
+}
+
+async function createPromo(b) {
+  const code = R.norm(b.code);
+  if (!R.CODE_RE.test(code)) return { status: 400, body: { error: 'bad_code', message: 'Code: 2–30 Zeichen, nur A–Z, 0–9, - und _.' } };
+  const kind = b.kind === 'amount' ? 'amount' : 'percent';
+  const value = Number(String(b.value).replace(',', '.'));
+  if (!(value > 0) || (kind === 'percent' && value > 100) || (kind === 'amount' && value > 5000)) return { status: 400, body: { error: 'bad_value', message: kind === 'percent' ? 'Prozent: 1 bis 100.' : 'Betrag: 1 bis 5.000 €.' } };
+  const scope = ['basic', 'vip'].includes(b.scope) ? b.scope : 'all';
+  const max = parseInt(b.max, 10) > 0 ? parseInt(b.max, 10) : undefined;
+  let expires;
+  if (b.expires && /^\d{4}-\d{2}-\d{2}$/.test(b.expires)) {
+    expires = Math.floor(new Date(b.expires + 'T23:59:59+01:00').getTime() / 1000);
+    if (expires <= Date.now() / 1000) return { status: 400, body: { error: 'bad_date', message: 'Das Ablaufdatum liegt in der Vergangenheit.' } };
+  }
+  const exists = await stripe('GET', '/promotion_codes', { code, active: true, limit: 1 });
+  if (exists.data && exists.data.length) return { status: 409, body: { error: 'exists', message: 'Diesen Code gibt es schon.' } };
+  const products = scope === 'all' ? [await P.ticketProduct('basic'), await P.ticketProduct('vip')] : [await P.ticketProduct(scope)];
+  const coupon = await stripe('POST', '/coupons', Object.assign(
+    kind === 'percent' ? { percent_off: value } : { amount_off: Math.round(value * 100), currency: 'eur' },
+    { duration: 'once', name: (code + ' · Vending Summit').slice(0, 40), applies_to: { products }, metadata: { vs27: '1', vs_scope: scope } }));
+  const pc = await stripe('POST', '/promotion_codes', { coupon: coupon.id, code, max_redemptions: max, expires_at: expires, metadata: { vs27: '1' }, expand: ['coupon'] });
+  return { status: 200, body: { ok: true, promo: R.view(pc) } };
+}
+
 module.exports = async function handler(req, res) {
-  if (!process.env.ADMIN_PASSWORD || !sbConfigured()) return send(res, 503, { error: 'not_configured' });
+  if (!process.env.ADMIN_PASSWORD) return send(res, 503, { error: 'not_configured' });
   if (!authorized(req)) return send(res, 401, { error: 'unauthorized' });
   const url = new URL(req.url, 'http://x');
+  const view = url.searchParams.get('view');
+  const b = req.method === 'POST' ? await jsonBody(req) : {};
+  const promoCall = view === 'promos' || b.action === 'create_promo' || b.action === 'toggle_promo';
+  if (promoCall && !configured()) return send(res, 503, { error: 'not_configured', what: 'stripe' });
+  if (!promoCall && !sbConfigured()) return send(res, 503, { error: 'not_configured', what: 'supabase' });
   try {
-    if (req.method === 'GET' && url.searchParams.get('view') === 'ticket') {
-      const code = String(url.searchParams.get('code') || '').trim().toUpperCase();
-      if (!validCode(code)) return send(res, 200, { valid: false, reason: 'Ungültiger oder gefälschter Code' });
-      const t = (await sb('GET', 'vs27_tickets?select=*&code=eq.' + encodeURIComponent(code)))[0];
-      if (!t) return send(res, 200, { valid: false, reason: 'Code echt, aber Ticket noch nicht erfasst' });
-      const o = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + encodeURIComponent(t.order_no)))[0] || {};
-      return send(res, 200, { valid: true, code, name: t.name, type: t.ticket_type, order_no: t.order_no, buyer: [o.first_name, o.last_name].filter(Boolean).join(' '),
-        company: o.company, paid: isPaid(o), total: (o.amount_total || 0) + (o.upsell_total || 0), pay_method: o.pay_method, checked_in_at: t.checked_in_at });
-    }
+    if (req.method === 'GET' && view === 'promos') return send(res, 200, { live: isLive(), promos: await listPromos() });
+    if (req.method === 'GET' && view === 'ticket') return send(res, 200, await ticketInfo(url.searchParams.get('code')));
     if (req.method === 'GET') return send(res, 200, await dashboard(url.searchParams.get('mode')));
     if (req.method === 'POST') {
-      const b = await jsonBody(req);
+      if (b.action === 'create_promo') { const r = await createPromo(b); return send(res, r.status, r.body); }
+      if (b.action === 'toggle_promo' && /^promo_[A-Za-z0-9]+$/.test(b.id || '')) {
+        const pc = await stripe('POST', '/promotion_codes/' + b.id, { active: !!b.active, expand: ['coupon'] });
+        return send(res, 200, { ok: true, promo: R.view(pc) });
+      }
       if (b.action === 'mark_paid' && /^VS27-\d{6}$/.test(b.order_no || '')) {
         const patch = { paid_manually: !!b.paid, updated_at: new Date().toISOString() };
         await sb('PATCH', 'vs27_orders?order_no=eq.' + b.order_no, patch, 'return=minimal');
@@ -77,14 +154,18 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true });
       }
       if (b.action === 'check_in' && validCode(b.code)) {
-        await sb('PATCH', 'vs27_tickets?code=eq.' + encodeURIComponent(String(b.code).toUpperCase()) + '&checked_in_at=is.null', { checked_in_at: new Date().toISOString() }, 'return=minimal');
-        return send(res, 200, { ok: true });
+        const code = encodeURIComponent(String(b.code).trim().toUpperCase());
+        const upd = await sb('PATCH', 'vs27_tickets?code=eq.' + code + '&checked_in_at=is.null', { checked_in_at: new Date().toISOString() }, 'return=representation');
+        if (upd && upd.length) return send(res, 200, { ok: true, checked_in_at: upd[0].checked_in_at });
+        const t = (await sb('GET', 'vs27_tickets?select=checked_in_at&code=eq.' + code))[0];
+        return send(res, 200, { ok: true, already: !!(t && t.checked_in_at), checked_in_at: t && t.checked_in_at });
       }
       return send(res, 400, { error: 'bad_request' });
     }
     return send(res, 405, { error: 'method_not_allowed' });
   } catch (e) {
-    console.error('[admin]', e.message);
-    return send(res, 502, { error: 'db_error' });
+    console.error('[admin]', e.status || '', e.message);
+    if (promoCall && e.status && e.status < 500) return send(res, 400, { error: 'stripe_error', message: e.message });
+    return send(res, 502, { error: promoCall ? 'stripe_error' : 'db_error' });
   }
 };

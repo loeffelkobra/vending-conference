@@ -6,6 +6,7 @@
 const crypto = require('crypto');
 const { stripe, configured, jsonBody, send, siteUrl } = require('./_lib/stripe');
 const P = require('./_lib/pricing');
+const R = require('./_lib/promo');
 
 const COUNTRY = { Deutschland: 'DE', 'Österreich': 'AT', Schweiz: 'CH', DE: 'DE', AT: 'AT', CH: 'CH' };
 const PAY_LABEL = { card: 'Kreditkarte', apple: 'Apple Pay', google: 'Google Pay', paypal: 'PayPal', klarna: 'Klarna', transfer: 'Überweisung' };
@@ -65,8 +66,17 @@ module.exports = async function handler(req, res) {
     if (nm || ml) meta['att_' + (i + 2)] = (nm + (ml ? ' <' + ml + '>' : '')).slice(0, 500);
   });
 
+  /* Rabattcode (optional) erneut prüfen, nie dem Browser vertrauen */
+  let promo = null;
+  if (clean(b.promo, 40)) {
+    try { promo = await R.findPromo(b.promo); } catch (e) { console.error('[checkout] promo', e.message); }
+    if (!promo) return send(res, 400, { error: 'invalid_promo', message: 'Der Rabattcode ist ungültig oder abgelaufen. Bitte entferne ihn oder versuche einen anderen.' });
+    if (!R.applies(promo, q.type)) return send(res, 400, { error: 'invalid_promo', message: 'Dieser Rabattcode gilt ' + R.SCOPE_LABEL[R.scopeOf(promo)] + '.' });
+    meta.promo = promo.code;
+  }
+
   try {
-    const [tax19, tax7] = await Promise.all([P.taxRate(P.VAT_TICKET), q.hotel ? P.taxRate(P.VAT_HOTEL) : null]);
+    const [tax19, tax7, product] = await Promise.all([P.taxRate(P.VAT_TICKET), q.hotel ? P.taxRate(P.VAT_HOTEL) : null, P.ticketProduct(q.type)]);
 
     const address = { line1: clean(b.street, 120), postal_code: clean(b.zip, 12), city: clean(b.city, 60) };
     if (country) address.country = country;
@@ -82,14 +92,7 @@ module.exports = async function handler(req, res) {
     const lines = [{
       quantity: q.qty,
       tax_rates: [tax19],
-      price_data: {
-        currency: 'eur',
-        unit_amount: q.unit,
-        product_data: {
-          name: P.EVENT.name + ' · ' + q.ticketName + '-Ticket',
-          description: q.label + ' (' + q.tier + ') · ' + P.EVENT.date + ' · ' + P.EVENT.place,
-        },
-      },
+      price_data: { currency: 'eur', unit_amount: q.unit, product },
     }];
     if (q.hotel) lines.push({
       quantity: q.rooms,
@@ -108,6 +111,7 @@ module.exports = async function handler(req, res) {
       customer: customer.id,
       client_reference_id: order,
       line_items: lines,
+      discounts: promo ? [{ promotion_code: promo.id }] : undefined,
       payment_method_types: setup.payment_method_types,
       payment_method_options: setup.payment_method_options,
       payment_intent_data: {

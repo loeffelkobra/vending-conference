@@ -75,7 +75,8 @@ Ablaufdatum: beliebig in der Zukunft. CVC: beliebig.
 - **Karte, Apple Pay, Google Pay:** Beim Kauf wird das Zahlungsmittel für spätere Zahlungen gespeichert (`setup_future_usage=off_session`). Klickt der Kunde auf „Ticket hinzufügen“, belastet der Server dasselbe Zahlungsmittel noch einmal. Dafür entsteht eine eigene Rechnung mit derselben Bestellnummer. Die erste Zahlung lässt sich technisch nicht nachträglich erhöhen. Es ist eine zweite Abbuchung, die mit der Bestellung verknüpft ist.
 - **3-D Secure oder Ablehnung:** Verlangt die Bank eine Bestätigung oder lehnt sie die Karte ab, öffnet sich eine kurze Stripe-Seite nur für die Zusatztickets. Die Rechnung des fehlgeschlagenen Versuchs wird storniert.
 - **PayPal, Klarna:** Diese Zahlungsarten lassen sich nicht ohne Zutun erneut belasten. Der Kunde bestätigt die Zusatztickets kurz bei PayPal bzw. Klarna.
-- **Überweisung:** Es gibt kein Upsell-Angebot, solange nicht bezahlt ist. Die Danke-Seite zeigt IBAN, Verwendungszweck und Betrag an.
+- **Überweisung:** Auch hier gibt es das 1-Klick-Angebot. Die Zusatztickets kommen als zweite offene Stripe-Rechnung auf dasselbe Kundenkonto, also dieselbe virtuelle IBAN. Danke-Seite und Proforma zeigen einen Gesamtbetrag: „Bestellung X + Zusatztickets Y, bitte in einer Überweisung“. Die Zusatztickets mit QR-Code gibt es sofort.
+- **Zuordnung bei Überweisung:** Stripe ordnet das Geld zuerst über den Verwendungszweck der Bestellung zu. Den Rest verbucht Stripe auf die offene Nachkauf-Rechnung, die genau diesen Betrag erwartet. Bitte einmal im Testmodus mit einer Test-Überweisung prüfen. Falls etwas hängen bleibt: im Admin „Als bezahlt markieren“.
 - **Doppelklicks:** Jeder Schritt nutzt einen Idempotency-Key. Der Upsell-Status steht in den Metadaten der ersten Zahlung, deshalb wird nie doppelt abgebucht.
 
 ## Tickets, QR-Codes und Proforma-Rechnung
@@ -86,12 +87,33 @@ Ablaufdatum: beliebig in der Zukunft. CVC: beliebig.
 - **Proforma-Rechnung:** Wird immer als PDF im Browser erzeugt. Ist die Zahlung offen, enthält sie die Bankdaten von Stripe (virtuelle IBAN + Verwendungszweck). Sie ist keine Rechnung im Sinne von § 14 UStG; die echte Rechnung erstellt Stripe nach Zahlungseingang.
 - **Verkäuferdaten** auf der Proforma stehen in `js/vs-pdf.js` (`SELLER`). **Die USt-IdNr. fehlt noch** und muss dort eingetragen werden.
 
+## Rabattcodes
+
+- **Anlegen:** im Admin unter „Rabattcodes“, mit diesen Angaben:
+  - Code
+  - Prozent oder Euro
+  - Gilt für: alle Tickets, nur Basic oder nur VIP
+  - optional: maximale Einlösungen und Ablaufdatum
+- **In Stripe:** Jeder Code entsteht dort als Coupon mit Promotion Code und kann jederzeit deaktiviert und wieder aktiviert werden.
+- **Im Checkout:** Der Kunde gibt den Code ein, die Seite prüft ihn sofort (`/api/promo`) und zeigt den neuen Preis. Der Server prüft beim Kauf noch einmal. Stripe zieht den Rabatt dann auf der Bezahlseite und in der Rechnung ab.
+- **Nur Tickets:** Rabatte gelten nur auf Tickets, nie auf das Hotel und nicht auf den Nachkauf (der hat schon −25 %). Dafür legt die Seite in Stripe zwei Produkte an: „Basic-Ticket“ und „VIP-Ticket“.
+- **Nur eigene Codes:** Es gelten nur Codes, die über das Admin angelegt wurden. Codes, die direkt im Stripe-Dashboard entstehen, ignoriert der Checkout.
+
 ## Admin-Dashboard `/admin`
 
 - Login mit `ADMIN_PASSWORD`. Ohne Supabase-Variablen zeigt die Seite Beispieldaten.
 - Kennzahlen: Bestellungen, registrierte Teilnehmer, davon bezahlt, Umsatz bezahlt/offen, Basic/VIP, Hotelzimmer, eingecheckt.
 - **Live/Test:** Umschalter zwischen echten Käufen und Stripe-Testkäufen.
-- **Ticket prüfen:** QR-Code scannen oder Code eintippen. Die Seite zeigt gültig/ungültig, bezahlt/offen und erlaubt das Einchecken.
+- **Einlass-Scanner:** Auf dem iPhone `/admin` in Safari öffnen und auf „QR scannen“ tippen. Die Kamera öffnet sich. Pro Ticket zeigt die Seite:
+  - Gültig / ungültig / schon eingecheckt
+  - Bezahlt oder Zahlung offen (mit Betrag)
+  - Name, Käufer oder Begleitung, Basic/VIP, Firma, E-Mail, Telefon, Hotel, Rabattcode
+  - Alle Tickets dieser Bestellung und wie viele schon eingecheckt sind
+- **Bedienung:** „Einchecken“ speichert den Check-in, danach ist der Scanner gleich wieder bereit. Ein zweiter Scan desselben Tickets warnt „Schon eingecheckt“.
+- **Kamera und Login auf dem iPhone:**
+  - Safari fragt beim ersten Mal nach der Kamera.
+  - Über „Teilen › Zum Home-Bildschirm“ lässt sich der Scanner wie eine App öffnen; `/admin#scan` startet direkt mit der Kamera.
+  - „Angemeldet bleiben“ speichert das Passwort auf dem Gerät.
 - **Als bezahlt markieren:** Für Überweisungen, die direkt auf das Firmenkonto gehen und nicht über Stripe laufen.
 
 Daten liegen in Supabase (Projekt „SpätiMat Website / Funnels“), Tabellen `vs27_orders` und `vs27_tickets` (Schema: `supabase/vs27.sql`, bereits angelegt). RLS ist aktiv ohne Policies, nur der Server mit dem Secret Key kommt an die Daten. Der Stripe-Webhook schreibt jede Bestellung dorthin; die Danke-Seite synchronisiert zusätzlich.
@@ -108,7 +130,9 @@ Ist `FULFILLMENT_WEBHOOK_URL` gesetzt, schickt `api/stripe-webhook.js` dorthin e
 | `api/order.js` | liefert die Bestelldaten für Upsell- und Danke-Seite |
 | `api/upsell.js` | 1-Klick-Nachkauf mit Rückfall |
 | `api/stripe-webhook.js` | Zahlungsbestätigung von Stripe, Auslieferung |
-| `api/admin.js` | Daten für `/admin`, Ticketprüfung, Check-in, manuell bezahlt |
+| `api/admin.js` | Daten für `/admin`, Ticketprüfung, Check-in, manuell bezahlt, Rabattcodes |
+| `api/promo.js` | Rabattcode-Prüfung für den Checkout |
 | `api/_lib/*` | Stripe- und Supabase-Client (ohne npm-Pakete), Preise, Ticket-Codes |
 | `js/vs-pdf.js`, `js/qrcode.js` | PDF (Proforma, Tickets) und QR-Codes im Browser |
+| `js/jsqr.min.js` | QR-Erkennung für den Scanner (jsQR, Apache-2.0) |
 | `supabase/vs27.sql` | Datenbankschema |

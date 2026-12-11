@@ -110,9 +110,11 @@ h1 span{display:block}
 .bank dt{color:var(--muted)}
 .bank dd{font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
 .lines .up{color:var(--green)}
+.lines div span:last-child{white-space:nowrap}
 /* Ein Ticket statt aller: Stapel-Optik + Hinweis auf die übrigen */
 .tk-stack{position:relative;isolation:isolate}
 [hidden]{display:none !important}
+.pf-bank .pts{display:block;margin-top:3px;font-style:normal;font-size:12px;color:var(--muted);font-weight:500}
 .tk-stack.more{padding-bottom:16px}
 .tk-stack.more::before,.tk-stack.more::after{content:"";position:absolute;z-index:-1;border-radius:18px;background:#4A3C31}
 .tk-stack.more::before{left:12px;right:12px;top:12px;bottom:8px;opacity:.55}
@@ -391,10 +393,11 @@ function fromParams(){
   var PK = {basic:{name:'Basic',packs:[[1,89],[2,149],[4,249]]}, vip:{name:'VIP',packs:[[1,499],[2,849],[4,1399]]}}[type];
   var per = (qty>=4?PK.packs[2][1]/4:qty>=2?PK.packs[1][1]/2:PK.packs[0][1]);
   var tnet = Math.round(per*qty*100)/100, hnet = hotel ? rooms*160 : 0;
-  var vat = Math.round(tnet*0.19*100)/100, vatH = Math.round(hnet*0.07*100)/100;
-  return { first:first, last:last, email:email, type:type, qty:qty, hotel:hotel, rooms:rooms, att:att, tname:PK.name,
+  var disc = Math.min(tnet, parseFloat(g('disc','0')) || 0), promo = g('promo','');
+  var vat = Math.round((tnet-disc)*0.19*100)/100, vatH = Math.round(hnet*0.07*100)/100;
+  return { disc:disc, promo:promo, first:first, last:last, email:email, type:type, qty:qty, hotel:hotel, rooms:rooms, att:att, tname:PK.name,
     order:g('order','VS27-104823'), pay:g('pay','Kreditkarte'), paid: g('pay','') !== 'Überweisung', tnet:tnet, hnet:hnet, vat:vat, vatH:vatH,
-    total: Math.round((tnet+vat+hnet+vatH)*100)/100, upQty: parseInt(g('upq','0'),10) || 0, upTotal: parseFloat(g('upt','0')) || 0,
+    total: Math.round((tnet-disc+vat+hnet+vatH)*100)/100, upQty: parseInt(g('upq','0'),10) || 0, upTotal: parseFloat(g('upt','0')) || 0,
     upUnit: Math.round(per*100*0.75)/100, company:g('company',''), street:g('street',''), zip:g('zip',''), city:g('city',''), country:'' };
 }
 /* Demo: Ticket-Codes im gleichen Format wie der Server (echte Codes kommen aus /api/order) */
@@ -412,7 +415,8 @@ function fromApi(o){
   return { first:o.first, last:o.last, email:o.email, type:o.type, qty:o.qty, hotel:o.hotel, rooms:o.rooms,
     att:(o.attendees||[]).map(function(a){ return a.name || ''; }), tname:o.ticketName, order:o.order, pay:o.payment, paid:o.paid,
     tnet:cents(t.ticketNet), hnet:cents(t.hotelNet), vat:cents(t.vatTicket), vatH:cents(t.vatHotel), total:cents(t.total),
-    upQty: up.status === 'paid' ? up.qty : 0, upTotal: up.status === 'paid' ? cents(up.total) : 0,
+    upQty: up.status === 'paid' || up.status === 'pending' ? up.qty : 0, upTotal: up.status === 'paid' || up.status === 'pending' ? cents(up.total) : 0,
+    upPending: up.status === 'pending', disc: cents(t.discount || 0), promo: o.promo || '',
     transfer:o.transfer, invoice:o.invoice, tickets:o.tickets, upUnit: cents(up.unit || 0),
     company:o.company, vatId:o.vat_id, street:o.street, zip:o.zip, city:o.city, country:o.country,
     date: o.created ? new Date(o.created*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '' };
@@ -458,9 +462,10 @@ document.querySelector('[data-tickets]').innerHTML = tk;
 var pl0 = document.querySelector('[data-print-l]'); if(pl0) pl0.lastChild.textContent = TL.length > 1 ? 'Alle '+TL.length+' Tickets als PDF' : 'Ticket als PDF';
 
 var lines = '<div><span>'+PK.name+'-Ticket · '+(D.qty===1?'Einzelticket':D.qty+' Personen')+'</span><span>'+eur(tnet)+'</span></div>'
+  + (D.disc ? '<div class="up"><span>Rabattcode '+esc(D.promo)+'</span><span>−'+eur(D.disc)+'</span></div>' : '')
   + (hotel ? '<div><span>Hotel Deutscher Kaiser · '+rooms+' DZ</span><span>'+eur(hnet)+'</span></div>' : '')
   + '<div><span>MwSt. 19 %</span><span>'+eur(vat)+'</span></div>' + (hotel ? '<div><span>MwSt. 7 %</span><span>'+eur(vatH)+'</span></div>' : '')
-  + (D.upQty ? '<div class="up"><span>+ '+D.upQty+' Zusatz-Ticket'+(D.upQty>1?'s':'')+' (−25 %) inkl. MwSt.</span><span>'+eur(D.upTotal)+'</span></div>' : '')
+  + (D.upQty ? '<div class="up"><span>+ '+D.upQty+' Zusatz-Ticket'+(D.upQty>1?'s':'')+' (−25 %) inkl. MwSt.'+(D.upPending?' · Zahlung offen':'')+'</span><span>'+eur(D.upTotal)+'</span></div>' : '')
   + '<div class="tot"><span>'+(D.paid?'Bezahlt':'Offen')+'</span><b>'+eur(Math.round((total + (D.upTotal||0))*100)/100)+'</b></div>';
 document.querySelector('[data-lines]').innerHTML = lines;
 if(D.invoice && D.invoice.url){ var iv = document.querySelector('[data-invoice]'); iv.href = D.invoice.url; iv.hidden = false; }
@@ -474,10 +479,12 @@ if(!D.paid){
 /* Proforma-Rechnung */
 var upNet = D.upQty ? Math.round(D.upUnit*D.upQty*100)/100 : 0, upVat = Math.round(upNet*0.19*100)/100;
 var grand = Math.round((total + (D.upQty ? upNet + upVat : 0))*100)/100;
-var tr = D.transfer ? { iban:D.transfer.iban, bic:D.transfer.bic, holder:D.transfer.holder, reference:D.transfer.reference, amount: cents(D.transfer.amount) }
-  : (!D.paid ? { holder:'SpätiMat GmbH', iban:'DE00 0000 0000 0000 0000 00', bic:'', reference:order, amount:grand } : null);
+var tr = D.transfer ? { iban:D.transfer.iban, bic:D.transfer.bic, holder:D.transfer.holder, reference:D.transfer.reference, amount: cents(D.transfer.amount), url:D.transfer.url,
+    parts:(D.transfer.parts||[]).map(function(p){ return {label:p.label, amount:cents(p.amount)}; }) }
+  : (!D.paid ? { holder:'SpätiMat GmbH', iban:'DE00 0000 0000 0000 0000 00', bic:'', reference:order, amount:grand,
+      parts: D.upQty ? [{label:'Bestellung', amount:total}, {label:'Zusatztickets', amount:Math.round((upNet+upVat)*100)/100}] : null } : null);
 var PF = { order:order, date:D.date, first:first, last:last, email:email, company:D.company, vatId:D.vatId, street:D.street, zip:D.zip, city:D.city, country:D.country,
-  type:type, tname:PK.name, qty:D.qty, hotel:hotel, rooms:rooms, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH, upQty:D.upQty||0, upNet:upNet, upVat:upVat,
+  type:type, tname:PK.name, qty:D.qty, hotel:hotel, rooms:rooms, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH, upQty:D.upQty||0, upNet:upNet, upVat:upVat, disc:D.disc||0, promo:D.promo||'',
   paid:D.paid, payMethod:pay, transfer:tr, tickets:TL };
 document.querySelector('[data-pf-nr]').textContent = 'PF-' + order;
 document.querySelector('[data-pf-sum]').textContent = eur(grand);
@@ -489,7 +496,8 @@ if(!D.paid && tr){
   var bk = document.querySelector('[data-pf-bank]'), rows = [['Empfänger', tr.holder], ['IBAN', tr.iban, 1], ['BIC', tr.bic], ['Verwendungszweck', tr.reference, 1]];
   var fmt = function(k, v){ return k === 'IBAN' ? String(v).replace(/\s/g,'').replace(/(.{4})/g,'$1 ').trim() : v; };
   bk.innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){ return '<div class="r"><span><small>'+r[0]+'</small><b>'+esc(fmt(r[0], r[1]))+'</b></span>' + (r[2] ? '<button type="button" data-copy-v="'+esc(r[1])+'">Kopieren</button>' : '') + '</div>'; }).join('')
-    + '<div class="r"><span><small>Betrag</small><b>'+eur(tr.amount)+'</b></span></div>';
+    + '<div class="r"><span><small>Betrag</small><b>'+eur(tr.amount)+'</b>'+(tr.parts && tr.parts.length > 1 ? '<em class="pts">'+tr.parts.map(function(p){ return esc(p.label)+' '+eur(p.amount); }).join(' + ')+' · bitte in <u>einer</u> Überweisung</em>' : '')+'</span></div>'
+    + (!tr.iban && tr.url ? '<div class="r"><span><small>Bankdaten</small><b><a href="'+esc(tr.url)+'" target="_blank" rel="noopener">Zahlungsdetails öffnen →</a></b></span></div>' : '');
   bk.hidden = false;
   bk.querySelectorAll('[data-copy-v]').forEach(function(btn){ btn.addEventListener('click', function(){ var v = btn.getAttribute('data-copy-v').replace(/\s/g,'');
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ btn.textContent = 'Kopiert ✓'; setTimeout(function(){ btn.textContent = 'Kopieren'; }, 1600); }, function(){ prompt('Kopieren:', v); }); }); });
