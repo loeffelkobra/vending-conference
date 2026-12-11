@@ -244,13 +244,19 @@ a{color:inherit;text-decoration:none}
 .x-tile{position:relative;overflow:hidden;border-radius:24px;isolation:isolate;background:#1a1716;border:1px solid rgba(255,255,255,.1)}
 .x-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .x-tile:hover img{transform:scale(1.05)}
-.x-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,10,0) 35%,rgba(8,7,10,.92) 100%)}
-.x-tile .in{position:absolute;left:22px;right:22px;bottom:20px}
+.x-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,10,0) 55%,rgba(8,7,10,.88) 100%)}
+.x-tile.w2::after,.x-tile.h2::after{background:linear-gradient(180deg,rgba(8,7,10,0) 40%,rgba(8,7,10,.9) 100%)}
+.x-tile .in{position:absolute;left:18px;right:18px;bottom:16px}
+.x-tile:not(.w2):not(.h2) p{display:none}
+.x-tile:not(.w2):not(.h2) h3{font-size:18px;margin-top:7px}
+.x-tile:not(.w2):not(.h2) .k{font-size:10px;padding:3px 8px}
+.x-2l span{display:block}
 .x-tile .k{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,98,0,.85);color:#fff}
 .x-tile h3{margin-top:10px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:22px;line-height:1.05;letter-spacing:-.02em}
 .x-tile p{margin-top:6px;font-size:14px;color:rgba(255,255,255,.78);max-width:420px}
 .x-tile.w2{grid-column:span 2}.x-tile.h2{grid-row:span 2}
 .x-tile.h2 h3{font-size:30px}
+.x-tile.vipt img{object-position:50% 58%}
 .x-tile.vipt .k{background:linear-gradient(135deg,#F0D08A,#D8A94B);color:#1E1503}
 
 /* Tagesablauf */
@@ -412,6 +418,9 @@ a{color:inherit;text-decoration:none}
   .x-mv-bar{left:16px;right:16px;bottom:8px}
   .x-bento{grid-template-columns:1fr;grid-auto-rows:220px}
   .x-tile.w2{grid-column:span 1}
+  .x-2l{font-size:clamp(20px,6.4vw,30px);font-stretch:108%}
+  .x-tile p{display:none}
+  .x-tile.h2 h3,.x-tile h3{font-size:20px}
   .x-day{grid-template-columns:1fr 1fr}
   .x-stories{gap:10px}.x-ring span{width:52px;height:52px}
   .x-ph{width:200px}
@@ -679,12 +688,12 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
 <!-- ===== PROGRAMM ===== -->
 <section class="x-sec" id="programm">
   <div class="x-wrap">
-    <div class="x-head">
+    <div class="x-head c">
       <div class="x-eb">Was dich erwartet</div>
-      <h2 class="x-h2">Ein Tag, an dem sich <span class="o">alles um Vending dreht</span></h2>
+      <h2 class="x-h2 x-2l"><span>Ein Tag, an dem sich</span><span class="o">alles um Vending dreht</span></h2>
       <p class="x-lead">Vormittags <b>Bühne</b>, nachmittags <b>Messe und Gespräche</b>, um 16 Uhr das <b>große Gewinnspiel</b> und abends das <b>VIP-Dinner</b>.</p>
     </div>
-    <div class="x-bento"><article class="x-tile w2 h2"><img src="/img/galerie/vs26-117.webp" alt="" loading="lazy"><div class="in"><span class="k">Bühne</span><h3>Keynotes & echte Zahlen</h3><p>Betreiber zeigen, was bei ihnen funktioniert: Standorte, Umsätze, Fehler und Abkürzungen. Ungeschönt und aus der Praxis.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-282.webp" alt="" loading="lazy"><div class="in"><span class="k">Automatenmesse</span><h3>Geräte zum Anfassen</h3><p>Hersteller und Händler mit ihren neuesten Automaten.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-075.webp" alt="" loading="lazy"><div class="in"><span class="k">Show</span><h3>Premieren & Opening</h3><p>Neue Geräte und Konzepte erstmals live auf der Bühne.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-299.webp" alt="" loading="lazy"><div class="in"><span class="k">Networking</span><h3>Die ganze Branche</h3><p>Einsteiger, Betreiber, Hersteller. Alle in einer Halle.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-428.webp" alt="" loading="lazy"><div class="in"><span class="k">Catering</span><h3>Vom Grill, frisch</h3><p>Frühstück und Lunch sind im Ticket enthalten.</p></div></article><article class="x-tile w2 vipt"><img src="/img/galerie/vs26-457.webp" alt="" loading="lazy"><div class="in"><span class="k">Nur mit VIP</span><h3>Das VIP-Dinner</h3><p>Am Abend in kleiner Runde: Steak, Gespräche mit Speakern und Ausstellern, Open End.</p></div></article><article class="x-tile w2"><img src="/img/galerie/vs26-280.webp" alt="" loading="lazy"><div class="in"><span class="k">Gewinnspiel · 16:00 Uhr</span><h3>Zwei Automaten werden verlost</h3><p>Mit jedem Ticket bist du automatisch im Lostopf.</p></div></article></div>
+    <div class="x-bento"><article class="x-tile w2 h2"><img src="/img/galerie/vs26-117.webp" alt="" loading="lazy"><div class="in"><span class="k">Bühne</span><h3>Keynotes & echte Zahlen</h3><p>Betreiber zeigen, was bei ihnen funktioniert: Standorte, Umsätze, Fehler und Abkürzungen. Ungeschönt und aus der Praxis.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-282.webp" alt="" loading="lazy"><div class="in"><span class="k">Automatenmesse</span><h3>Geräte zum Anfassen</h3><p>Hersteller und Händler mit ihren neuesten Automaten.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-075.webp" alt="" loading="lazy"><div class="in"><span class="k">Show</span><h3>Premieren & Opening</h3><p>Neue Geräte und Konzepte erstmals live auf der Bühne.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-299.webp" alt="" loading="lazy"><div class="in"><span class="k">Networking</span><h3>Die ganze Branche</h3><p>Einsteiger, Betreiber, Hersteller. Alle in einer Halle.</p></div></article><article class="x-tile "><img src="/img/galerie/vs26-417.webp" alt="" loading="lazy"><div class="in"><span class="k">Catering</span><h3>Frühstück & Lunch</h3><p>Im Ticket enthalten.</p></div></article><article class="x-tile w2 vipt"><img src="/img/galerie/vs26-428.webp" alt="" loading="lazy"><div class="in"><span class="k">Nur mit VIP</span><h3>Das VIP-Dinner</h3><p>Steaks direkt vom Grill, Gespräche mit Speakern und Ausstellern, Open End.</p></div></article><article class="x-tile w2"><img src="/img/galerie/vs26-280.webp" alt="" loading="lazy"><div class="in"><span class="k">Gewinnspiel · 16:00 Uhr</span><h3>Zwei Automaten werden verlost</h3><p>Mit jedem Ticket bist du automatisch im Lostopf.</p></div></article></div>
     <div class="x-day" aria-label="Tagesablauf">
       <div><b>Morgens</b><span>Einlass &amp; Frühstück</span></div>
       <div><b>Vormittag</b><span>Keynotes auf der Bühne</span></div>
