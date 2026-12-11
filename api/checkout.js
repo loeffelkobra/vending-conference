@@ -1,0 +1,133 @@
+/*
+ * POST /api/checkout
+ * Nimmt die Daten aus dem Checkout-Formular, berechnet den Preis serverseitig
+ * und erstellt eine Stripe-Checkout-Session. Antwort: { url } -> Weiterleitung zu Stripe.
+ */
+const crypto = require('crypto');
+const { stripe, configured, jsonBody, send, siteUrl } = require('./_lib/stripe');
+const P = require('./_lib/pricing');
+
+const COUNTRY = { Deutschland: 'DE', 'Österreich': 'AT', Schweiz: 'CH', DE: 'DE', AT: 'AT', CH: 'CH' };
+const PAY_LABEL = { card: 'Kreditkarte', apple: 'Apple Pay', google: 'Google Pay', paypal: 'PayPal', klarna: 'Klarna', transfer: 'Überweisung' };
+
+const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max || 100);
+
+function paymentSetup(pay) {
+  switch (pay) {
+    case 'paypal':
+      return { payment_method_types: ['paypal'] };
+    case 'klarna':
+      return { payment_method_types: ['klarna'] };
+    case 'transfer':
+      return {
+        payment_method_types: ['customer_balance'],
+        payment_method_options: {
+          customer_balance: { funding_type: 'bank_transfer', bank_transfer: { type: 'eu_bank_transfer', eu_bank_transfer: { country: 'DE' } } },
+        },
+      };
+    default:
+      /* Karte inkl. Apple Pay / Google Pay. Zahlungsmittel wird für den 1-Klick-Nachkauf gespeichert. */
+      return { payment_method_types: ['card'], setup_future_usage: 'off_session' };
+  }
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
+  if (!configured()) return send(res, 503, { error: 'not_configured' });
+
+  const b = await jsonBody(req);
+  const first = clean(b.first, 60), last = clean(b.last, 60), email = clean(b.email, 120).toLowerCase();
+  if (!first || !last || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 400, { error: 'invalid_customer', message: 'Bitte Vorname, Nachname und eine gültige E-Mail angeben.' });
+
+  const q = P.quote({ type: b.type, qty: b.qty, hotel: b.hotel, rooms: b.rooms });
+  const pay = PAY_LABEL[b.pay] ? b.pay : 'card';
+  const company = clean(b.company, 100), vatId = clean(b.vat_id, 30), phone = clean(b.phone, 30);
+  const country = COUNTRY[clean(b.country, 30)];
+  const order = 'VS27-' + crypto.randomInt(100000, 1000000);
+  const site = siteUrl(req);
+
+  const attendees = (Array.isArray(b.attendees) ? b.attendees : []).slice(0, P.MAX_QTY - 1);
+  const meta = {
+    order, event: 'vs27', kind: 'tickets',
+    type: q.type, qty: String(q.qty), hotel: q.hotel ? '1' : '0', rooms: String(q.rooms),
+    first, last, email, pay,
+  };
+  if (company) meta.company = company;
+  if (vatId) meta.vat_id = vatId;
+  if (phone) meta.phone = phone;
+  if (b.ref) meta.ref = clean(b.ref, 40);
+  attendees.forEach((a, i) => {
+    const nm = clean(a && a.name, 80), ml = clean(a && a.mail, 120);
+    if (nm || ml) meta['att_' + (i + 2)] = (nm + (ml ? ' <' + ml + '>' : '')).slice(0, 500);
+  });
+
+  try {
+    const [tax19, tax7] = await Promise.all([P.taxRate(P.VAT_TICKET), q.hotel ? P.taxRate(P.VAT_HOTEL) : null]);
+
+    const address = { line1: clean(b.street, 120), postal_code: clean(b.zip, 12), city: clean(b.city, 60) };
+    if (country) address.country = country;
+    const customer = await stripe('POST', '/customers', {
+      name: company || first + ' ' + last,
+      email,
+      phone: phone || undefined,
+      address: address.line1 ? address : undefined,
+      preferred_locales: ['de'],
+      metadata: { order, contact: first + ' ' + last, company, vat_id: vatId },
+    }, { idempotencyKey: 'cus_' + order });
+
+    const lines = [{
+      quantity: q.qty,
+      tax_rates: [tax19],
+      price_data: {
+        currency: 'eur',
+        unit_amount: q.unit,
+        product_data: {
+          name: P.EVENT.name + ' · ' + q.ticketName + '-Ticket',
+          description: q.label + ' (' + q.tier + ') · ' + P.EVENT.date + ' · ' + P.EVENT.place,
+        },
+      },
+    }];
+    if (q.hotel) lines.push({
+      quantity: q.rooms,
+      tax_rates: [tax7],
+      price_data: { currency: 'eur', unit_amount: P.HOTEL.room, product_data: { name: P.HOTEL.name, description: P.HOTEL.desc } },
+    });
+
+    const fields = [{ name: 'Bestellnummer', value: order }];
+    if (company) fields.push({ name: 'Ansprechpartner', value: first + ' ' + last });
+    if (vatId) fields.push({ name: 'USt-IdNr.', value: vatId });
+
+    const setup = paymentSetup(pay);
+    const session = await stripe('POST', '/checkout/sessions', {
+      mode: 'payment',
+      locale: 'de',
+      customer: customer.id,
+      client_reference_id: order,
+      line_items: lines,
+      payment_method_types: setup.payment_method_types,
+      payment_method_options: setup.payment_method_options,
+      payment_intent_data: {
+        description: P.EVENT.name + ' · Bestellung ' + order,
+        setup_future_usage: setup.setup_future_usage,
+        metadata: meta,
+      },
+      invoice_creation: {
+        enabled: true,
+        invoice_data: {
+          description: P.EVENT.name + ' · ' + P.EVENT.date + ' · ' + P.EVENT.place,
+          custom_fields: fields,
+          metadata: { order },
+          footer: 'Vielen Dank für deine Bestellung. Deine Tickets erhältst du separat per E-Mail.',
+        },
+      },
+      metadata: meta,
+      success_url: site + '/entwurf-upsell?session_id={CHECKOUT_SESSION_ID}',
+      cancel_url: site + '/entwurf-checkout?t=' + q.type + '&abgebrochen=1',
+    }, { idempotencyKey: 'cs_' + order });
+
+    return send(res, 200, { url: session.url, id: session.id, order });
+  } catch (e) {
+    console.error('[checkout]', e.status, e.code, e.message);
+    return send(res, 502, { error: 'stripe_error', message: 'Die Zahlung konnte gerade nicht gestartet werden. Bitte versuche es gleich noch einmal.' });
+  }
+};

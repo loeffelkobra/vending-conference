@@ -100,6 +100,20 @@ h1 span{display:block}
 .lines div{display:flex;justify-content:space-between;gap:12px}
 .lines .tot{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-weight:700;font-size:16px}
 .lines .tot b{font-size:20px}
+.inv{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--orange-dk);text-decoration:none}
+.tag.open{background:#FFF4D6;color:#8A5A00}
+.pill.open i{background:#FFB020;box-shadow:0 0 0 4px rgba(255,176,32,.22)}
+.bank{margin:18px 18px 4px;padding:16px 18px;border-radius:16px;background:#FFF8EC;border:1px solid #F5DDB0}
+.bank h3{font-size:15.5px;font-weight:700}
+.bank p{margin-top:4px;font-size:13.5px;color:var(--ink2)}
+.bank dl{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.bank dt{color:var(--muted)}
+.bank dd{font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.lines .up{color:var(--green)}
+.unpaid .qr{filter:blur(5px);opacity:.6}
+.unpaid .tk-r small::after{content:' nach Zahlung'}
+body.ld .main{opacity:0}
+.main{transition:opacity .35s}
 .mail{margin-top:16px;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--orange-soft);font-size:13px;color:#5A2A00}
 .mail svg{flex:none;width:18px;height:18px;color:var(--orange-dk);margin-top:1px}
 
@@ -211,8 +225,8 @@ h1 span{display:block}
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="top"><img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit"><a class="b" href="/entwurf-summit-2027">Zur Event-Seite</a></div>
   <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-  <span class="pill"><i></i>Zahlung erfolgreich · Bestellung bestätigt</span>
-  <h1><span class="sv">Du bist dabei,</span><span class="am" data-name>Max!</span></h1>
+  <span class="pill" data-pill><i></i>Zahlung erfolgreich · Bestellung bestätigt</span>
+  <h1><span class="sv">Du bist dabei,</span><span class="am" data-name>&nbsp;</span></h1>
   <p class="lead" data-lead></p>
   <div class="chips"><span>📅 Samstag, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span></div>
   <div class="cd" data-cd aria-label="Countdown bis zum Event"><div><b data-d>–</b><span>Tage</span></div><div><b data-h>–</b><span>Std</span></div><div><b data-m>–</b><span>Min</span></div></div>
@@ -222,7 +236,7 @@ h1 span{display:block}
   <div class="grid">
     <div>
       <section class="card">
-        <div class="sec-h"><div><h2>Deine Tickets</h2><small data-tk-sub></small></div><span class="tag">✓ Gültig</span></div>
+        <div class="sec-h"><div><h2>Deine Tickets</h2><small data-tk-sub></small></div><span class="tag" data-tk-tag>✓ Gültig</span></div>
         <div class="tks" data-tickets></div>
         <div class="tk-act">
           <a class="btn2 dark" href="#" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Tickets als PDF</a>
@@ -245,7 +259,7 @@ h1 span{display:block}
 
     <aside>
       <section class="card">
-        <div class="sec-h"><h2>Deine Bestellung</h2><span class="tag">Bezahlt</span></div>
+        <div class="sec-h"><h2>Deine Bestellung</h2><span class="tag" data-paid-tag>Bezahlt</span></div>
         <div class="ord">
           <dl>
             <dt>Bestellnummer</dt><dd data-order></dd>
@@ -253,7 +267,7 @@ h1 span{display:block}
             <dt>E-Mail</dt><dd data-email style="word-break:break-all"></dd>
             <dt>Zahlung</dt><dd data-pay></dd>
           </dl>
-          <div class="lines" data-lines></div>
+          <div class="lines" data-lines></div><a class="inv" href="#" data-invoice target="_blank" rel="noopener" hidden>Rechnung ansehen →</a>
           <div class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg><span>Tickets und Rechnung sind per E-Mail unterwegs. Nichts angekommen? Bitte kurz im Spam-Ordner nachsehen.</span></div>
         </div>
       </section>
@@ -295,17 +309,40 @@ var q = new URLSearchParams(location.search);
 var g = function(k, d){ var v = q.get(k); return v === null || v === '' ? d : v; };
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var eur = function(n){ return Number(n).toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
-var first = g('name','Max'), last = g('last','Mustermann'), email = g('email','max@beispiel.de');
-var type = g('type','basic') === 'vip' ? 'vip' : 'basic', qty = Math.max(1, Math.min(20, parseInt(g('qty','2'),10) || 1));
-var hotel = g('hotel','1') === '1', rooms = Math.max(1, parseInt(g('rooms', String(Math.ceil(qty/2))),10) || 1);
-var order = g('order','VS27-10482'), pay = g('pay','Kreditkarte');
-var att = []; for(var i=2;i<=qty;i++) att.push(g('att'+i,''));
-var PK = {basic:{name:'Basic',packs:[[1,89],[2,149],[4,249]]}, vip:{name:'VIP',packs:[[1,499],[2,849],[4,1399]]}}[type];
-var per = (qty>=4?PK.packs[2][1]/4:qty>=2?PK.packs[1][1]/2:PK.packs[0][1]);
-var tnet = Math.round(per*qty*100)/100, hnet = hotel ? rooms*160 : 0;
-var vat = Math.round(tnet*0.19*100)/100, vatH = Math.round(hnet*0.07*100)/100, total = Math.round((tnet+vat+hnet+vatH)*100)/100;
-var label = qty===1?'Einzelticket':qty===2?'Duo':qty===4?'Team':qty+' Personen';
+var cents = function(n){ return Math.round(n)/100; };
+var sid = q.get('session_id');
 
+/* Demo ohne Stripe: Daten aus der URL */
+function fromParams(){
+  var first = g('name','Max'), last = g('last','Mustermann'), email = g('email','max@beispiel.de');
+  var type = g('type','basic') === 'vip' ? 'vip' : 'basic', qty = Math.max(1, Math.min(20, parseInt(g('qty','2'),10) || 1));
+  var hotel = g('hotel','1') === '1', rooms = Math.max(1, parseInt(g('rooms', String(Math.ceil(qty/2))),10) || 1);
+  var att = []; for(var i=2;i<=qty;i++) att.push(g('att'+i,''));
+  var PK = {basic:{name:'Basic',packs:[[1,89],[2,149],[4,249]]}, vip:{name:'VIP',packs:[[1,499],[2,849],[4,1399]]}}[type];
+  var per = (qty>=4?PK.packs[2][1]/4:qty>=2?PK.packs[1][1]/2:PK.packs[0][1]);
+  var tnet = Math.round(per*qty*100)/100, hnet = hotel ? rooms*160 : 0;
+  var vat = Math.round(tnet*0.19*100)/100, vatH = Math.round(hnet*0.07*100)/100;
+  return { first:first, last:last, email:email, type:type, qty:qty, hotel:hotel, rooms:rooms, att:att, tname:PK.name,
+    order:g('order','VS27-10482'), pay:g('pay','Kreditkarte'), paid:true, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH,
+    total: Math.round((tnet+vat+hnet+vatH)*100)/100, upQty: parseInt(g('upq','0'),10) || 0, upTotal: parseFloat(g('upt','0')) || 0 };
+}
+/* Echte Bestellung aus /api/order */
+function fromApi(o){
+  var t = o.totals || {}, up = o.upsell || {};
+  return { first:o.first, last:o.last, email:o.email, type:o.type, qty:o.qty, hotel:o.hotel, rooms:o.rooms,
+    att:(o.attendees||[]).map(function(a){ return a.name || ''; }), tname:o.ticketName, order:o.order, pay:o.payment, paid:o.paid,
+    tnet:cents(t.ticketNet), hnet:cents(t.hotelNet), vat:cents(t.vatTicket), vatH:cents(t.vatHotel), total:cents(t.total),
+    upQty: up.status === 'paid' ? up.qty : 0, upTotal: up.status === 'paid' ? cents(up.total) : 0,
+    transfer:o.transfer, invoice:o.invoice };
+}
+
+function render(D){
+document.body.classList.remove('ld');
+var first = D.first, last = D.last, email = D.email, type = D.type, hotel = D.hotel, rooms = D.rooms, order = D.order, pay = D.pay;
+var qty = D.qty + (D.upQty || 0), att = D.att.slice(); while(att.length < qty - 1) att.push('');
+var PK = {name: D.tname}, tnet = D.tnet, hnet = D.hnet, vat = D.vat, vatH = D.vatH, total = D.total;
+var label = D.qty===1?'Einzelticket':D.qty===2?'Duo':D.qty===4?'Team':D.qty+' Personen';
+if(D.upQty) label = qty + ' Personen';
 document.querySelector('[data-name]').textContent = first + '!';
 document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + (qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist') + ' gesichert und gerade per E-Mail an <b>'+esc(email)+'</b> unterwegs.';
 document.querySelector('[data-order]').textContent = order;
@@ -332,11 +369,28 @@ for(var k=1;k<=qty;k++){
 }
 document.querySelector('[data-tickets]').innerHTML = tk;
 
-var lines = '<div><span>'+PK.name+'-Ticket · '+label+'</span><span>'+eur(tnet)+'</span></div>'
+var lines = '<div><span>'+PK.name+'-Ticket · '+(D.qty===1?'Einzelticket':D.qty+' Personen')+'</span><span>'+eur(tnet)+'</span></div>'
   + (hotel ? '<div><span>Hotel Deutscher Kaiser · '+rooms+' DZ</span><span>'+eur(hnet)+'</span></div>' : '')
   + '<div><span>MwSt. 19 %</span><span>'+eur(vat)+'</span></div>' + (hotel ? '<div><span>MwSt. 7 %</span><span>'+eur(vatH)+'</span></div>' : '')
-  + '<div class="tot"><span>Bezahlt</span><b>'+eur(total)+'</b></div>';
+  + (D.upQty ? '<div class="up"><span>+ '+D.upQty+' Zusatz-Ticket'+(D.upQty>1?'s':'')+' (−25 %) inkl. MwSt.</span><span>'+eur(D.upTotal)+'</span></div>' : '')
+  + '<div class="tot"><span>'+(D.paid?'Bezahlt':'Offen')+'</span><b>'+eur(Math.round((total + (D.upTotal||0))*100)/100)+'</b></div>';
 document.querySelector('[data-lines]').innerHTML = lines;
+if(D.invoice && D.invoice.url){ var iv = document.querySelector('[data-invoice]'); iv.href = D.invoice.url; iv.hidden = false; }
+if(!D.paid){
+  var pl = document.querySelector('[data-pill]'); pl.classList.add('open'); pl.lastChild.textContent = 'Bestellung eingegangen · Zahlung offen';
+  var pt = document.querySelector('[data-paid-tag]'); pt.textContent = 'Zahlung offen'; pt.classList.add('open');
+  var tt = document.querySelector('[data-tk-tag]'); tt.textContent = 'Nach Zahlung'; tt.classList.add('open');
+  document.querySelector('[data-tickets]').classList.add('unpaid');
+  document.querySelectorAll('[data-print]').forEach(function(x){ x.style.display = 'none'; });
+  var ml = document.querySelector('.mail span'); if(ml) ml.textContent = 'Sobald deine Zahlung eingegangen ist, schicken wir dir Tickets mit QR-Code und die Rechnung per E-Mail.';
+  document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + (qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist') + ' reserviert. Sobald deine Überweisung da ist, schicken wir alles an <b>'+esc(email)+'</b>.';
+  var tr = D.transfer;
+  if(tr){ var bx = document.createElement('div'); bx.className = 'bank';
+    bx.innerHTML = '<h3>Bitte überweise jetzt '+eur(cents(tr.amount))+'</h3><p>Wichtig: Gib den Verwendungszweck genau so an, dann wird deine Zahlung automatisch zugeordnet.</p><dl>'
+      + (tr.holder?'<dt>Empfänger</dt><dd>'+esc(tr.holder)+'</dd>':'') + '<dt>IBAN</dt><dd>'+esc(tr.iban||'')+'</dd>' + (tr.bic?'<dt>BIC</dt><dd>'+esc(tr.bic)+'</dd>':'')
+      + '<dt>Verwendungszweck</dt><dd>'+esc(tr.reference||'')+'</dd><dt>Betrag</dt><dd>'+eur(cents(tr.amount))+'</dd></dl>';
+    var tsec = document.querySelector('[data-tickets]').parentNode; tsec.insertBefore(bx, document.querySelector('[data-tickets]')); }
+}
 
 var I = {
   cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/>',
@@ -375,6 +429,21 @@ var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpaetiMat//Vending Summit/
   'DTSTART;TZID=Europe/Berlin:20270612T083000','DTEND;TZID=Europe/Berlin:20270612T183000','SUMMARY:Vending Summit 2027','LOCATION:Dorfstraße 80/81\\, 19348 Düpow','DESCRIPTION:Dein Ticket hast du per E-Mail bekommen.','END:VEVENT','END:VCALENDAR'].join('\r\n');
 document.querySelectorAll('[data-ics]').forEach(function(a){ a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'vending-summit-2027.ics'; });
 document.querySelectorAll('[data-noop]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); alert('Entwurf: Funktion folgt mit dem Ticketsystem.'); }); });
+
+}
+
+if(sid){
+  document.body.classList.add('ld');
+  var api = '/api/order?session_id=' + encodeURIComponent(sid) + (q.get('up') ? '&up=' + encodeURIComponent(q.get('up')) : '');
+  fetch(api, {cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(o){ render(fromApi(o)); })
+    .catch(function(e){ /* Bestellung nicht ladbar: neutrale Bestätigung statt Demo-Daten */
+      document.body.classList.remove('ld');
+      document.querySelector('[data-name]').textContent = '';
+      document.querySelector('h1 .sv').textContent = 'Du bist dabei!';
+      document.querySelector('[data-lead]').textContent = 'Danke für deine Bestellung. Tickets und Rechnung kommen in wenigen Minuten per E-Mail.';
+      document.querySelectorAll('.main > .grid, .main > .ref').forEach(function(el){ el.style.display = 'none'; });
+    });
+} else render(fromParams());
 
 /* Countdown */
 var target = new Date('2027-06-12T08:30:00+02:00').getTime(), pad = function(n){ return (n<10?'0':'')+n; };
