@@ -683,7 +683,7 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
       <p class="x-lead">Feuer auf der Bühne, eine volle Halle und die ganze Automatenbranche an einem Ort. Das Aftermovie vom Vending Summit 2026 zeigt, was dich 2027 erwartet.</p>
     </div>
     <div class="x-movie" id="movie" role="button" tabindex="0" aria-label="Aftermovie 2026 abspielen" data-video="/video/aftermovie-2026.mp4">
-      <img src="/img/aftermovie-2026.webp" alt="Volle Halle beim Vending Summit 2026" loading="lazy">
+      <img src="/img/galerie/vs26-110.webp" alt="Feuer auf der Bühne beim Vending Summit 2026" loading="lazy">
       <span class="x-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
       <div class="x-mv-meta"><div><b>Vending Summit 2026</b><span>Aftermovie · 28. November 2026 · Düpow</span></div><span class="x-mv-tag">▶ 1 Minute</span></div>
     </div>
@@ -1072,7 +1072,7 @@ var mv=document.getElementById('movie');
 function playMovie(){
   var v=mv.getAttribute('data-video');
   if(!v){ mv.classList.add('msg'); setTimeout(function(){ mv.classList.remove('msg'); },2200); return; }
-  mv.innerHTML = /\.mp4($|\?)/.test(v) ? '<video src="'+v+'" poster="/img/aftermovie-2026.webp" controls autoplay playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'
+  mv.innerHTML = /\.mp4($|\?)/.test(v) ? '<video src="'+v+'" poster="/img/galerie/vs26-110.webp" controls autoplay playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'
     : '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?autoplay=1&rel=0" title="Aftermovie" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
 }
 if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playMovie(); } }); }
