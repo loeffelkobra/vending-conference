@@ -279,7 +279,7 @@ a{color:inherit;text-decoration:none}
 .x-ring small{font-size:11.5px;color:var(--muted)}
 .x-phones{--pw:232px;--pg:22px;margin-top:34px;display:flex;gap:var(--pg);overflow-x:auto;padding:30px 0 40px;scrollbar-width:none;cursor:grab;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
-/* Große Bildschirme: Handys etwas schmaler, damit alle 9 nebeneinander passen */
+/* Große Bildschirme: Handys etwas schmaler */
 @media(min-width:1900px){.x-phones{--pw:clamp(190px,calc((100vw - 120px - 8 * 18px) / 9),232px);--pg:18px}
   .x-who{white-space:nowrap;font-size:12px}.x-who small{display:none}.x-q p{font-size:12.5px}.x-q span{font-size:9.5px}}
 .x-phones.fit{justify-content:center;overflow:visible;cursor:default;-webkit-mask-image:none;mask-image:none}
@@ -309,6 +309,31 @@ a{color:inherit;text-decoration:none}
 .x-q{position:absolute;left:12px;right:12px;bottom:14px;z-index:2}
 .x-q p{font-size:13.5px;line-height:1.35;font-weight:600}
 .x-q span{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.x-ph{cursor:pointer}.x-ph:focus-visible{outline:3px solid #FF8A3D;outline-offset:4px}
+.x-ring{-webkit-tap-highlight-color:transparent}.x-ring:hover span{transform:scale(1.06)}.x-ring span{transition:transform .25s}
+/* Video-Player für die Stimmen (öffnet sich beim Tippen auf ein Handy oder einen Ring) */
+.x-vm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,10,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .25s}
+.x-vm[hidden]{display:none}.x-vm.on{opacity:1}
+.x-vm-box{position:relative;display:flex;flex-direction:column;gap:14px;width:min(560px,calc((100vh - 170px) * .8),100%)}
+.x-vm-vid{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
+.x-vm-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.x-vm-bar{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:3px;z-index:2;pointer-events:none}
+.x-vm-bar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.x-vm-bar i.done{background:#fff}.x-vm-bar i b{display:block;height:100%;width:0;background:#fff}
+.x-vm-cap{display:flex;align-items:flex-start;gap:12px;color:#fff}
+.x-vm-cap img{width:44px;height:44px;border-radius:50%;border:2px solid #FF8A3D;object-fit:cover;flex:none}
+.x-vm-cap b{display:block;font-size:16px}.x-vm-cap b small{font-weight:600;font-size:12px;opacity:.65;margin-left:6px;letter-spacing:.04em;text-transform:uppercase}
+.x-vm-cap p{margin-top:3px;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.82)}
+.x-vm-x,.x-vm-nav{position:absolute;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s}
+.x-vm-x:hover,.x-vm-nav:hover{background:rgba(255,255,255,.24)}
+.x-vm-x{top:-6px;right:-58px;width:44px;height:44px}
+.x-vm-nav{top:calc(50% - 60px);width:48px;height:48px}.x-vm-nav.prev{left:-70px}.x-vm-nav.next{right:-70px}
+.x-vm-x svg,.x-vm-nav svg{width:20px;height:20px}
+@media(max-width:760px){.x-vm{padding:12px;align-items:center}.x-vm-box{width:min(100%,calc((100vh - 150px) * .8))}
+  .x-vm-x{top:auto;bottom:calc(100% + 10px);right:0}.x-vm-nav{top:auto;bottom:-2px;width:40px;height:40px}.x-vm-nav.prev{left:auto;right:48px}.x-vm-nav.next{right:0}
+  .x-vm-cap{padding-right:96px}}
 
 /* Gewinnspiel */
 .x-win{position:relative;overflow:hidden;margin-top:44px;border-radius:32px;display:grid;grid-template-columns:1.05fr .95fr;isolation:isolate;
@@ -757,46 +782,64 @@ src="https://www.facebook.com/tr?id=1544241537270144&ev=PageView&noscript=1"
       <h2 class="x-h2">250+ begeisterte Teilnehmer: <span class="o">das sagen sie</span></h2>
       <p class="x-lead">Betreiber, Einsteiger und Hersteller erzählen, wie sie den Vending Summit 2026 erlebt haben. Tippe auf ein Gesicht und schau dir das Video an.</p>
     </div>
-    <div class="x-stories"><button class="x-ring" type="button" data-go="ph0"><span><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"></span><small>Stimme 01</small></button><button class="x-ring" type="button" data-go="ph1"><span><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"></span><small>Stimme 02</small></button><button class="x-ring" type="button" data-go="ph2"><span><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"></span><small>Stimme 03</small></button><button class="x-ring" type="button" data-go="ph3"><span><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"></span><small>Stimme 04</small></button><button class="x-ring" type="button" data-go="ph4"><span><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"></span><small>Stimme 05</small></button><button class="x-ring" type="button" data-go="ph5"><span><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"></span><small>Stimme 06</small></button><button class="x-ring" type="button" data-go="ph6"><span><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"></span><small>Stimme 07</small></button><button class="x-ring" type="button" data-go="ph7"><span><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"></span><small>Stimme 08</small></button><button class="x-ring" type="button" data-go="ph8"><span><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"></span><small>Stimme 09</small></button></div>
+    <div class="x-stories"><button class="x-ring" type="button" data-i="0" aria-label="Video von Kai abspielen"><span><img src="/img/stimmen/face-05.webp" alt="" loading="lazy"></span><small>Kai</small></button><button class="x-ring" type="button" data-i="1" aria-label="Video von Leon abspielen"><span><img src="/img/stimmen/face-06.webp" alt="" loading="lazy"></span><small>Leon</small></button><button class="x-ring" type="button" data-i="2" aria-label="Video von Neu dabei abspielen"><span><img src="/img/stimmen/face-03.webp" alt="" loading="lazy"></span><small>Neu dabei</small></button><button class="x-ring" type="button" data-i="3" aria-label="Video von Unternehmer abspielen"><span><img src="/img/stimmen/face-04.webp" alt="" loading="lazy"></span><small>Unternehmer</small></button><button class="x-ring" type="button" data-i="4" aria-label="Video von Bastian abspielen"><span><img src="/img/stimmen/face-11.webp" alt="" loading="lazy"></span><small>Bastian</small></button><button class="x-ring" type="button" data-i="5" aria-label="Video von Einsteiger abspielen"><span><img src="/img/stimmen/face-09.webp" alt="" loading="lazy"></span><small>Einsteiger</small></button><button class="x-ring" type="button" data-i="6" aria-label="Video von Betreiber abspielen"><span><img src="/img/stimmen/face-01.webp" alt="" loading="lazy"></span><small>Betreiber</small></button><button class="x-ring" type="button" data-i="7" aria-label="Video von Oranienburg abspielen"><span><img src="/img/stimmen/face-02.webp" alt="" loading="lazy"></span><small>Oranienburg</small></button><button class="x-ring" type="button" data-i="8" aria-label="Video von Simon abspielen"><span><img src="/img/stimmen/face-10.webp" alt="" loading="lazy"></span><small>Simon</small></button><button class="x-ring" type="button" data-i="9" aria-label="Video von Neue Branche abspielen"><span><img src="/img/stimmen/face-08.webp" alt="" loading="lazy"></span><small>Neue Branche</small></button><button class="x-ring" type="button" data-i="10" aria-label="Video von Netzwerk abspielen"><span><img src="/img/stimmen/face-07.webp" alt="" loading="lazy"></span><small>Netzwerk</small></button></div>
   </div>
-  <div class="x-phones" id="phones"><div class="x-ph o" id="ph0" data-ph="0"><div class="x-scr"><img src="/img/galerie/vs26-251.webp" alt="" loading="lazy"><span class="x-notch"></span>
+  <div class="x-phones" id="phones"><div class="x-ph o" id="ph0" data-i="0" data-v="/video/stimmen/stimme-05.mp4" data-poster="/img/stimmen/stimme-05.webp" data-who="Kai" data-tag="25 Jahre · 12 Automaten" data-q="In relativ kurzer Zeit hast du deinen Invest wieder drin und bist total flexibel." role="button" tabindex="0" aria-label="Video von Kai abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-05.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-251.webp" alt="">Stimme 01<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-05.webp" alt="">Kai<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph1" data-ph="1"><div class="x-scr"><img src="/img/galerie/vs26-358.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„In relativ kurzer Zeit hast du deinen Invest wieder drin und bist total flexibel.“</p><span>25 Jahre · 12 Automaten</span></div></div></div><div class="x-ph e" id="ph1" data-i="1" data-v="/video/stimmen/stimme-06.mp4" data-poster="/img/stimmen/stimme-06.webp" data-who="Leon" data-tag="8 Automaten" data-q="Ich war von Tag 1 an direkt gefesselt." role="button" tabindex="0" aria-label="Video von Leon abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-06.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-358.webp" alt="">Stimme 02<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-06.webp" alt="">Leon<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph2" data-ph="2"><div class="x-scr"><img src="/img/galerie/vs26-281.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Ich war von Tag 1 an direkt gefesselt.“</p><span>8 Automaten</span></div></div></div><div class="x-ph o" id="ph2" data-i="2" data-v="/video/stimmen/stimme-03.mp4" data-poster="/img/stimmen/stimme-03.webp" data-who="Neu dabei" data-tag="Investor-Duo" data-q="Dass das hier so ballert, ist schon etwas Besonderes." role="button" tabindex="0" aria-label="Video von Neu dabei abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-03.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-281.webp" alt="">Stimme 03<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-03.webp" alt="">Neu dabei<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph3" data-ph="3"><div class="x-scr"><img src="/img/galerie/vs26-373.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Dass das hier so ballert, ist schon etwas Besonderes.“</p><span>Investor-Duo</span></div></div></div><div class="x-ph e" id="ph3" data-i="3" data-v="/video/stimmen/stimme-04.mp4" data-poster="/img/stimmen/stimme-04.webp" data-who="Unternehmer" data-tag="Heute unterschrieben" data-q="Du kannst relativ schnell skalieren, mit wenig Personal." role="button" tabindex="0" aria-label="Video von Unternehmer abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-04.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-373.webp" alt="">Stimme 04<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-04.webp" alt="">Unternehmer<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph4" data-ph="4"><div class="x-scr"><img src="/img/galerie/vs26-274.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Du kannst relativ schnell skalieren, mit wenig Personal.“</p><span>Heute unterschrieben</span></div></div></div><div class="x-ph o" id="ph4" data-i="4" data-v="/video/stimmen/stimme-11.mp4" data-poster="/img/stimmen/stimme-11.webp" data-who="Bastian" data-tag="19 Automaten" data-q="Die Standort-KI mit den Infos zu Wettbewerbern finde ich richtig cool." role="button" tabindex="0" aria-label="Video von Bastian abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-11.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-274.webp" alt="">Stimme 05<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-11.webp" alt="">Bastian<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph5" data-ph="5"><div class="x-scr"><img src="/img/galerie/vs26-294.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Die Standort-KI mit den Infos zu Wettbewerbern finde ich richtig cool.“</p><span>19 Automaten</span></div></div></div><div class="x-ph e" id="ph5" data-i="5" data-v="/video/stimmen/stimme-09.mp4" data-poster="/img/stimmen/stimme-09.webp" data-who="Einsteiger" data-tag="Gerade gestartet" data-q="Ich hätte nicht gedacht, dass alles so professionell und mit so viel Mehrwert ist." role="button" tabindex="0" aria-label="Video von Einsteiger abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-09.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-294.webp" alt="">Stimme 06<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-09.webp" alt="">Einsteiger<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph6" data-ph="6"><div class="x-scr"><img src="/img/galerie/vs26-254.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Ich hätte nicht gedacht, dass alles so professionell und mit so viel Mehrwert ist.“</p><span>Gerade gestartet</span></div></div></div><div class="x-ph o" id="ph6" data-i="6" data-v="/video/stimmen/stimme-01.mp4" data-poster="/img/stimmen/stimme-01.webp" data-who="Betreiber" data-tag="Schon länger dabei" data-q="Ich konnte viel Neues mitnehmen, obwohl wir schon länger im Geschäft sind." role="button" tabindex="0" aria-label="Video von Betreiber abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-01.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-254.webp" alt="">Stimme 07<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-01.webp" alt="">Betreiber<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph e" id="ph7" data-ph="7"><div class="x-scr"><img src="/img/galerie/vs26-052.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Ich konnte viel Neues mitnehmen, obwohl wir schon länger im Geschäft sind.“</p><span>Schon länger dabei</span></div></div></div><div class="x-ph e" id="ph7" data-i="7" data-v="/video/stimmen/stimme-02.mp4" data-poster="/img/stimmen/stimme-02.webp" data-who="Oranienburg" data-tag="Seit 3 Jahren dabei" data-q="Ich war der Erste in Oranienburg, der einen Automaten aufgestellt hat." role="button" tabindex="0" aria-label="Video von Oranienburg abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-02.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-052.webp" alt="">Stimme 08<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-02.webp" alt="">Oranienburg<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div><div class="x-ph o" id="ph8" data-ph="8"><div class="x-scr"><img src="/img/galerie/vs26-265.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-q"><p>„Ich war der Erste in Oranienburg, der einen Automaten aufgestellt hat.“</p><span>Seit 3 Jahren dabei</span></div></div></div><div class="x-ph o" id="ph8" data-i="8" data-v="/video/stimmen/stimme-10.mp4" data-poster="/img/stimmen/stimme-10.webp" data-who="Simon" data-tag="2 Automaten" data-q="Aufstehen und machen ist die Devise." role="button" tabindex="0" aria-label="Video von Simon abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-10.webp" alt="" loading="lazy"><span class="x-notch"></span>
 <div class="x-prog"><i></i><i></i><i></i></div>
-<div class="x-who"><img src="/img/galerie/vs26-265.webp" alt="">Stimme 09<small>· VS 2026</small></div>
+<div class="x-who"><img src="/img/stimmen/face-10.webp" alt="">Simon<small>· VS 2026</small></div>
 <span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
-<div class="x-q"><p>„Hier steht das Zitat aus dem Video-Testimonial.“</p><span>Name &amp; Firma folgen</span></div></div></div></div>
+<div class="x-q"><p>„Aufstehen und machen ist die Devise.“</p><span>2 Automaten</span></div></div></div><div class="x-ph e" id="ph9" data-i="9" data-v="/video/stimmen/stimme-08.mp4" data-poster="/img/stimmen/stimme-08.webp" data-who="Neue Branche" data-tag="Quereinsteiger" data-q="Die Herangehensweise bei der Standortsuche ist einfach echt smart." role="button" tabindex="0" aria-label="Video von Neue Branche abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-08.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/stimmen/face-08.webp" alt="">Neue Branche<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Die Herangehensweise bei der Standortsuche ist einfach echt smart.“</p><span>Quereinsteiger</span></div></div></div><div class="x-ph o" id="ph10" data-i="10" data-v="/video/stimmen/stimme-07.mp4" data-poster="/img/stimmen/stimme-07.webp" data-who="Netzwerk" data-tag="Aus den Calls bekannt" data-q="Dass alle das Gleiche durchgemacht haben, gibt Mut, weiterzumachen." role="button" tabindex="0" aria-label="Video von Netzwerk abspielen"><div class="x-scr"><img src="/img/stimmen/stimme-07.webp" alt="" loading="lazy"><span class="x-notch"></span>
+<div class="x-prog"><i></i><i></i><i></i></div>
+<div class="x-who"><img src="/img/stimmen/face-07.webp" alt="">Netzwerk<small>· VS 2026</small></div>
+<span class="x-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+<div class="x-q"><p>„Dass alle das Gleiche durchgemacht haben, gibt Mut, weiterzumachen.“</p><span>Aus den Calls bekannt</span></div></div></div></div>
 </section>
+<!-- Video-Player für die Stimmen -->
+<div class="x-vm" id="vm" hidden role="dialog" aria-modal="true" aria-label="Video-Stimme">
+  <div class="x-vm-box">
+    <button class="x-vm-x" type="button" data-vm-x aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="x-vm-vid"><div class="x-vm-bar" data-vm-bar></div><video data-vm-v playsinline controls preload="auto"></video></div>
+    <div class="x-vm-cap"><img data-vm-face alt=""><div><b data-vm-who></b><p data-vm-q></p></div></div>
+    <button class="x-vm-nav prev" type="button" data-vm-prev aria-label="Vorheriges Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="x-vm-nav next" type="button" data-vm-next aria-label="Nächstes Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
 
 <!-- ===== GEWINNSPIEL v2 ===== -->
 <section class="x-sec" id="gewinnspiel" style="padding-top:40px">
@@ -1096,7 +1139,7 @@ if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',fu
     if(setW-g <= box.clientWidth-48){ box.classList.add('fit'); return; }
     box.classList.add('loop');
     [0,1].forEach(function(pass){
-      orig.forEach(function(el){ var c=el.cloneNode(true); c.removeAttribute('id'); c.classList.add('clone'); c.setAttribute('aria-hidden','true');
+      orig.forEach(function(el){ var c=el.cloneNode(true); c.removeAttribute('id'); c.classList.add('clone'); c.setAttribute('aria-hidden','true'); c.setAttribute('tabindex','-1');
         if(pass===0) box.insertBefore(c, orig[0]); else box.appendChild(c); });
     });
     box.scrollLeft = setW;
@@ -1112,19 +1155,43 @@ if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',fu
   ['pointerdown','touchstart','wheel'].forEach(function(ev){ box.addEventListener(ev, function(){ pause(); }, {passive:true}); });
   box.addEventListener('mouseenter', function(){ pause(1e9); }); box.addEventListener('mouseleave', function(){ pause(800); });
   /* Mit der Maus ziehen */
-  var down=false, sx=0, sl=0;
-  box.addEventListener('mousedown', function(e){ if(!box.classList.contains('loop')) return; down=true; sx=e.clientX; sl=box.scrollLeft; box.classList.add('drag'); e.preventDefault(); });
-  addEventListener('mousemove', function(e){ if(down){ box.scrollLeft = sl-(e.clientX-sx); } });
+  var down=false, sx=0, sl=0, moved=false;
+  box.addEventListener('mousedown', function(e){ moved=false; if(!box.classList.contains('loop')) return; down=true; sx=e.clientX; sl=box.scrollLeft; box.classList.add('drag'); e.preventDefault(); });
+  addEventListener('mousemove', function(e){ if(down){ if(Math.abs(e.clientX-sx)>6) moved=true; box.scrollLeft = sl-(e.clientX-sx); } });
   addEventListener('mouseup', function(){ if(down){ down=false; box.classList.remove('drag'); } });
   var rt; addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(build,200); });
   if(document.readyState==='complete') build(); else addEventListener('load', build);
-  /* Story-Ringe: zum passenden Handy springen bzw. es hervorheben */
-  document.querySelectorAll('.x-ring').forEach(function(b){ b.addEventListener('click',function(){
-    var t=document.getElementById(b.getAttribute('data-go')); if(!t) return;
-    if(box.classList.contains('loop')){ pause(6000); box.scrollTo({left:t.offsetLeft-(box.clientWidth-t.offsetWidth)/2, behavior:'smooth'}); }
-    else box.scrollIntoView({behavior:'smooth',block:'center'});
-    t.classList.add('hi'); setTimeout(function(){ t.classList.remove('hi'); },1600);
-  }); });
+  /* Video-Player: Tippen auf ein Handy oder einen Ring spielt das Video mit Ton ab.
+     Pause, Ton, Vorspulen und Vollbild über die normale Video-Steuerung; danach automatisch das nächste. */
+  var vm=document.getElementById('vm'), vv=vm.querySelector('[data-vm-v]'), bar=vm.querySelector('[data-vm-bar]');
+  var items=orig.map(function(el){ return { v:el.getAttribute('data-v'), poster:el.getAttribute('data-poster'), who:el.getAttribute('data-who'), tag:el.getAttribute('data-tag'), q:el.getAttribute('data-q'), face:el.querySelector('.x-who img').getAttribute('src') }; });
+  var cur=-1, lastFocus=null, raf2=0;
+  bar.innerHTML=items.map(function(){ return '<i><b></b></i>'; }).join('');
+  function show(i){
+    cur=(i+items.length)%items.length; var it=items[cur];
+    vv.src=it.v; vv.poster=it.poster;
+    vm.querySelector('[data-vm-face]').src=it.face;
+    vm.querySelector('[data-vm-who]').innerHTML=esc(it.who)+'<small>'+esc(it.tag)+'</small>';
+    vm.querySelector('[data-vm-q]').textContent='„'+it.q+'“';
+    [].forEach.call(bar.children,function(b,k){ b.className=k<cur?'done':''; b.firstChild.style.width='0'; });
+    var p=vv.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  function tick(){ var b=bar.children[cur]; if(b&&vv.duration) b.firstChild.style.width=(vv.currentTime/vv.duration*100)+'%'; raf2=requestAnimationFrame(tick); }
+  function open(i){ lastFocus=document.activeElement; pause(1e9); vm.hidden=false; document.documentElement.style.overflow='hidden';
+    requestAnimationFrame(function(){ vm.classList.add('on'); }); show(i); cancelAnimationFrame(raf2); raf2=requestAnimationFrame(tick); vm.querySelector('[data-vm-x]').focus({preventScroll:true}); }
+  function close(){ vv.pause(); vv.removeAttribute('src'); vv.load(); cancelAnimationFrame(raf2); vm.classList.remove('on'); document.documentElement.style.overflow='';
+    setTimeout(function(){ vm.hidden=true; },250); pause(1500); if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  vv.addEventListener('ended', function(){ if(cur<items.length-1) show(cur+1); });
+  vm.querySelector('[data-vm-x]').addEventListener('click', close);
+  vm.querySelector('[data-vm-prev]').addEventListener('click', function(){ show(cur-1); });
+  vm.querySelector('[data-vm-next]').addEventListener('click', function(){ show(cur+1); });
+  vm.addEventListener('click', function(e){ if(e.target===vm) close(); });
+  addEventListener('keydown', function(e){ if(vm.hidden) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowRight') show(cur+1); else if(e.key==='ArrowLeft') show(cur-1); });
+  box.addEventListener('click', function(e){ var ph=e.target.closest('.x-ph'); if(!ph||moved) return; open(+ph.getAttribute('data-i')); });
+  box.addEventListener('keydown', function(e){ var ph=e.target.closest('.x-ph'); if(ph&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); open(+ph.getAttribute('data-i')); } });
+  document.querySelectorAll('.x-ring').forEach(function(b){ b.addEventListener('click',function(){ open(+b.getAttribute('data-i')); }); });
 })();
 })();
 
