@@ -196,3 +196,15 @@ Im Admin (`/admin`) unten auf **Systemcheck → Prüfen** klicken. Dort steht, g
 In jeder Bestellung (Zeile aufklappen) gibt es **Ticket-Mail erneut senden**, z. B. für Käufe, die vor dem Einrichten des Webhooks passiert sind (`resend: true` im Payload).
 
 HTTP-Status in Stripe (Entwickler → Webhooks → Endpunkt → Ereignis): 401/403 = Vercel-Schutz (Bypass-Parameter fehlt), 400 = falsches `whsec_`, 404 = falsche URL, 500 = Fehler beim Verarbeiten (Vercel-Logs: Zeilen mit `[webhook]` / `[fulfill]`).
+
+## Käufer aus Ablefy importieren
+
+Admin → **Käufer importieren**: CSV-Export aus Ablefy hineinziehen (Semikolon oder Komma, UTF-8 oder Excel/Windows).
+
+- Spalten werden automatisch zugeordnet (Bestell-ID, Vorname, Nachname, E-Mail, Telefon, Firma, Produkt, Anzahl, Betrag, Datum, Status, Teilnehmer-Name/-E-Mail) und lassen sich per Auswahlfeld ändern. Pflicht ist nur die E-Mail (plus ein Name).
+- Mehrere Zeilen mit derselben Bestell-ID werden zu einer Bestellung zusammengefasst (z. B. eine Zeile pro Teilnehmer).
+- Ticketart: „VIP“ im Produktnamen → VIP, sonst Basic. Anzahl und Art sind in der Vorschau pro Bestellung änderbar.
+- Status „storniert/erstattet/fehlgeschlagen“ wird übersprungen, „offen/ausstehend“ wird als Zahlung offen angelegt.
+- Jede Bestellung bekommt eine eigene Bestellnummer (`VS27-…`) und die üblichen fälschungssicheren Ticket-Codes. In Supabase stehen `source = 'ablefy'` und `external_id` (Ablefy-ID). Ein zweiter Import derselben Datei legt nichts doppelt an.
+- Importiert wird in den oben gewählten Modus (Live oder Test).
+- Optional gehen Ticket-Mails über Zapier raus (`kind: "tickets"`, `imported: true`, ohne `thanks_url`/`wallet_url`). Pro Bestellung gibt es außerdem **Tickets als PDF** und **Ticket-Mail senden**; nach dem Import gibt es alle Codes als CSV.

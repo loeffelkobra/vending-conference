@@ -10,6 +10,8 @@
  *   GET  ?view=health                               Systemcheck: Variablen, Stripe-Webhook, Zustellung an Zapier
  *   POST { action: "zapier_test" }                  Testdaten an FULFILLMENT_WEBHOOK_URL senden
  *   POST { action: "resend", order_no }             Ticket-Payload einer Bestellung erneut an Zapier senden
+ *   POST { action: "import_check", rows }           Import-Vorschau (Ablefy-CSV, im Browser gelesen)
+ *   POST { action: "import", rows, live, send }      Käufer importieren, Tickets mit QR-Code anlegen, optional Mails über Zapier
  */
 const crypto = require('crypto');
 const { stripe, configured, send, jsonBody, isLive, siteUrl } = require('./_lib/stripe');
@@ -22,6 +24,7 @@ const REF = require('./_lib/referral');
 const { walletConfigured } = require('./_lib/wallet');
 const { deliver } = require('./_lib/fulfill');
 const { sendTickets } = require('./_lib/delivery');
+const IMP = require('./_lib/import');
 
 const WEBHOOK_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'invoice.paid'];
 
@@ -123,7 +126,7 @@ async function dashboard(mode) {
       order_no: o.order_no, created_at: o.created_at, name: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
       type: o.ticket_type, tickets: (byOrder[o.order_no] || []).length, hotel_rooms: o.hotel_rooms, pay_method: o.pay_method,
       paid: isPaid(o), paid_manually: o.paid_manually, total: gross(o),
-      promo: o.promo_code || '', upsell_qty: o.upsell_qty || 0, upsell_open: o.upsell_status === 'pending',
+      source: o.source || '', promo: o.promo_code || '', upsell_qty: o.upsell_qty || 0, upsell_open: o.upsell_status === 'pending',
       attendees: (byOrder[o.order_no] || []).sort((a, b) => a.code < b.code ? -1 : 1).map((t, i, arr) => ({ code: t.code, name: t.name || guestName(t.idx || i + 1, { first: o.first_name, company: o.company, count: arr.length }), named: !!t.name, checked_in: !!t.checked_in_at })),
     })),
   };
@@ -245,12 +248,33 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true, status: r.status });
       }
       if (b.action === 'resend' && /^VS27-\d{6}$/.test(b.order_no || '')) {
-        const row = (await sb('GET', 'vs27_orders?select=session_id&order_no=eq.' + b.order_no))[0];
-        if (!row || !row.session_id) return send(res, 404, { error: 'not_found', message: 'Bestellung nicht gefunden.' });
+        const row = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + b.order_no))[0];
+        if (!row || (!row.session_id && !row.source)) return send(res, 404, { error: 'not_found', message: 'Bestellung nicht gefunden.' });
         if (!process.env.FULFILLMENT_WEBHOOK_URL) return send(res, 400, { error: 'not_configured', message: 'FULFILLMENT_WEBHOOK_URL ist in dieser Vercel-Umgebung nicht gesetzt.' });
+        if (!row.session_id) {
+          const tk = await sb('GET', 'vs27_tickets?select=*&order_no=eq.' + b.order_no);
+          const pl = Object.assign(IMP.importPayload(row, tk), { resend: true });
+          const r = await deliver(pl).catch((x) => ({ error: x.message }));
+          if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Senden fehlgeschlagen: ' + r.error.replace('fulfillment_webhook ', 'Zapier HTTP ') });
+          return send(res, 200, { ok: true, sent: true, email: row.email });
+        }
         const r = await sendTickets(row.session_id, siteUrl(req), { force: true, resend: true }).catch((x) => ({ error: x.message }));
         if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Senden fehlgeschlagen: ' + r.error.replace('fulfillment_webhook ', 'Zapier HTTP ') });
         return send(res, 200, { ok: true, sent: r.sent, email: r.email });
+      }
+      if (b.action === 'import_check') return send(res, 200, await IMP.check(b.rows));
+      if (b.action === 'import') {
+        const r = await IMP.run(b.rows, b.live === true);
+        let mails = { sent: 0, failed: 0, skipped: !b.send };
+        if (b.send && r.imported.length) {
+          if (!process.env.FULFILLMENT_WEBHOOK_URL) mails = { sent: 0, failed: 0, skipped: true, reason: 'FULFILLMENT_WEBHOOK_URL ist nicht gesetzt' };
+          else for (const o of r.imported) {
+            const row = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + o.order_no))[0];
+            const tk = await sb('GET', 'vs27_tickets?select=*&order_no=eq.' + o.order_no);
+            await deliver(IMP.importPayload(row, tk)).then(() => mails.sent++, (x) => { mails.failed++; console.error('[import] zapier', o.order_no, x.message); });
+          }
+        }
+        return send(res, 200, { ok: true, live: b.live === true, imported: r.imported, rows: r.rows.map((x) => ({ i: x.i, status: x.status, order_no: x.order_no || '', errors: x.errors, warning: x.warning || '' })), mails });
       }
       if (b.action === 'mark_paid' && /^VS27-\d{6}$/.test(b.order_no || '')) {
         const patch = { paid_manually: !!b.paid, updated_at: new Date().toISOString() };
@@ -271,6 +295,7 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     console.error('[admin]', e.status || '', e.message);
     if (promoCall && e.status && e.status < 500) return send(res, 400, { error: 'stripe_error', message: e.message });
+    if (/^import/.test(b.action || '') && e.status === 400) return send(res, 400, { error: 'bad_request', message: e.message });
     /* Nur für eingeloggte Admins: Grund anzeigen (keine Schlüssel im Text) */
     return send(res, 502, { error: promoCall ? 'stripe_error' : 'db_error', status: e.status || null, message: String(e.message || '').slice(0, 240), env: process.env.VERCEL_ENV || '' });
   }

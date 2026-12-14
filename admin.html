@@ -189,6 +189,29 @@ th.num{text-align:right}
 .sm{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
 .sm.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 tr.det td{background:#FBFBFC;padding:10px 18px 16px}
+.imp-drop{margin-top:14px;border:2px dashed var(--line2);border-radius:14px;padding:22px 16px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s}
+.imp-drop b{color:var(--ink)}
+.imp-drop.on{border-color:var(--orange);background:var(--orange-soft)}
+.imp-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.imp-map label small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.imp-map .in{width:100%;height:38px;font-size:13.5px}
+.imp-map label.req small:after{content:' *';color:var(--orange)}
+.imp-opt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:13.5px}
+.imp-opt label{display:inline-flex;align-items:center;gap:8px}
+.imp-sum{margin-top:14px;font-size:13.5px;font-weight:600}
+.imp-sum span{display:inline-block;margin-right:12px}
+.imp-tw{margin-top:10px;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.imp-tw table{min-width:760px}
+.imp-tw thead th{position:sticky;top:0;background:#fff;z-index:1}
+.imp-tw td input,.imp-tw td select{height:30px;border:1px solid var(--line2);border-radius:7px;padding:0 6px;font-size:13px;background:#fff}
+.imp-tw td input{width:56px}
+.imp-tw tr.x td{color:var(--muted)}
+.imp-st{font-size:12px;font-weight:700;white-space:nowrap}
+.imp-st.new{color:var(--green)}.imp-st.exists{color:var(--muted)}.imp-st.error,.imp-st.dup{color:var(--red)}.imp-st.skip{color:var(--amber)}
+.imp-w{display:block;font-size:11.5px;color:var(--amber);font-weight:600}
+.imp-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.imp-act .msg{font-size:13.5px}
+.src{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#EEF0FF;color:#3B3FB6;font-size:11px;font-weight:700;vertical-align:1px}
 .hc{display:grid;gap:10px;margin-top:14px}
 .hc-i{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13.5px;line-height:1.45}
 .hc-i b{display:block}
@@ -364,6 +387,36 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
     </table></div>
     <div class="empty" data-rempty hidden>Noch keine Käufe über Empfehlungscodes.</div>
   </section>
+  <section class="card promos" data-imp>
+    <div class="oh">
+      <div><h2>Käufer importieren <span class="tag">Ablefy · CSV</span></h2><p>Export aus Ablefy hier hineinziehen. Jede Bestellung bekommt eine Bestellnummer und fälschungssichere QR-Tickets, wie bei Käufen über die Seite. Doppelte Importe werden erkannt.</p></div>
+      <div class="sp"></div>
+      <button class="btn ghost" type="button" data-imp-tpl>Vorlage (CSV)</button>
+    </div>
+    <input type="file" accept=".csv,text/csv,.txt" data-imp-file hidden>
+    <div class="imp-drop" data-imp-drop tabindex="0" role="button"><b>CSV-Datei auswählen</b> oder hierher ziehen<br><small>Trennzeichen ; oder , · UTF-8 oder Excel (Windows)</small></div>
+    <div data-imp-body hidden>
+      <div class="imp-sum" style="margin-top:16px" data-imp-file-name></div>
+      <div class="imp-map" data-imp-map></div>
+      <div class="imp-opt">
+        <label>Ticketart, wenn nicht erkennbar: <select class="in" data-imp-deftype style="flex:none;width:auto;height:34px"><option value="basic">Basic</option><option value="vip">VIP</option></select></label>
+        <label><input type="checkbox" data-imp-mail> Ticket-Mails über Zapier senden</label>
+        <span style="color:var(--muted)">Landet in: <b data-imp-target></b> (oben umschaltbar)</span>
+      </div>
+      <div class="imp-sum" data-imp-sum></div>
+      <div class="imp-tw"><table class="pt">
+        <thead><tr><th class="num">Zeile</th><th>Käufer</th><th>E-Mail</th><th class="num">Tickets</th><th>Art</th><th class="num">Betrag</th><th>Datum</th><th>Status</th></tr></thead>
+        <tbody data-imp-rows></tbody>
+      </table></div>
+      <div class="imp-act">
+        <button class="btn or" type="button" data-imp-go disabled>Importieren</button>
+        <button class="btn ghost" type="button" data-imp-reset>Andere Datei</button>
+        <button class="btn ghost" type="button" data-imp-codes hidden>Ticket-Codes als CSV</button>
+        <span class="msg" data-imp-msg></span>
+      </div>
+    </div>
+  </section>
+
   <section class="card promos" data-health>
     <div class="oh">
       <div><h2>Systemcheck <span class="tag">Webhook &amp; Zapier</span></h2><p>Prüft, ob Stripe Bestellungen an diese Seite meldet und ob die Ticket-Mails an Zapier rausgehen. Zeigt keine Schlüssel an.</p></div>
@@ -498,12 +551,12 @@ function rows(){
       : o.paid_manually ? '<button class="sm" type="button" data-unpay="'+o.order_no+'">Markierung aufheben</button>' : '';
     var h = '<tr class="o" data-o="'+o.order_no+'"><td class="c-date">'+d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' · '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'</td>'
       + '<td class="mono c-no">'+esc(o.order_no)+'</td>'
-      + '<td class="nm c-buyer"><b>'+esc(o.company || o.name)+'</b><span>'+esc(o.company ? o.name + ' · ' + o.email : o.email)+(o.promo ? ' · Code '+esc(o.promo) : '')+'</span></td>'
+      + '<td class="nm c-buyer"><b>'+esc(o.company || o.name)+(o.source ? '<span class="src">'+(o.source==='ablefy'?'Ablefy':esc(o.source))+'</span>' : '')+'</b><span>'+esc(o.company ? o.name + ' · ' + o.email : o.email)+(o.promo ? ' · Code '+esc(o.promo) : '')+'</span></td>'
       + '<td class="c-type"><span class="chip '+(o.type==='vip'?'vip':'basic')+'">'+(o.type==='vip'?'VIP':'Basic')+'</span></td>'
       + '<td class="num c-qty">'+o.tickets+' Pers.'+(o.hotel_rooms ? ' <span title="Hotelzimmer" style="color:var(--muted)">· '+o.hotel_rooms+' DZ</span>' : '')+'</td>'
       + '<td class="c-pay">'+esc(o.pay_method || '')+'</td>'
       + '<td class="num c-amt">'+eur(o.total)+'</td><td class="c-st">'+status(o.paid)+'</td><td class="c-act num">'+act+'</td></tr>';
-    if(open[o.order_no]) h += '<tr class="det"><td colspan="9"><div class="att">'+(o.attendees||[]).map(function(a, i){ return '<div><span><b>'+(i+1)+'.</b> '+(a.name ? esc(a.name) : '<span style="color:var(--muted)">Name offen</span>')+'</span><code>'+esc(a.code)+'</code></div>'; }).join('')+'<div class="att-act"><button class="sm" type="button" data-resend="'+esc(o.order_no)+'">Ticket-Mail erneut senden</button><span>Schickt die Bestellung noch einmal an Zapier.</span></div></div></td></tr>';
+    if(open[o.order_no]) h += '<tr class="det"><td colspan="9"><div class="att">'+(o.attendees||[]).map(function(a, i){ return '<div><span><b>'+(i+1)+'.</b> '+(a.name ? esc(a.name) : '<span style="color:var(--muted)">Name offen</span>')+'</span><code>'+esc(a.code)+'</code></div>'; }).join('')+'<div class="att-act"><button class="sm" type="button" data-pdf="'+esc(o.order_no)+'">Tickets als PDF</button><button class="sm" type="button" data-resend="'+esc(o.order_no)+'">Ticket-Mail '+(o.source ? 'senden' : 'erneut senden')+'</button><span>Mail geht über Zapier an den Käufer.</span></div></div></td></tr>';
     return h;
   }).join('');
 }
@@ -518,17 +571,231 @@ function markPaid(no, paid){
 $('[data-login-form]').addEventListener('submit', function(e){ e.preventDefault(); pw = e.target.pw.value; try{ sessionStorage.setItem(KEY, pw); if(e.target.keep.checked) localStorage.setItem(KEY, pw); else localStorage.removeItem(KEY); }catch(_){} $('[data-login-err]').textContent = ''; load(); });
 $('[data-logout]').addEventListener('click', function(){ pw = ''; try{ sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); }catch(_){} demo = false; show(false); });
 $('[data-reload]').addEventListener('click', load);
-$$('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-mode'); $$('[data-mode]').forEach(function(x){ x.classList.toggle('on', x === b); }); load(); }); });
+$$('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-mode'); $$('[data-mode]').forEach(function(x){ x.classList.toggle('on', x === b); }); if(IMP.groups && IMP.groups.length) impRender(); load(); }); });
 $$('[data-f]').forEach(function(b){ b.addEventListener('click', function(){ filter = b.getAttribute('data-f'); $$('[data-f]').forEach(function(x){ x.classList.toggle('on', x === b); }); rows(); }); });
 $('[data-search]').addEventListener('input', rows);
 $('[data-rows]').addEventListener('click', function(e){
   var p = e.target.closest('[data-pay]'), u = e.target.closest('[data-unpay]');
   if(p){ e.stopPropagation(); return markPaid(p.getAttribute('data-pay'), true); }
   if(u){ e.stopPropagation(); return markPaid(u.getAttribute('data-unpay'), false); }
+  var pf = e.target.closest('[data-pdf]');
+  if(pf){ e.stopPropagation(); return ticketPdf(pf.getAttribute('data-pdf')); }
   var rs = e.target.closest('[data-resend]');
   if(rs){ e.stopPropagation(); return resend(rs); }
   var tr = e.target.closest('tr.o'); if(tr){ var no = tr.getAttribute('data-o'); open[no] = !open[no]; rows(); }
 });
+/* ---------- Tickets einer Bestellung als PDF (gleiches Layout wie auf der Danke-Seite) ---------- */
+var libs = null;
+function loadLibs(){
+  if(libs) return libs;
+  var add = function(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); };
+  return libs = add('/js/qrcode.js').then(function(){ return add('/js/vs-pdf.js'); });
+}
+function ticketPdf(no){
+  var o = (data.orders || []).filter(function(x){ return x.order_no === no; })[0]; if(!o) return;
+  loadLibs().then(function(){
+    var tk = (o.attendees || []).map(function(a, i){ return { idx:i+1, name:a.name, code:a.code }; });
+    VSPDF.download('Tickets-Vending-Summit-2027-'+no+'.pdf', VSPDF.tickets({ order:no, type:o.type, tname:o.type==='vip'?'VIP':'Basic', tickets:tk }));
+  }).catch(function(){ alert('PDF konnte nicht erstellt werden.'); });
+}
+
+/* ---------- Import (Ablefy-CSV) ---------- */
+var IMP = { head:[], rows:[], groups:[], map:{}, result:null, name:'' };
+var IMP_FIELDS = [
+  ['ext','Bestell-ID / Rechnungsnr.',['bestell-id','bestellid','bestellnummer','bestell-nr','order id','order_id','orderid','auftragsnummer','rechnungsnummer','rechnungs-nr','rechnungsnr','invoice number','transaktions-id','transaction id','zahlungs-id','payment id','id']],
+  ['first','Vorname',['vorname','first name','firstname','first_name','kaeufer vorname','kunde vorname']],
+  ['last','Nachname',['nachname','last name','lastname','last_name','familienname','kaeufer nachname','kunde nachname']],
+  ['name','Name (komplett)',['name','kaeufer','kunde','full name','vollstaendiger name','kundenname','kaeufer name']],
+  ['email','E-Mail',['e-mail','email','e-mail-adresse','emailadresse','mail','kaeufer e-mail','kunde e-mail','e-mail kaeufer']],
+  ['phone','Telefon',['telefon','telefonnummer','phone','handy','mobil','mobilnummer','handynummer']],
+  ['company','Firma',['firma','firmenname','unternehmen','company','organisation']],
+  ['product','Produkt / Ticketart',['produkt','produktname','product','ticketart','ticket','ticket-art','artikel','angebot','tarif']],
+  ['qty','Anzahl Tickets',['anzahl','menge','quantity','qty','stueck','anzahl tickets','ticketanzahl','tickets']],
+  ['total','Betrag (brutto)',['betrag','bruttobetrag','summe','brutto','amount','total','gesamt','gesamtbetrag','preis','umsatz']],
+  ['date','Datum',['datum','date','bestelldatum','kaufdatum','zahlungsdatum','erstellt','erstellt am','created','created at']],
+  ['status','Zahlungsstatus',['status','zahlungsstatus','payment status','bezahlstatus']],
+  ['att_name','Teilnehmer-Name',['teilnehmer','teilnehmer name','teilnehmername','teilnehmer-name','attendee','attendee name','ticketinhaber','ticket inhaber','gast','gastname']],
+  ['att_email','Teilnehmer-E-Mail',['teilnehmer e-mail','teilnehmer email','teilnehmer-e-mail','attendee email','ticketinhaber e-mail','gast e-mail']]
+];
+var norm = function(h){ return String(h||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[_\s]+/g,' ').replace(/\s*-\s*/g,'-').trim(); };
+
+function parseCSV(text){
+  text = text.replace(/^﻿/, '');
+  var first = text.split(/\r?\n/)[0] || '', cnt = function(c){ return first.split(c).length; };
+  var sep = cnt(';') >= cnt(',') && cnt(';') >= cnt('\t') ? ';' : cnt('\t') > cnt(',') ? '\t' : ',';
+  var rows = [], row = [], cell = '', q = false;
+  for(var i = 0; i < text.length; i++){
+    var c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; } else cell += c; }
+    else if(c === '"') q = true;
+    else if(c === sep){ row.push(cell); cell = ''; }
+    else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i+1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if(cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  rows = rows.filter(function(r){ return r.some(function(x){ return String(x).trim(); }); });
+  return { head:(rows.shift() || []).map(function(h){ return String(h).trim(); }), rows:rows };
+}
+function autoMap(head){
+  var map = {}, used = {}, H = head.map(norm), cand = [];
+  /* 1. exakte Treffer, 2. Teiltreffer: längster Suchbegriff gewinnt (z. B. "Anzahl Tickets" → Anzahl, nicht Produkt) */
+  IMP_FIELDS.forEach(function(f){ f[2].forEach(function(key){ H.forEach(function(h, n){
+    if(h === key) cand.push([1000 + key.length, f[0], n]);
+    else if(key.length >= 5 && h.indexOf(key) >= 0) cand.push([key.length, f[0], n]);
+  }); }); });
+  cand.sort(function(a, b){ return b[0] - a[0]; }).forEach(function(c){ if(map[c[1]] === undefined && !used[c[2]]){ map[c[1]] = c[2]; used[c[2]] = 1; } });
+  return map;
+}
+function money(v){
+  var s = String(v||'').replace(/[^\d,.\-]/g,''); if(!s) return 0;
+  if(s.indexOf(',') >= 0 && s.indexOf('.') >= 0) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g,'').replace(',','.') : s.replace(/,/g,'');
+  else if(s.indexOf(',') >= 0) s = s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,'');
+  return Math.round((parseFloat(s) || 0) * 100);
+}
+function dateOf(v){
+  v = String(v||'').trim(); if(!v) return null;
+  var m = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(v);
+  if(m){ var y = +m[3]; if(y < 100) y += 2000; var d = new Date(y, +m[2]-1, +m[1], +(m[4]||12), +(m[5]||0), +(m[6]||0)); return isNaN(d) ? null : d.toISOString(); }
+  var d2 = new Date(v.replace(' ', 'T')); return isNaN(d2) ? null : d2.toISOString();
+}
+function payState(v){
+  v = norm(v); if(!v) return 'paid';
+  if(/storn|erstatt|rueckerstatt|refund|cancel|abgebrochen|fehlgeschlagen|failed|chargeback|widerruf/.test(v)) return 'skip';
+  if(/offen|ausstehend|pending|unpaid|nicht bezahlt|wartend|warte|unbezahlt/.test(v)) return 'open';
+  return 'paid';
+}
+function qtyFrom(product){
+  var p = String(product||''), m = /(\d+)\s*(?:x\b|er\b|tickets?|personen|pers\.?|teilnehmer)/i.exec(p);
+  if(m && +m[1] > 0 && +m[1] <= 50) return +m[1];
+  if(/duo/i.test(p)) return 2;
+  return 1;
+}
+function buildGroups(){
+  var M = IMP.map, g = function(r, k){ return M[k] === undefined || M[k] === '' ? '' : String(r[M[k]] == null ? '' : r[M[k]]).trim(); };
+  var def = $('[data-imp-deftype]').value, by = {}, list = [];
+  IMP.rows.forEach(function(r, n){
+    var ext = g(r,'ext'), key = ext ? 'x:' + ext : 'r:' + n, grp = by[key];
+    var first = g(r,'first'), last = g(r,'last');
+    if(!first && !last && g(r,'name')){ var parts = g(r,'name').split(/\s+/); last = parts.length > 1 ? parts.pop() : ''; first = parts.join(' '); }
+    var q = M.qty !== undefined && M.qty !== '' ? (parseInt(g(r,'qty'), 10) || 0) : qtyFrom(g(r,'product'));
+    if(!grp){
+      grp = by[key] = { line:n+2, ext:ext, first:first, last:last, email:g(r,'email').toLowerCase(), phone:g(r,'phone'), company:g(r,'company'),
+        type:/vip/i.test(g(r,'product')) ? 'vip' : (M.product !== undefined && M.product !== '' ? 'basic' : def), qty:0, total:0, date:dateOf(g(r,'date')), pay:payState(g(r,'status')), attendees:[], lines:0 };
+      list.push(grp);
+    }
+    grp.lines++; grp.qty += q; grp.total += money(g(r,'total'));
+    var an = g(r,'att_name'), ae = g(r,'att_email');
+    if(an || ae) grp.attendees.push({ name:an, email:ae });
+  });
+  /* Teilnehmerliste mit dem Käufer als erstem Eintrag nicht doppelt zählen */
+  list.forEach(function(x){ if(x.qty < Math.max(1, x.attendees.length)) x.qty = Math.max(1, x.attendees.length); });
+  IMP.groups = list;
+}
+function payload(){
+  return IMP.groups.filter(function(x){ return x.pay !== 'skip'; }).map(function(x){
+    return { ext:x.ext, first:x.first, last:x.last, email:x.email, phone:x.phone, company:x.company, type:x.type, qty:x.qty, total:x.total, date:x.date, paid:x.pay === 'paid', attendees:x.attendees, pay_method:'Ablefy' };
+  });
+}
+function impMsg(t){ $('[data-imp-msg]').textContent = t || ''; }
+function impRender(){
+  var res = IMP.check || [], k = 0, cnt = { new:0, exists:0, error:0, skip:0, tickets:0 };
+  $('[data-imp-target]').textContent = mode === 'live' ? 'Live' : 'Test';
+  $('[data-imp-rows]').innerHTML = IMP.groups.map(function(x, gi){
+    var st, cls, warn = '';
+    if(x.pay === 'skip'){ st = 'übersprungen (storniert/erstattet)'; cls = 'skip'; cnt.skip++; }
+    else { var r = res[k++] || {}; cls = r.status || ''; warn = r.warning || '';
+      st = r.status === 'new' ? 'neu' : r.status === 'imported' ? 'importiert · ' + r.order_no : r.status === 'exists' ? 'schon importiert · ' + r.order_no : r.status === 'dup' ? 'doppelt in der Datei' : r.status === 'error' ? (r.errors || []).join(', ') : 'wird geprüft …';
+      if(r.status === 'new'){ cnt.new++; cnt.tickets += x.qty; } else if(r.status === 'exists' || r.status === 'imported') cnt.exists++; else if(r.status) cnt.error++; }
+    var edit = cls === 'new';
+    return '<tr class="p'+(edit ? '' : ' x')+'"><td class="num">'+x.line+(x.lines > 1 ? '–'+(x.line+x.lines-1) : '')+'</td>'
+      + '<td class="nm"><b>'+esc((x.first+' '+x.last).trim() || '–')+'</b><span>'+esc(x.company || '')+(x.ext ? (x.company ? ' · ' : '') + 'ID ' + esc(x.ext) : '')+'</span></td>'
+      + '<td>'+esc(x.email)+'</td>'
+      + '<td class="num">'+(edit ? '<input type="number" min="1" max="50" value="'+x.qty+'" data-g="'+gi+'" data-k="qty">' : x.qty)+'</td>'
+      + '<td>'+(edit ? '<select data-g="'+gi+'" data-k="type"><option value="basic"'+(x.type==='basic'?' selected':'')+'>Basic</option><option value="vip"'+(x.type==='vip'?' selected':'')+'>VIP</option></select>' : (x.type==='vip'?'VIP':'Basic'))+'</td>'
+      + '<td class="num">'+eur(x.total)+(x.pay === 'open' ? '<span class="imp-w">offen</span>' : '')+'</td>'
+      + '<td>'+(x.date ? new Date(x.date).toLocaleDateString('de-DE') : '–')+'</td>'
+      + '<td><span class="imp-st '+cls+'">'+esc(st)+'</span>'+(warn ? '<span class="imp-w">'+esc(warn)+'</span>' : '')+'</td></tr>';
+  }).join('');
+  var done = IMP.result;
+  $('[data-imp-sum]').innerHTML = done ? '' : !IMP.check ? '<span style="color:var(--muted)">Prüfe …</span>' : '<span style="color:var(--green)">'+cnt.new+' neu ('+cnt.tickets+' Tickets)</span>'+(cnt.exists ? '<span style="color:var(--muted)">'+cnt.exists+' schon importiert</span>' : '')+(cnt.error ? '<span style="color:var(--red)">'+cnt.error+' mit Fehler</span>' : '')+(cnt.skip ? '<span style="color:var(--amber)">'+cnt.skip+' storniert</span>' : '');
+  var go = $('[data-imp-go]'); go.disabled = !!done || !cnt.new || !IMP.check; go.textContent = cnt.new ? cnt.new + ' Bestellung' + (cnt.new === 1 ? '' : 'en') + ' mit ' + cnt.tickets + ' Tickets importieren' : 'Importieren';
+}
+function impMapUI(){
+  var opts = '<option value="">– nicht in der Datei –</option>' + IMP.head.map(function(h, i){ return '<option value="'+i+'">'+esc(h || 'Spalte ' + (i+1))+'</option>'; }).join('');
+  $('[data-imp-map]').innerHTML = IMP_FIELDS.map(function(f){
+    var req = f[0] === 'email' ? ' class="req"' : '';
+    return '<label'+req+'><small>'+esc(f[1])+'</small><select class="in" data-map="'+f[0]+'">'+opts+'</select></label>';
+  }).join('');
+  $$('[data-map]').forEach(function(sel){ var v = IMP.map[sel.getAttribute('data-map')]; sel.value = v === undefined ? '' : String(v); });
+}
+var impTimer = null;
+function impCheck(){
+  buildGroups(); IMP.check = null; impRender();
+  clearTimeout(impTimer);
+  impTimer = setTimeout(function(){
+    var rows = payload();
+    if(!rows.length){ IMP.check = []; impRender(); return; }
+    impMsg('Prüfe auf Doppelte …');
+    api('', { action:'import_check', rows:rows }).then(function(d){
+      if(d._s !== 200){ impMsg(d.message || 'Prüfung fehlgeschlagen (Status ' + d._s + ').'); return; }
+      impMsg(''); IMP.check = d.rows; impRender();
+    });
+  }, 250);
+}
+function impFile(file){
+  if(!file) return;
+  if(demo){ alert('Im Demo-Modus nicht verfügbar. Bitte zuerst Supabase einrichten.'); return; }
+  file.arrayBuffer().then(function(buf){
+    var text; try { text = new TextDecoder('utf-8', { fatal:true }).decode(buf); } catch(_){ text = new TextDecoder('windows-1252').decode(buf); }
+    var p = parseCSV(text);
+    if(!p.head.length || !p.rows.length){ alert('In der Datei wurden keine Zeilen gefunden.'); return; }
+    IMP.head = p.head; IMP.rows = p.rows; IMP.map = autoMap(p.head); IMP.result = null; IMP.name = file.name;
+    $('[data-imp-file-name]').textContent = file.name + ' · ' + p.rows.length + ' Zeilen · Spalten unten prüfen';
+    $('[data-imp-drop]').hidden = true; $('[data-imp-body]').hidden = false; $('[data-imp-codes]').hidden = true;
+    impMapUI(); impCheck();
+  });
+}
+$('[data-imp-drop]').addEventListener('click', function(){ $('[data-imp-file]').click(); });
+$('[data-imp-drop]').addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('[data-imp-file]').click(); } });
+$('[data-imp-file]').addEventListener('change', function(){ impFile(this.files[0]); this.value = ''; });
+['dragenter','dragover'].forEach(function(t){ $('[data-imp-drop]').addEventListener(t, function(e){ e.preventDefault(); this.classList.add('on'); }); });
+['dragleave','drop'].forEach(function(t){ $('[data-imp-drop]').addEventListener(t, function(e){ e.preventDefault(); this.classList.remove('on'); if(t === 'drop') impFile(e.dataTransfer.files[0]); }); });
+$('[data-imp-map]').addEventListener('change', function(e){ var k = e.target.getAttribute('data-map'); if(!k) return; IMP.map[k] = e.target.value === '' ? undefined : +e.target.value; impCheck(); });
+$('[data-imp-deftype]').addEventListener('change', impCheck);
+$('[data-imp-rows]').addEventListener('change', function(e){
+  var gi = e.target.getAttribute('data-g'), k = e.target.getAttribute('data-k'); if(gi == null) return;
+  var x = IMP.groups[+gi]; if(k === 'qty') x.qty = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1)); else x.type = e.target.value;
+  impRender();
+});
+$('[data-imp-reset]').addEventListener('click', function(){ IMP = { head:[], rows:[], groups:[], map:{}, result:null }; $('[data-imp-body]').hidden = true; $('[data-imp-drop]').hidden = false; impMsg(''); });
+$('[data-imp-go]').addEventListener('click', function(){
+  var b = this, rows = payload(), send = $('[data-imp-mail]').checked, n = (IMP.check || []).filter(function(r){ return r.status === 'new'; }).length;
+  if(!confirm(n + ' Bestellung(en) in ' + (mode === 'live' ? 'LIVE' : 'Test') + ' importieren' + (send ? ' und Ticket-Mails über Zapier senden' : '') + '?')) return;
+  b.disabled = true; impMsg('Importiere …');
+  /* Bearbeitete Anzahl/Ticketart übernehmen: payload() liest die Gruppen */
+  api('', { action:'import', rows:rows, live: mode === 'live', send:send }).then(function(d){
+    if(d._s !== 200){ b.disabled = false; impMsg(d.message || 'Import fehlgeschlagen (Status ' + d._s + ').'); return; }
+    IMP.result = d; IMP.check = d.rows.map(function(r){ return r.status === 'new' ? Object.assign(r, { status:'imported' }) : r; });
+    var t = d.imported.reduce(function(a, o){ return a + o.tickets.length; }, 0);
+    impMsg(d.imported.length + ' Bestellung(en) mit ' + t + ' Tickets importiert.' + (send ? (d.mails.skipped ? ' Keine Mails: ' + (d.mails.reason || 'deaktiviert') + '.' : ' Mails an Zapier: ' + d.mails.sent + (d.mails.failed ? ', ' + d.mails.failed + ' fehlgeschlagen' : '') + '.') : ''));
+    $('[data-imp-codes]').hidden = !d.imported.length; impRender(); load();
+  });
+});
+$('[data-imp-codes]').addEventListener('click', function(){
+  var d = IMP.result; if(!d) return;
+  var q = function(v){ v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var lines = [['Bestellnummer','Ablefy-ID','Vorname','Nachname','E-Mail','Firma','Ticketart','Ticket','Name auf dem Ticket','Ticket-Code'].join(';')];
+  d.imported.forEach(function(o){ o.tickets.forEach(function(t){ lines.push([o.order_no, o.ext.indexOf('auto-') === 0 ? '' : o.ext, o.first, o.last, o.email, o.company, o.type === 'vip' ? 'VIP' : 'Basic', t.idx + '/' + o.tickets.length, t.name, t.code].map(q).join(';')); }); });
+  dl('Import-Ticket-Codes.csv', '﻿' + lines.join('\r\n'));
+});
+$('[data-imp-tpl]').addEventListener('click', function(){
+  dl('Vorlage-Import.csv', '﻿' + ['Bestell-ID;Vorname;Nachname;E-Mail;Telefon;Firma;Produkt;Anzahl;Betrag;Datum;Status;Teilnehmer;Teilnehmer E-Mail',
+    'A-1001;Max;Mustermann;max@beispiel.de;0170 1234567;Muster GmbH;Basic-Ticket;2;178,00;03.10.2026 14:12;bezahlt;Max Mustermann;max@beispiel.de',
+    'A-1001;Max;Mustermann;max@beispiel.de;0170 1234567;Muster GmbH;Basic-Ticket;;;03.10.2026 14:12;bezahlt;Erika Muster;erika@beispiel.de',
+    'A-1002;Lea;Beispiel;lea@beispiel.de;;;VIP-Ticket;1;499,00;05.10.2026;bezahlt;;'].join('\r\n'));
+});
+function dl(name, text){ var a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type:'text/csv;charset=utf-8' })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 3000); }
 /* ---------- Ticket-Mail erneut senden / Systemcheck ---------- */
 function resend(btn){
   var no = btn.getAttribute('data-resend');

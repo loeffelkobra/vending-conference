@@ -52,3 +52,7 @@ alter table public.vs27_orders add column if not exists upsell_status text, add 
 -- Dieses Projekt gibt neuen Tabellen standardmäßig keine Rechte für die API-Rollen.
 -- Nur der Server (service_role) darf lesen und schreiben; anon/authenticated bekommen nichts.
 grant select, insert, update, delete on table public.vs27_orders, public.vs27_tickets to service_role;
+
+-- Import aus anderen Shops (z. B. Ablefy): Herkunft + ID dort, verhindert Doppel-Import
+alter table public.vs27_orders add column if not exists source text, add column if not exists external_id text;
+create unique index if not exists vs27_orders_source_ext_uidx on public.vs27_orders(source, external_id);
