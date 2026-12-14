@@ -65,4 +65,39 @@ async function syncOrder(o, s) {
   return true;
 }
 
-module.exports = { ticketCode, validCode, ticketsFor, syncOrder, guestName };
+/* Tickets mit den aktuell gespeicherten Namen (Danke-Seite / Admin können Namen nachtragen) */
+async function ticketsCurrent(o) {
+  const list = ticketsFor(o);
+  if (!sbConfigured() || !o || !o.order) return list;
+  try {
+    const rows = await sb('GET', 'vs27_tickets?order_no=eq.' + encodeURIComponent(o.order) + '&select=code,name,email');
+    const by = {};
+    (rows || []).forEach((r) => { by[r.code] = r; });
+    const p = { first: o.first, company: o.company, count: list.length };
+    list.forEach((t) => {
+      const r = by[t.code];
+      if (r && r.name) { t.name = r.name; t.label = r.name; }
+      if (r && r.email) t.email = r.email;
+      if (!t.name) t.label = guestName(t.idx, p);
+    });
+  } catch (e) { console.error('[tickets] names', e.message); }
+  return list;
+}
+
+/* Namen (und optional E-Mail) einzelner Tickets ändern. changes: [{ idx, name, email }] */
+async function setNames(o, changes) {
+  const list = ticketsFor(o), byIdx = {};
+  list.forEach((t) => { byIdx[t.idx] = t; });
+  const done = [];
+  for (const c of changes) {
+    const t = byIdx[c.idx];
+    if (!t) continue;
+    const row = { name: c.name || null };
+    if (c.email !== undefined) row.email = c.email || null;
+    await sb('PATCH', 'vs27_tickets?code=eq.' + encodeURIComponent(t.code), row, 'return=minimal');
+    done.push({ idx: t.idx, code: t.code, name: c.name, email: c.email || '' });
+  }
+  return done;
+}
+
+module.exports = { ticketCode, validCode, ticketsFor, ticketsCurrent, setNames, syncOrder, guestName };

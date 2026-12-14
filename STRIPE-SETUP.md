@@ -21,6 +21,10 @@ Vercel → Projekt **vending-summit** → Settings → Environment Variables:
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API Keys → `service_role` bzw. Secret Key (`sb_secret_…`) | beide |
 | `ADMIN_PASSWORD` | ein langes Passwort für `/admin` | beide |
 | `TICKET_SECRET` | eine lange Zufallszeichenkette. **Einmal setzen und nie wieder ändern**, sonst werden alle QR-Codes ungültig. | beide (gleicher Wert) |
+| `APPLE_PASS_TYPE_ID` | optional, für Apple Wallet, z. B. `pass.com.spaetimat.summit` (siehe „Apple Wallet“) | beide |
+| `APPLE_TEAM_ID` | optional, 10-stellige Team-ID aus dem Apple-Developer-Konto | beide |
+| `APPLE_PASS_P12` | optional, Pass-Zertifikat als `.p12`, base64-kodiert | beide |
+| `APPLE_PASS_P12_PASSWORD` | optional, Passwort der `.p12` | beide |
 
 - Den Secret Key gibt es in Stripe unter Entwickler → API-Schlüssel.
 - Nach dem Speichern neu deployen, damit die Variablen greifen.
@@ -99,6 +103,38 @@ Ablaufdatum: beliebig in der Zukunft. CVC: beliebig.
 - **Nur Tickets:** Rabatte gelten nur auf Tickets, nie auf das Hotel und nicht auf den Nachkauf (der hat schon über −30 %). Dafür legt die Seite in Stripe zwei Produkte an: „Basic-Ticket“ und „VIP-Ticket“.
 - **Nur eigene Codes:** Es gelten nur Codes, die über das Admin angelegt wurden. Codes, die direkt im Stripe-Dashboard entstehen, ignoriert der Checkout.
 
+## Empfehlungscodes („Bring jemanden mit“)
+
+- **Eigener Code für jeden Käufer:** Vorname plus die letzten 3 Ziffern der Bestellnummer, z. B. `LUKAS014`. Ist der Code schon vergeben, nimmt die Seite 4 bzw. 6 Ziffern.
+- **Wann er entsteht:** beim Stripe-Webhook (steht dann in der Zapier-Mail als `ref_code` und `ref_link`) bzw. spätestens beim Öffnen der Danke-Seite.
+- **Wie er in Stripe liegt:** als echter Promotion Code auf dem gemeinsamen Coupon `vs27-ref-25`. Der gibt 25 % auf Tickets, nie aufs Hotel.
+- **Link:** `…/?ref=CODE` merkt sich den Code im Browser, der Checkout setzt ihn dann automatisch ein.
+- **Rangliste:** im Admin unter „Empfehlungen“, für die Erstbefüllung. Gezählt werden Tickets aus Bestellungen, die über den Code oder den Link kamen. Die Empfehlungscodes erscheinen nicht in der normalen Rabattcode-Liste.
+
+## Teilnehmer-Namen
+
+Auf der Danke-Seite trägt der Käufer unter „Namen eintragen“ ein, wer welches Ticket nutzt (E-Mail optional).
+
+- **Wo es landet:** Die Namen gehen nach Supabase (`vs27_tickets`) und erscheinen sofort auf Ticket, PDF, Apple Wallet und im Admin.
+- **Für Zapier:** Zusätzlich kommt `{"kind":"names_updated", tickets:[{idx, code, name, email, wallet_url}]}` an `FULFILLMENT_WEBHOOK_URL`. Damit kann ein Zap z. B. der eingetragenen Person ihr Ticket schicken.
+
+## Apple Wallet
+
+Der Button „Zu Apple Wallet“ auf der Danke-Seite lädt `/api/wallet` (alle Tickets als Bündel, einzelne Tickets im Namen-Dialog).
+
+- **Ohne Zertifikat:** Der Button zeigt nur einen Hinweis.
+- **Einrichtung:** braucht ein Apple-Developer-Konto (99 $/Jahr):
+  1. developer.apple.com → Certificates, Identifiers & Profiles → **Identifiers** → „+“ → **Pass Type IDs** → z. B. `pass.com.spaetimat.summit`.
+  2. Bei dieser Pass Type ID → **Create Certificate** → CSR hochladen. Die CSR erzeugt man auf dem Mac in der Schlüsselbundverwaltung → Zertifikatsassistent → „Zertifikat einer Zertifizierungsinstanz anfordern“ → „auf der Festplatte sichern“.
+  3. Das `.cer` herunterladen, doppelklicken (landet im Schlüsselbund), dort mit dem privaten Schlüssel zusammen als **.p12** exportieren, mit Passwort.
+  4. Base64 erzeugen:
+     ```bash
+     base64 -i Pass.p12 | pbcopy
+     ```
+     Den Inhalt in Vercel als `APPLE_PASS_P12` einfügen. Dazu `APPLE_PASS_P12_PASSWORD`, `APPLE_PASS_TYPE_ID` und `APPLE_TEAM_ID` (oben rechts im Developer-Konto).
+- **Bereits enthalten:** Das Apple-Zwischenzertifikat (WWDR G4, gültig bis 2030) liegt in `api/_lib/wallet-assets.js`.
+- **Signatur:** Sie läuft über das npm-Paket `node-forge` (`package.json`).
+
 ## Admin-Dashboard `/admin`
 
 - Login mit `ADMIN_PASSWORD`. Ohne Supabase-Variablen zeigt die Seite Beispieldaten.
@@ -120,7 +156,15 @@ Daten liegen in Supabase (Projekt „SpätiMat Website / Funnels“), Tabellen `
 
 ## Auslieferung per E-Mail
 
-Ist `FULFILLMENT_WEBHOOK_URL` gesetzt, schickt `api/stripe-webhook.js` dorthin einmal pro Bestellung ein JSON: Bestellnummer, Käufer, Teilnehmer mit Ticket-Codes, Tickettyp, Hotel, Betrag, `paid`, Rechnungslink. Bei Zahlungseingang einer Überweisung kommt zusätzlich `{"kind":"payment_received"}`. Damit kann z. B. Zapier die Ticket-Mails verschicken.
+Ist `FULFILLMENT_WEBHOOK_URL` gesetzt, schickt `api/stripe-webhook.js` dorthin einmal pro Bestellung ein JSON (`kind: "tickets"`). Es enthält:
+
+- Bestellnummer, Käufer und Teilnehmer mit Ticket-Codes
+- Tickettyp, Hotel, Betrag, `paid` und den Rechnungslink
+- `thanks_url` (Danke-Seite mit allen Tickets)
+- `ref_code` und `ref_link` (Empfehlungscode)
+- `wallet_url`, sobald Apple Wallet eingerichtet ist (je Ticket und für alle)
+
+Bei Zahlungseingang einer Überweisung kommt zusätzlich `{"kind":"payment_received"}`. Damit kann z. B. Zapier die Ticket-Mails verschicken.
 
 ## Dateien
 
@@ -132,7 +176,10 @@ Ist `FULFILLMENT_WEBHOOK_URL` gesetzt, schickt `api/stripe-webhook.js` dorthin e
 | `api/stripe-webhook.js` | Zahlungsbestätigung von Stripe, Auslieferung |
 | `api/admin.js` | Daten für `/admin`, Ticketprüfung, Check-in, manuell bezahlt, Rabattcodes |
 | `api/promo.js` | Rabattcode-Prüfung für den Checkout |
-| `api/_lib/*` | Stripe- und Supabase-Client (ohne npm-Pakete), Preise, Ticket-Codes |
+| `api/wallet.js` | Apple-Wallet-Tickets (`.pkpass` / `.pkpasses`) |
+| `api/_lib/referral.js` | Empfehlungscodes in Stripe |
+| `api/_lib/wallet.js` | Wallet-Pass bauen und signieren |
+| `api/_lib/*` | Stripe- und Supabase-Client, Preise, Ticket-Codes (einzige npm-Abhängigkeit: `node-forge` für Wallet) |
 | `js/vs-pdf.js`, `js/qrcode.js` | PDF (Proforma, Tickets) und QR-Codes im Browser |
 | `js/jsqr.min.js` | QR-Erkennung für den Scanner (jsQR, Apache-2.0) |
 | `supabase/vs27.sql` | Datenbankschema |

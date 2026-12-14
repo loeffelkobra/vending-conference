@@ -8,28 +8,37 @@
  * geht die Bestellung als JSON an FULFILLMENT_WEBHOOK_URL (z. B. ein Zapier-Hook, der
  * die Tickets per E-Mail verschickt).
  */
-const { stripe, verifyWebhook, rawBody, send } = require('./_lib/stripe');
+const { stripe, verifyWebhook, rawBody, send, siteUrl } = require('./_lib/stripe');
+const { ensureRefCode } = require('./_lib/referral');
+const { walletConfigured } = require('./_lib/wallet');
 const { loadSession, summarize } = require('./_lib/order');
 const { markUpsellFromSession } = require('./_lib/upsell');
 const { ticketsFor, syncOrder, ticketCode, guestName } = require('./_lib/tickets');
 const { deliver } = require('./_lib/fulfill');
 const { markOriginal } = require('./_lib/upsell');
 
-async function fulfillTickets(sid) {
+async function fulfillTickets(sid, site) {
   const s = await loadSession(sid);
   const pi = s.payment_intent;
   const o = summarize(s);
   /* Jede abgeschlossene Bestellung bekommt sofort Tickets, auch bei offener Überweisung */
   await syncOrder(o, s).catch((e) => console.error('[webhook] supabase', e.message));
   if (!pi || (pi.metadata && pi.metadata.fulfilled === '1')) return;
+  /* Eigener Empfehlungscode für die Mail (25 % für Freunde) */
+  const refCode = await ensureRefCode(o, s).catch((e) => { console.error('[webhook] ref', e.message); return ''; });
+  const wallet = walletConfigured();
   await deliver({
     kind: 'tickets', livemode: s.livemode, order: o.order, session_id: s.id,
     first: o.first, last: o.last, email: o.email, company: o.company, phone: (s.metadata || {}).phone || '',
     type: o.type, ticket: o.ticketName, qty: o.qty, hotel: o.hotel, rooms: o.rooms,
     attendees: [{ name: o.first + ' ' + o.last, mail: o.email }].concat(o.attendees),
     payment: o.payment, paid: o.paid, total: o.totals.total / 100, currency: 'EUR',
-    tickets: ticketsFor(o).map((t) => ({ idx: t.idx, name: t.label, named: !!t.name, code: t.code })),
+    tickets: ticketsFor(o).map((t) => ({ idx: t.idx, name: t.label, named: !!t.name, code: t.code,
+      wallet_url: wallet ? site + '/api/wallet?session_id=' + s.id + '&t=' + t.idx : '' })),
+    wallet_url: wallet ? site + '/api/wallet?session_id=' + s.id : '',
+    thanks_url: site + '/entwurf-danke?session_id=' + s.id,
     invoice_url: o.invoice && o.invoice.url, ref: (s.metadata || {}).ref || '',
+    ref_code: refCode || '', ref_link: refCode ? site + '/?ref=' + refCode : '',
   });
   await stripe('POST', '/payment_intents/' + pi.id, { metadata: { fulfilled: '1' } });
 }
@@ -60,7 +69,7 @@ module.exports = async function handler(req, res) {
     switch (evt.type) {
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded':
-        if (meta.kind === 'tickets') await fulfillTickets(obj.id);
+        if (meta.kind === 'tickets') await fulfillTickets(obj.id, siteUrl(req));
         if (meta.kind === 'tickets' && evt.type === 'checkout.session.async_payment_succeeded') {
           await deliver({ kind: 'payment_received', order: meta.order, session_id: obj.id, total: obj.amount_total / 100, currency: 'EUR' });
         }

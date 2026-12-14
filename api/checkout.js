@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const { stripe, configured, jsonBody, send, siteUrl } = require('./_lib/stripe');
 const P = require('./_lib/pricing');
 const R = require('./_lib/promo');
+const { isRefPromo } = require('./_lib/referral');
 
 const COUNTRY = { Deutschland: 'DE', 'Österreich': 'AT', Schweiz: 'CH', DE: 'DE', AT: 'AT', CH: 'CH' };
 const PAY_LABEL = { card: 'Kreditkarte', apple: 'Apple Pay', google: 'Google Pay', paypal: 'PayPal', klarna: 'Klarna', transfer: 'Überweisung' };
@@ -73,6 +74,8 @@ module.exports = async function handler(req, res) {
     if (!promo) return send(res, 400, { error: 'invalid_promo', message: 'Der Rabattcode ist ungültig oder abgelaufen. Bitte entferne ihn oder versuche einen anderen.' });
     if (!R.applies(promo, q.type)) return send(res, 400, { error: 'invalid_promo', message: 'Dieser Rabattcode gilt ' + R.SCOPE_LABEL[R.scopeOf(promo)] + '.' });
     meta.promo = promo.code;
+    /* Empfehlungscode: zählt für den Empfehlenden (Bestellnummer steht am Code) */
+    if (isRefPromo(promo)) { meta.ref = promo.code; if (promo.metadata && promo.metadata.vs_ref_order) meta.ref_order = promo.metadata.vs_ref_order; }
   }
 
   try {

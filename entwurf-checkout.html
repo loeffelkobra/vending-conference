@@ -244,6 +244,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
   .opt .p{font-size:14px}
 }
 </style>
+<script>/* Empfehlungslink ?ref=CODE merken, der Checkout setzt den Code dann automatisch ein */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{2,30}$/.test(r))localStorage.setItem('vs_ref',r.toUpperCase())}catch(e){}</script>
 </head><body>
 <div class="page">
   <main class="main">
@@ -397,15 +398,16 @@ var promo = null, promoMsg = '', promoDraft = '', promoBusy = false;
 var escH = function(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
 function promoApplies(c){ return !!promo && (promo.scope === 'all' || promo.scope === c.t); }
 function promoDisc(c){ if(!promoApplies(c)) return 0; return promo.kind === 'percent' ? Math.round(c.price * promo.value) / 100 : Math.min(promo.value / 100, c.price); }
-function applyPromo(code){
+function applyPromo(code, silent){
   code = String(code || '').trim().toUpperCase(); if(!code || promoBusy) return;
   promoBusy = true; promoDraft = code; promoMsg = 'Code wird geprüft …'; summary();
   var c = cur(), qs = new URLSearchParams({code:code, type:c.t, qty:c.qty, hotel:hotelOn() ? '1' : '0', rooms:rooms});
   fetch('/api/promo?' + qs.toString(), {cache:'no-store'}).then(function(r){ if(r.status === 503 || r.status === 404 || r.status === 405) throw 'demo'; return r.json(); })
     .then(function(d){
       if(d.valid){ promo = {code:d.code, label:d.label, kind:d.kind, value:d.value, scope:d.scope}; promoMsg = ''; promoDraft = ''; }
-      else { promo = null; promoMsg = d.message || 'Dieser Code ist ungültig.'; }
+      else { promo = null; promoMsg = silent ? '' : d.message || 'Dieser Code ist ungültig.'; if(silent){ promoDraft = ''; try{ localStorage.removeItem('vs_ref'); }catch(_){} } }
     }, function(e){
+      if(silent){ promo = null; promoMsg = ''; promoDraft = ''; return; }
       /* Entwurf ohne Stripe: Beispielcode SUMMIT10 */
       if(e === 'demo' && code === 'SUMMIT10'){ promo = {code:code, label:'−10 %', kind:'percent', value:10, scope:'all'}; promoMsg = ''; promoDraft = ''; }
       else { promo = null; promoMsg = e === 'demo' ? 'Dieser Code ist ungültig oder abgelaufen.' : 'Code konnte gerade nicht geprüft werden. Bitte versuche es noch einmal.'; }
@@ -510,6 +512,8 @@ function demoFlow(d){
 }
 document.querySelector('[data-close]').addEventListener('click', function(){ document.getElementById('modal').classList.remove('on'); });
 update();
+/* Über einen Empfehlungslink gekommen: Code automatisch einsetzen */
+try{ var refC = q.get('ref') || localStorage.getItem('vs_ref'); if(refC && !promo) applyPromo(refC, true); }catch(_){}
 if(q.get('abgebrochen')){ var cn = document.createElement('div'); cn.className = 'cancel-note'; cn.textContent = 'Die Zahlung wurde abgebrochen, es wurde nichts abgebucht. Du kannst es einfach noch einmal versuchen.'; var b0 = form.querySelector('.buy'); b0.parentNode.insertBefore(cn, b0); }
 })();
 </script>

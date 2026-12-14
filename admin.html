@@ -342,6 +342,17 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
     </table></div>
     <div class="empty" data-pempty hidden>Noch keine Rabattcodes. Lege oben einen an.</div>
   </section>
+
+  <section class="card promos" data-refs>
+    <div class="oh">
+      <div><h2>Empfehlungen <span class="tag">Rangliste</span></h2><p>Jeder Käufer bekommt auf der Danke-Seite einen eigenen Code (25 % für Freunde). Gezählt werden Tickets, die mit dem Code gekauft wurden. Wer vorne liegt, gewinnt die Erstbefüllung.</p></div>
+    </div>
+    <div class="tw"><table class="pt">
+      <thead><tr><th class="num">#</th><th>Empfohlen von</th><th>Code</th><th class="num">Bestellungen</th><th class="num">Tickets bezahlt</th><th class="num">Tickets gesamt</th></tr></thead>
+      <tbody data-rrows></tbody>
+    </table></div>
+    <div class="empty" data-rempty hidden>Noch keine Käufe über Empfehlungscodes.</div>
+  </section>
 </main>
 
 <button class="fab" type="button" data-scan data-auth hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="7" width="4" height="4" rx=".5"/><rect x="7" y="13" width="4" height="4" rx=".5"/><path d="M13 13h1.5v1.5M17 17h-1.5v-1.5M17 13v.01M13 17v.01"/></svg>QR scannen</button>
@@ -409,8 +420,18 @@ function load(){
   }).catch(function(){ demo = true; data = demoData(); show(true); render(); loadPromos(); openFromHash(); });
 }
 
+function renderRefs(){
+  var r = data.referrals || [];
+  $('[data-rempty]').hidden = r.length > 0;
+  $('[data-rrows]').innerHTML = r.map(function(x, i){
+    return '<tr class="p"><td class="num">'+(i+1)+'</td><td class="nm"><b>'+esc(x.company || x.name || 'unbekannt')+'</b><span>'+esc((x.company ? x.name + ' · ' : '') + (x.email || '') + (x.order_no ? ' · ' + x.order_no : ''))+'</span></td>'
+      + '<td><code>'+esc(x.code)+'</code></td><td class="num">'+num(x.orders)+'</td><td class="num"><b>'+num(x.ticketsPaid)+'</b></td><td class="num">'+num(x.tickets)+'</td></tr>';
+  }).join('');
+}
+
 function render(){
   $('[data-demo]').hidden = !demo;
+  renderRefs();
   var s = data.stats, openT = s.tickets - s.ticketsPaid;
   $('[data-v="orders"]').textContent = num(s.orders);
   $('[data-d="orders"]').textContent = num(s.ordersPaid) + ' bezahlt · ' + num(s.orders - s.ordersPaid) + ' Zahlung offen';

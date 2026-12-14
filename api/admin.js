@@ -15,6 +15,25 @@ const R = require('./_lib/promo');
 const { loadSession, summarize } = require('./_lib/order');
 const { sb, sbConfigured } = require('./_lib/supabase');
 const { validCode, syncOrder, guestName } = require('./_lib/tickets');
+const REF = require('./_lib/referral');
+
+/* Rangliste der Empfehlungen: Tickets aus Bestellungen, die mit einem Empfehlungscode gekauft wurden */
+function referrals(orders, isPaid) {
+  const by = {};
+  orders.filter((o) => o.ref).forEach((o) => {
+    const k = String(o.ref).toUpperCase(), r = by[k] = by[k] || { code: k, orders: 0, tickets: 0, ticketsPaid: 0 };
+    const n = (o.qty || 0) + (o.upsell_qty || 0);
+    r.orders++; r.tickets += n; if (isPaid(o)) r.ticketsPaid += n;
+  });
+  const owner = {};
+  orders.slice().sort((a, b) => (a.created_at < b.created_at ? -1 : 1)).forEach((o) => {
+    REF.candidates(o.first_name, o.order_no).forEach((c, i) => { if (by[c] && (!owner[c] || owner[c].i > i)) owner[c] = { i, o }; });
+  });
+  return Object.values(by).map((r) => {
+    const w = owner[r.code] && owner[r.code].o;
+    return Object.assign(r, { name: w ? [w.first_name, w.last_name].filter(Boolean).join(' ') : '', company: w ? w.company || '' : '', email: w ? w.email || '' : '', order_no: w ? w.order_no : '' });
+  }).sort((a, b) => b.ticketsPaid - a.ticketsPaid || b.tickets - a.tickets).slice(0, 50);
+}
 
 function authorized(req) {
   const pw = process.env.ADMIN_PASSWORD || '';
@@ -51,7 +70,9 @@ async function dashboard(mode) {
       revenueOpen: sum(orders.filter((o) => !isPaid(o)), gross),
       discountNet: sum(orders, (o) => o.discount_total || 0),
       promoOrders: orders.filter((o) => o.promo_code).length,
+      refOrders: orders.filter((o) => o.ref).length,
     },
+    referrals: referrals(orders, isPaid),
     orders: orders.map((o) => ({
       order_no: o.order_no, created_at: o.created_at, name: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
       type: o.ticket_type, tickets: (byOrder[o.order_no] || []).length, hotel_rooms: o.hotel_rooms, pay_method: o.pay_method,
@@ -101,9 +122,17 @@ async function ticketInfo(raw) {
   };
 }
 
+/* Nur selbst angelegte Codes; automatische Empfehlungscodes stehen in der Rangliste */
 async function listPromos() {
-  const r = await stripe('GET', '/promotion_codes', { limit: 100, expand: ['data.coupon'] });
-  return (r.data || []).filter((pc) => pc.coupon && pc.coupon.metadata && pc.coupon.metadata.vs27 === '1').map(R.view);
+  const out = [];
+  let after, more = true, pages = 0;
+  while (more && pages < 10 && out.length < 200) {
+    const r = await stripe('GET', '/promotion_codes', { limit: 100, starting_after: after, expand: ['data.coupon'] });
+    const d = r.data || [];
+    d.forEach((pc) => { if (pc.coupon && pc.coupon.metadata && pc.coupon.metadata.vs27 === '1' && !REF.isRefPromo(pc)) out.push(R.view(pc)); });
+    more = !!r.has_more && d.length > 0; after = d.length ? d[d.length - 1].id : undefined; pages++;
+  }
+  return out;
 }
 
 async function createPromo(b) {

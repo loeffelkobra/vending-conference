@@ -135,7 +135,8 @@ h1 span{display:block}
 .pf-doc:hover{transform:rotate(-2deg) translateY(-3px)}
 .pf-doc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--orange)}
 .pf-doc .lg{display:flex;align-items:center;gap:5px;font-size:6.5px;font-weight:800;letter-spacing:.06em}
-.pf-doc .lg i{width:11px;height:11px;border-radius:3px;background:var(--orange)}
+.pf-doc .lg img{width:52px;height:auto}
+.pf-doc .lg b{font-size:6px;color:var(--orange)}
 .pf-doc .tt{margin-top:12px;font-size:9px;font-weight:800;letter-spacing:.02em}
 .pf-doc .nr{font-size:6px;color:var(--muted)}
 .pf-doc .ln{margin-top:7px;height:4px;border-radius:2px;background:#EEEEF1}
@@ -267,6 +268,26 @@ body.ld .main{opacity:0}
   .ask{grid-template-columns:auto 1fr}.ask .bs{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none !important}.check svg path{stroke-dashoffset:0}}
+/* Teilnehmer eintragen */
+.nm-dlg{margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.nm-dlg::backdrop{background:rgba(10,8,6,.55);backdrop-filter:blur(3px)}
+.nm-dlg form{padding:24px}
+.nm-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nm-h h2{font-size:21px;letter-spacing:-.01em}
+.nm-h .x{width:36px;height:36px;border:0;border-radius:10px;background:var(--bg);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.nm-p{margin-top:6px;font-size:14px;color:var(--muted)}
+.nm-list{margin-top:16px;display:grid;gap:10px}
+.nm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px}
+.nm-row .k{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nm-row .k a{font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--orange-dk);font-weight:600}
+.nm-row input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.nm-row input:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:transparent}
+.nm-err{min-height:20px;margin-top:10px;font-size:13.5px;font-weight:600;color:#B42318}
+.nm-act{display:flex;gap:10px;margin-top:6px}
+.nm-act .btn2{flex:1;justify-content:center}
+.nm-toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translateX(-50%);padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.tk-more a.ed{margin-left:auto;flex:none;font-size:13.5px;font-weight:600;color:var(--orange-dk);white-space:nowrap}
+@media(max-width:560px){.nm-row{grid-template-columns:1fr}.nm-dlg form{padding:18px}}
 </style>
 </head><body>
 
@@ -289,14 +310,14 @@ body.ld .main{opacity:0}
         <div class="tks" data-tickets></div>
         <div class="tk-act">
           <a class="btn2 dark" href="#" data-print data-print-l><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Tickets als PDF</a>
-          <a class="btn2" href="#" data-noop><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Zu Apple Wallet</a>
+          <a class="btn2" href="#" data-wallet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Zu Apple Wallet</a>
           <a class="btn2" href="#" data-ics><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>In den Kalender</a>
         </div>
       </section>
 
       <section class="card pf" data-pf>
         <div class="pf-doc" data-pf-doc role="button" tabindex="0" aria-label="Proforma-Rechnung herunterladen">
-          <div class="lg"><i></i>VENDING SUMMIT</div>
+          <div class="lg"><img src="/img/entwurf/vs-logo-black.png" width="400" height="95" alt=""><b>2027</b></div>
           <div class="tt">PROFORMA-RECHNUNG</div><div class="nr" data-pf-nr>PF-VS27-000000</div>
           <div class="ln m"></div><div class="ln s"></div><div class="ln s"></div>
           <div class="tb"><div><span></span><span></span></div><div><span></span><span></span></div><div><span></span><span></span></div></div>
@@ -370,6 +391,16 @@ body.ld .main{opacity:0}
   </section>
 </main>
 
+<dialog class="nm-dlg" data-nm aria-labelledby="nm-h">
+  <form data-nm-form novalidate>
+    <div class="nm-h"><h2 id="nm-h">Teilnehmer eintragen</h2><button type="button" class="x" data-nm-close aria-label="Schließen">×</button></div>
+    <p class="nm-p">Trag ein, wer welches Ticket nutzt. Der Name steht dann auf dem Ticket, im PDF und in Apple Wallet. Du kannst das jederzeit wieder ändern.</p>
+    <div class="nm-list" data-nm-list></div>
+    <p class="nm-err" data-nm-err role="alert"></p>
+    <div class="nm-act"><button class="btn2 dark" type="submit" data-nm-save>Speichern</button><button class="btn2" type="button" data-nm-close>Abbrechen</button></div>
+  </form>
+</dialog>
+
 <footer class="foot">© 2026 SpätiMat GmbH <a href="https://www.spaetimat.com/privacy-policy">Impressum</a><a href="https://www.spaetimat.com/datenschutz">Datenschutz</a><a href="https://www.spaetimat.com/agb">AGB</a></footer>
 <div class="draft">Entwurf</div>
 
@@ -419,6 +450,7 @@ function fromApi(o){
     upPending: up.status === 'pending', disc: cents(t.discount || 0), promo: o.promo || '',
     transfer:o.transfer, invoice:o.invoice, tickets:o.tickets, upUnit: cents(up.unit || 0),
     company:o.company, vatId:o.vat_id, street:o.street, zip:o.zip, city:o.city, country:o.country,
+    refCode:o.refCode || '', wallet:!!o.wallet, namesEditable:o.namesEditable !== false, sid:sid,
     date: o.created ? new Date(o.created*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '' };
 }
 
@@ -466,7 +498,7 @@ if(TL.length > 1){
     : others.slice(0,2).map(function(t){ return t.name; }).join(', ') + (others.length>2 ? ' und '+(others.length-2)+' weitere' : '');
   var av = others.slice(0,3).map(function(t){ var p = t.name.replace(/–/g,' ').trim().split(/\s+/); return '<i>'+esc((p[0][0] + (p.length>1 ? p[p.length-1][0] : '')).toUpperCase())+'</i>'; }).join('') + (others.length>3 ? '<i class="n">+'+(others.length-3)+'</i>' : '');
   tk += '<div class="tk-more"><span class="av">'+av+'</span><div><b>+ '+others.length+' weitere'+(others.length===1?'s Ticket':' Tickets')+', alle mit eigenem QR-Code</b>'
-    + '<span>'+esc(who)+' · alle im PDF und per E-Mail an <em>'+esc(email)+'</em>.</span></div></div>';
+    + '<span>'+esc(who)+' · alle im PDF und per E-Mail an <em>'+esc(email)+'</em>.</span></div><a class="ed" href="#" data-names>'+(allGuest?'Namen eintragen':'Namen ändern')+' →</a></div>';
 }
 document.querySelector('[data-tickets]').innerHTML = tk;
 var pl0 = document.querySelector('[data-print-l]'); if(pl0) pl0.lastChild.textContent = TL.length > 1 ? 'Alle '+TL.length+' Tickets als PDF' : 'Ticket als PDF';
@@ -532,7 +564,8 @@ if(!hotel) steps += '<div class="st"><span class="ic"><svg viewBox="0 0 24 24" f
   + '<div class="hrec"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="Hotel Deutscher Kaiser"><div class="b"><span class="k">5 Min. zur Halle</span><h4>Hotel Deutscher Kaiser, Perleberg</h4><p>1 Nacht, 12.–13. Juni 2027 · Doppelzimmer für 2 Personen</p>'
   + '<div class="r"><span><b>160 €</b> <small>pro Zimmer</small></span><a class="btn2 or" href="#" data-noop>Zimmer dazubuchen</a><a class="more" href="/entwurf-summit-2027#hotels">Weitere Hotels →</a></div></div></div>';
 if(hotel) steps += st('bed','Übernachtung ist gebucht','Hotel Deutscher Kaiser, Perleberg · '+rooms+' Doppelzimmer · Nacht vom 12. auf 13. Juni. Die Buchungsbestätigung kommt separat.','',true);
-if(att.some(function(a){ return !a; })) steps += st('users','Namen der Teilnehmer ergänzen','Damit jedes Ticket auf die richtige Person läuft. Geht auch später noch.','<a class="btn2" href="#" data-noop>Eintragen</a>');
+if(TL.length > 1){ var openN = TL.some(function(t){ return !t.named; });
+  steps += st('users', openN ? 'Namen der Teilnehmer ergänzen' : 'Alle Teilnehmer eingetragen', openN ? 'Damit jedes Ticket auf die richtige Person läuft. Geht auch später noch.' : 'Jedes Ticket läuft auf die richtige Person. Du kannst die Namen jederzeit ändern.', '<a class="btn2" href="#" data-names>'+(openN?'Eintragen':'Ändern')+'</a>', !openN); }
 steps += st('pin','Anreise planen','Dorfstraße 80/81, 19348 Düpow · Parkplätze direkt vor Ort · Abholung ab Bahnhof Perleberg auf Anfrage.','<a class="btn2" href="https://www.google.com/maps/search/Dorfstra%C3%9Fe+80,+19348+D%C3%BCpow" target="_blank" rel="noopener">Route</a>');
 document.querySelector('[data-steps]').innerHTML = steps;
 
@@ -541,8 +574,10 @@ document.querySelectorAll('[data-print]').forEach(function(a){ a.addEventListene
   if(window.VSPDF) VSPDF.download('Tickets-Vending-Summit-2027-'+order+'.pdf', VSPDF.tickets(PF)); else window.print(); }); });
 
 /* Empfehlungslink */
-var code = (first.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8) || 'VS') + order.replace(/\D/g,'').slice(-3);
-var link = 'https://summit.spaetimat.com/?ref=' + code;
+/* Echter Code kommt vom Server (Stripe-Promotion-Code). Demo ohne Stripe: gleiche Bildung im Browser. */
+var code = D.refCode || (D.sid ? '' : (first.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'SS').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8) || 'VS') + order.replace(/\D/g,'').slice(-3));
+if(!code){ var rs = document.querySelector('#empfehlen'); if(rs) rs.hidden = true; }
+var link = (/^https?:/.test(location.origin) ? location.origin : 'https://summit.spaetimat.com') + '/?ref=' + code;
 document.querySelector('[data-ref-code]').textContent = code;
 document.querySelector('[data-ref-link]').textContent = link.replace('https://','');
 var msg = 'Ich bin beim Vending Summit 2027 am 12. Juni in Düpow dabei, die Automatenkonferenz in Deutschland. Komm mit! Mit meinem Link sparst du 25 % auf dein Ticket: ' + link;
@@ -557,13 +592,57 @@ nb.addEventListener('click', function(){ if(navigator.share) navigator.share({ti
 var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpaetiMat//Vending Summit//DE','BEGIN:VEVENT','UID:vs27-'+order+'@summit.spaetimat.com','DTSTAMP:20261201T000000Z',
   'DTSTART;TZID=Europe/Berlin:20270612T083000','DTEND;TZID=Europe/Berlin:20270612T183000','SUMMARY:Vending Summit 2027','LOCATION:Dorfstraße 80/81\\, 19348 Düpow','DESCRIPTION:Dein Ticket hast du per E-Mail bekommen.','END:VEVENT','END:VCALENDAR'].join('\r\n');
 document.querySelectorAll('[data-ics]').forEach(function(a){ a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'vending-summit-2027.ics'; });
+/* Apple Wallet: ein Ticket als .pkpass, mehrere als Bündel (Wallet fragt "Alle hinzufügen") */
+var walletUrl = function(idx){ return '/api/wallet?session_id=' + encodeURIComponent(D.sid) + (idx ? '&t=' + idx : ''); };
+document.querySelectorAll('[data-wallet]').forEach(function(a){
+  if(D.wallet && D.sid){ a.href = walletUrl(); a.lastChild.textContent = TL.length > 1 ? 'Alle zu Apple Wallet' : 'Zu Apple Wallet'; }
+  else a.addEventListener('click', function(e){ e.preventDefault(); alert(D.sid ? 'Apple Wallet folgt in Kürze. Bis dahin: Ticket als PDF speichern oder den QR-Code hier auf dem Handy zeigen.' : 'Entwurf: Apple Wallet funktioniert nur mit einer echten Bestellung.'); });
+});
+/* Teilnehmer eintragen */
+var dlg = document.querySelector('[data-nm]'), nmList = document.querySelector('[data-nm-list]'), nmErr = document.querySelector('[data-nm-err]');
+function openNames(e){ if(e) e.preventDefault();
+  nmErr.textContent = '';
+  nmList.innerHTML = TL.map(function(t){
+    return '<div class="nm-row" data-idx="'+t.idx+'"><div class="k"><span>Ticket '+t.idx+(t.idx===1?' · Käufer':'')+'</span>'
+      + (D.wallet && D.sid ? '<a href="'+walletUrl(t.idx)+'">Zu Apple Wallet</a>' : '') + '</div>'
+      + '<input name="n" autocomplete="off" maxlength="80" aria-label="Name Ticket '+t.idx+'" placeholder="'+esc(t.named ? 'Vor- und Nachname' : t.name)+'" value="'+esc(t.named ? t.name : '')+'">'
+      + '<input name="m" type="email" autocomplete="off" maxlength="120" aria-label="E-Mail Ticket '+t.idx+' (optional)" placeholder="E-Mail (optional)" value="'+esc(t.email || '')+'"></div>';
+  }).join('');
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  var f = nmList.querySelector('.nm-row:nth-child('+(TL.length>1?2:1)+') input'); if(f) f.focus();
+}
+document.addEventListener('click', function(e){ if(e.target.closest('[data-names]')) openNames(e); });
+dlg.querySelectorAll('[data-nm-close]').forEach(function(b){ b.addEventListener('click', function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); }); });
+dlg.querySelector('[data-nm-form]').addEventListener('submit', function(e){ e.preventDefault();
+  var rows = [].slice.call(nmList.querySelectorAll('.nm-row')), names = [], bad = '';
+  rows.forEach(function(r){ var idx = +r.getAttribute('data-idx'), t = TL.filter(function(x){ return x.idx === idx; })[0];
+    var n = r.querySelector('[name=n]').value.replace(/\s+/g,' ').trim(), m = r.querySelector('[name=m]').value.trim();
+    if(m && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) bad = 'Bitte die E-Mail bei Ticket '+idx+' prüfen.';
+    if(idx === 1 && !n) n = (first + ' ' + last).trim();
+    if(n !== (t.named ? t.name : '') || m !== (t.email || '')) names.push({ idx:idx, name:n, email:m }); });
+  if(bad){ nmErr.textContent = bad; return; }
+  if(!names.length){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); return; }
+  var btn = dlg.querySelector('[data-nm-save]'); btn.disabled = true; btn.textContent = 'Speichert …';
+  var done = function(){ try{ sessionStorage.setItem('vs_nm_saved','1'); }catch(_){} location.reload(); };
+  if(!D.sid){ /* Demo: Namen in die URL schreiben */
+    var u = new URLSearchParams(location.search); names.forEach(function(x){ if(x.idx > 1) u.set('att'+x.idx, x.name); });
+    history.replaceState(null, '', '?' + u.toString()); return done(); }
+  fetch('/api/order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ session_id:D.sid, names:names }) })
+    .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }); })
+    .then(function(x){ if(x.ok && x.d.ok) return done();
+      nmErr.textContent = x.d.message || 'Speichern hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.'; btn.disabled = false; btn.textContent = 'Speichern'; })
+    .catch(function(){ nmErr.textContent = 'Keine Verbindung. Bitte versuch es gleich noch einmal.'; btn.disabled = false; btn.textContent = 'Speichern'; });
+});
+var saved = false; try{ saved = sessionStorage.getItem('vs_nm_saved') === '1'; sessionStorage.removeItem('vs_nm_saved'); }catch(_){}
+if(saved){ var to = document.createElement('div'); to.className = 'nm-toast'; to.setAttribute('role','status'); to.textContent = 'Namen gespeichert ✓'; document.body.appendChild(to);
+  setTimeout(function(){ to.remove(); }, 2600); var tsec = document.querySelector('[data-tickets]'); if(tsec) tsec.scrollIntoView({ block:'center' }); }
 document.querySelectorAll('[data-noop]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); alert('Entwurf: Funktion folgt mit dem Ticketsystem.'); }); });
 
 }
 
 if(sid){
   document.body.classList.add('ld');
-  var api = '/api/order?session_id=' + encodeURIComponent(sid) + (q.get('up') ? '&up=' + encodeURIComponent(q.get('up')) : '');
+  var api = '/api/order?ctx=danke&session_id=' + encodeURIComponent(sid) + (q.get('up') ? '&up=' + encodeURIComponent(q.get('up')) : '');
   fetch(api, {cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(o){ render(fromApi(o)); })
     .catch(function(e){ /* Bestellung nicht ladbar: neutrale Bestätigung statt Demo-Daten */
       document.body.classList.remove('ld');
@@ -582,7 +661,8 @@ tick(); setInterval(tick, 15000);
 
 /* Konfetti einmal beim Laden */
 var cv = document.getElementById('confetti');
-if(cv && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+var noConf = false; try{ noConf = sessionStorage.getItem('vs_confetti') === '1'; sessionStorage.setItem('vs_confetti','1'); }catch(_){}
+if(cv && !noConf && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   var ctx = cv.getContext('2d'), W, H, P = [], C = ['#FF6200','#FFA45C','#FFE1C2','#ffffff','#F0D08A'];
   function rs(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; } rs(); addEventListener('resize', rs);
   for(var i=0;i<140;i++) P.push({x:W/2+(Math.random()-.5)*120, y:H*.22, vx:(Math.random()-.5)*12, vy:-Math.random()*11-3, r:Math.random()*6+3, c:C[i%C.length], a:Math.random()*6, va:(Math.random()-.5)*.3});
