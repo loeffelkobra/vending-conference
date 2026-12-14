@@ -410,11 +410,20 @@ function compute(orders){
   return { stats:s, orders:orders };
 }
 
+/* Warum Demo-Daten? Grund vom Server anzeigen, damit man weiß, was in Vercel fehlt */
+function demoWhy(d){
+  var env = d.env ? ' (Vercel-Umgebung: ' + (d.env === 'production' ? 'Production' : d.env === 'preview' ? 'Preview' : d.env) + ')' : '', t;
+  if(d._s === 503 && d.what === 'supabase') t = 'In Vercel fehlt ' + (d.missing && d.missing.length ? d.missing.join(' und ') : 'die Supabase-Verbindung') + env + '. Nach dem Eintragen neu deployen.';
+  else if(d._s === 503) t = 'ADMIN_PASSWORD ist in Vercel nicht gesetzt' + env + '.';
+  else if(d._s === 502 && d.error === 'db_error') t = 'Supabase antwortet mit einem Fehler' + env + ': ' + (d.message || 'unbekannt') + (d.status === 401 || /401|Invalid API key/i.test(d.message || '') ? ' → Der Supabase-Schlüssel stimmt nicht (Secret- bzw. service_role-Key verwenden, nicht den anon/publishable Key).' : d.status === 404 || /404|relation|does not exist/i.test(d.message || '') ? ' → SUPABASE_URL zeigt auf ein Projekt ohne die vs27-Tabellen.' : '');
+  else t = 'Server nicht erreichbar (Status ' + (d._s || '–') + ').';
+  $('[data-demo]').textContent = 'Demo-Daten, die Zahlen unten sind Beispiele. ' + t;
+}
 function load(){
   if(demo){ render(); return; }
   return api('?view=dashboard&mode=' + mode).then(function(d){
     if(d._s === 401){ pw = ''; try{ sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); }catch(_){} show(false); $('[data-login-err]').textContent = 'Passwort falsch.'; return; }
-    if(d._s !== 200){ demo = true; data = demoData(); }
+    if(d._s !== 200){ demo = true; data = demoData(); demoWhy(d); }
     else data = d;
     show(true); render(); loadPromos(); openFromHash();
   }).catch(function(){ demo = true; data = demoData(); show(true); render(); loadPromos(); openFromHash(); });

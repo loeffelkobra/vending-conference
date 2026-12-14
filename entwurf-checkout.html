@@ -38,6 +38,7 @@ img{display:block;max-width:100%}
 h2{margin-top:34px;font-size:19px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:12.5px}
 .hint{margin-top:4px;font-size:13.5px;color:var(--muted)}
+.ph-hint{margin-top:6px;padding-left:2px;font-size:12.5px;line-height:1.45}
 
 /* Schritt 1: Ticketart */
 .seg{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -297,7 +298,8 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
           <label class="fl"><input name="last" placeholder=" " autocomplete="family-name" required><span>Nachname</span></label>
         </div>
         <label class="fl"><input name="company" placeholder=" " autocomplete="organization"><span>Firma (optional)</span></label>
-        <label class="fl"><input name="phone" type="tel" placeholder=" " autocomplete="tel"><span>Telefon (optional)</span></label>
+        <div><label class="fl"><input name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required aria-describedby="phone-hint"><span>Handynummer</span></label>
+        <p class="hint ph-hint" id="phone-hint">Für den Versand deines Tickets und eine kurze Erinnerung vor dem Event. Keine Werbung, kein Spam.</p></div>
       </div>
       <div data-att></div>
 
@@ -474,7 +476,8 @@ form.querySelectorAll('input[name=type]').forEach(function(i){ i.addEventListene
 form.addEventListener('submit', function(e){
   e.preventDefault(); var ok = true;
   form.querySelectorAll('[required]').forEach(function(el){
-    var bad = el.type==='checkbox' ? !el.checked : !el.value.trim() || (el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));
+    var bad = el.type==='checkbox' ? !el.checked : !el.value.trim() || (el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))
+      || (el.name==='phone' && el.value.replace(/\D/g,'').length < 6);
     var wrap = el.closest('.fl'); if(wrap) wrap.classList.toggle('err', bad); if(bad && ok){ el.focus(); ok = false; }
   });
   if(!ok) return;

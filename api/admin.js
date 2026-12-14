@@ -166,7 +166,11 @@ module.exports = async function handler(req, res) {
   const b = req.method === 'POST' ? await jsonBody(req) : {};
   const promoCall = view === 'promos' || b.action === 'create_promo' || b.action === 'toggle_promo';
   if (promoCall && !configured()) return send(res, 503, { error: 'not_configured', what: 'stripe' });
-  if (!promoCall && !sbConfigured()) return send(res, 503, { error: 'not_configured', what: 'supabase' });
+  if (!promoCall && !sbConfigured()) {
+    const missing = ['SUPABASE_URL'].filter((k) => !process.env[k]);
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SECRET_KEY) missing.push('SUPABASE_SERVICE_ROLE_KEY');
+    return send(res, 503, { error: 'not_configured', what: 'supabase', missing, env: process.env.VERCEL_ENV || '' });
+  }
   try {
     if (req.method === 'GET' && view === 'promos') return send(res, 200, { live: isLive(), promos: await listPromos() });
     if (req.method === 'GET' && view === 'ticket') return send(res, 200, await ticketInfo(url.searchParams.get('code')));
@@ -196,6 +200,7 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     console.error('[admin]', e.status || '', e.message);
     if (promoCall && e.status && e.status < 500) return send(res, 400, { error: 'stripe_error', message: e.message });
-    return send(res, 502, { error: promoCall ? 'stripe_error' : 'db_error' });
+    /* Nur für eingeloggte Admins: Grund anzeigen (keine Schlüssel im Text) */
+    return send(res, 502, { error: promoCall ? 'stripe_error' : 'db_error', status: e.status || null, message: String(e.message || '').slice(0, 240), env: process.env.VERCEL_ENV || '' });
   }
 };

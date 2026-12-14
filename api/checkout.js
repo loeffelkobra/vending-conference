@@ -41,6 +41,8 @@ module.exports = async function handler(req, res) {
   const first = clean(b.first, 60), last = clean(b.last, 60), email = clean(b.email, 120).toLowerCase();
   if (!first || !last || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 400, { error: 'invalid_customer', message: 'Bitte Vorname, Nachname und eine gültige E-Mail angeben.' });
 
+  if (clean(b.phone, 30).replace(/\D/g, '').length < 6) return send(res, 400, { error: 'invalid_phone', message: 'Bitte gib deine Handynummer an. Wir brauchen sie für den Versand deines Tickets und die Erinnerung vor dem Event.' });
+
   const q = P.quote({ type: b.type, qty: b.qty, hotel: b.hotel, rooms: b.rooms });
   const pay = PAY_LABEL[b.pay] ? b.pay : 'card';
   const company = clean(b.company, 100), vatId = clean(b.vat_id, 30), phone = clean(b.phone, 30);
