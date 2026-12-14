@@ -48,3 +48,7 @@ alter table public.vs27_tickets enable row level security;
 
 -- Nachträglich ergänzt (idempotent):
 alter table public.vs27_orders add column if not exists upsell_status text, add column if not exists promo_code text, add column if not exists discount_total integer not null default 0;
+
+-- Dieses Projekt gibt neuen Tabellen standardmäßig keine Rechte für die API-Rollen.
+-- Nur der Server (service_role) darf lesen und schreiben; anon/authenticated bekommen nichts.
+grant select, insert, update, delete on table public.vs27_orders, public.vs27_tickets to service_role;
