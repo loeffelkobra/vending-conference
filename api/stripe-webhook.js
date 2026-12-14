@@ -9,39 +9,14 @@
  * die Tickets per E-Mail verschickt).
  */
 const { stripe, verifyWebhook, rawBody, send, siteUrl } = require('./_lib/stripe');
-const { ensureRefCode } = require('./_lib/referral');
-const { walletConfigured } = require('./_lib/wallet');
 const { loadSession, summarize } = require('./_lib/order');
 const { markUpsellFromSession } = require('./_lib/upsell');
-const { ticketsFor, syncOrder, ticketCode, guestName } = require('./_lib/tickets');
+const { syncOrder, ticketCode, guestName } = require('./_lib/tickets');
+const { sendTickets } = require('./_lib/delivery');
 const { deliver } = require('./_lib/fulfill');
 const { markOriginal } = require('./_lib/upsell');
 
-async function fulfillTickets(sid, site) {
-  const s = await loadSession(sid);
-  const pi = s.payment_intent;
-  const o = summarize(s);
-  /* Jede abgeschlossene Bestellung bekommt sofort Tickets, auch bei offener Überweisung */
-  await syncOrder(o, s).catch((e) => console.error('[webhook] supabase', e.message));
-  if (!pi || (pi.metadata && pi.metadata.fulfilled === '1')) return;
-  /* Eigener Empfehlungscode für die Mail (25 % für Freunde) */
-  const refCode = await ensureRefCode(o, s).catch((e) => { console.error('[webhook] ref', e.message); return ''; });
-  const wallet = walletConfigured();
-  await deliver({
-    kind: 'tickets', livemode: s.livemode, order: o.order, session_id: s.id,
-    first: o.first, last: o.last, email: o.email, company: o.company, phone: (s.metadata || {}).phone || '',
-    type: o.type, ticket: o.ticketName, qty: o.qty, hotel: o.hotel, rooms: o.rooms,
-    attendees: [{ name: o.first + ' ' + o.last, mail: o.email }].concat(o.attendees),
-    payment: o.payment, paid: o.paid, total: o.totals.total / 100, currency: 'EUR',
-    tickets: ticketsFor(o).map((t) => ({ idx: t.idx, name: t.label, named: !!t.name, code: t.code,
-      wallet_url: wallet ? site + '/api/wallet?session_id=' + s.id + '&t=' + t.idx : '' })),
-    wallet_url: wallet ? site + '/api/wallet?session_id=' + s.id : '',
-    thanks_url: site + '/entwurf-danke?session_id=' + s.id,
-    invoice_url: o.invoice && o.invoice.url, ref: (s.metadata || {}).ref || '',
-    ref_code: refCode || '', ref_link: refCode ? site + '/?ref=' + refCode : '',
-  });
-  await stripe('POST', '/payment_intents/' + pi.id, { metadata: { fulfilled: '1' } });
-}
+const fulfillTickets = (sid, site) => sendTickets(sid, site);
 
 async function fulfillUpsell(meta, amount, refId, setFlag) {
   const n = Number(meta.qty) || 0, base = Number(meta.orig_qty) || 0;
@@ -57,6 +32,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
   const raw = await rawBody(req);
   if (!verifyWebhook(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) {
+    console.warn('[webhook] Signatur ungültig: STRIPE_WEBHOOK_SECRET passt nicht zu diesem Stripe-Endpunkt' + (process.env.STRIPE_WEBHOOK_SECRET ? '' : ' (Variable fehlt)'));
     return send(res, 400, { error: 'invalid_signature' });
   }
   let evt;

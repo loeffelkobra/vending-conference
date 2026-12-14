@@ -10,7 +10,9 @@
  * Das Apple-Zwischenzertifikat (WWDR G4) ist in wallet-assets.js enthalten.
  */
 const crypto = require('crypto');
-const forge = require('node-forge');
+/* node-forge erst bei Bedarf laden: hält den Kaltstart von /api/order und dem Webhook klein */
+let _forge = null;
+const F = () => _forge || (_forge = require('node-forge'));
 const A = require('./wallet-assets');
 
 const EVENT = {
@@ -29,6 +31,7 @@ const pem = (v) => (/-----BEGIN/.test(v) ? v : Buffer.from(String(v).replace(/\s
 let signer = null;
 function loadSigner() {
   if (signer) return signer;
+  const forge = F();
   const e = process.env;
   let cert, key;
   if (e.APPLE_PASS_P12) {
@@ -53,6 +56,7 @@ function loadSigner() {
 /* PKCS#7 detached signature über manifest.json (so verlangt es Apple) */
 function sign(manifest) {
   const { cert, key, wwdr } = loadSigner();
+  const forge = F();
   const p7 = forge.pkcs7.createSignedData();
   p7.content = forge.util.createBuffer(manifest.toString('binary'));
   p7.addCertificate(cert);

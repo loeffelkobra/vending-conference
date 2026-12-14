@@ -7,15 +7,61 @@
  *   GET  ?view=promos                               Rabattcodes (aus Stripe)
  *   POST { action: "create_promo", code, kind: "percent"|"amount", value, scope: "all"|"basic"|"vip", max?, expires? }
  *   POST { action: "toggle_promo", id, active }      Rabattcode aktivieren / deaktivieren
+ *   GET  ?view=health                               Systemcheck: Variablen, Stripe-Webhook, Zustellung an Zapier
+ *   POST { action: "zapier_test" }                  Testdaten an FULFILLMENT_WEBHOOK_URL senden
+ *   POST { action: "resend", order_no }             Ticket-Payload einer Bestellung erneut an Zapier senden
  */
 const crypto = require('crypto');
-const { stripe, configured, send, jsonBody, isLive } = require('./_lib/stripe');
+const { stripe, configured, send, jsonBody, isLive, siteUrl } = require('./_lib/stripe');
 const P = require('./_lib/pricing');
 const R = require('./_lib/promo');
 const { loadSession, summarize } = require('./_lib/order');
 const { sb, sbConfigured } = require('./_lib/supabase');
 const { validCode, syncOrder, guestName } = require('./_lib/tickets');
 const REF = require('./_lib/referral');
+const { walletConfigured } = require('./_lib/wallet');
+const { deliver } = require('./_lib/fulfill');
+const { sendTickets } = require('./_lib/delivery');
+
+const WEBHOOK_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'invoice.paid'];
+
+/* Systemcheck: zeigt ohne Schlüssel-Werte, ob Webhook und Zapier-Zustellung eingerichtet sind */
+async function health(req) {
+  const e = process.env, site = siteUrl(req);
+  let host = ''; try { host = new URL(site).host; } catch (x) { /* egal */ }
+  let fhost = ''; try { fhost = e.FULFILLMENT_WEBHOOK_URL ? new URL(e.FULFILLMENT_WEBHOOK_URL).host : ''; } catch (x) { fhost = 'ungültige URL'; }
+  const out = {
+    env: e.VERCEL_ENV || '', site, host,
+    stripe: { key: configured(), live: isLive() },
+    webhookSecret: !!e.STRIPE_WEBHOOK_SECRET,
+    fulfillment: { set: !!e.FULFILLMENT_WEBHOOK_URL, host: fhost },
+    supabase: sbConfigured(), wallet: walletConfigured(), ticketSecret: !!e.TICKET_SECRET, siteUrl: e.SITE_URL || '',
+    endpoints: [], events: [], errors: [],
+  };
+  if (!configured()) return out;
+  const [eps, evs] = await Promise.all([
+    stripe('GET', '/webhook_endpoints', { limit: 30 }).catch((x) => { out.errors.push('webhook_endpoints: ' + x.message); return { data: [] }; }),
+    stripe('GET', '/events', { type: 'checkout.session.completed', limit: 15 }).catch((x) => { out.errors.push('events: ' + x.message); return { data: [] }; }),
+  ]);
+  out.endpoints = eps.data.map((w) => {
+    let u; try { u = new URL(w.url); } catch (x) { u = null; }
+    const ev = w.enabled_events || [];
+    return {
+      url: u ? u.origin + u.pathname + (u.searchParams.has('x-vercel-protection-bypass') ? '?x-vercel-protection-bypass=…' : '') : w.url,
+      status: w.status, livemode: w.livemode,
+      thisHost: !!u && u.host === host, pathOk: !!u && u.pathname.replace(/\/$/, '') === '/api/stripe-webhook',
+      bypass: !!u && u.searchParams.has('x-vercel-protection-bypass'),
+      missingEvents: ev.includes('*') ? [] : WEBHOOK_EVENTS.filter((x) => !ev.includes(x)),
+    };
+  });
+  const mine = evs.data.filter((x) => ((x.data.object || {}).metadata || {}).event === 'vs27' && (x.data.object.metadata || {}).kind === 'tickets').slice(0, 8);
+  out.events = await Promise.all(mine.map(async (x) => {
+    const cs = x.data.object;
+    const pi = typeof cs.payment_intent === 'string' ? await stripe('GET', '/payment_intents/' + cs.payment_intent, {}).catch(() => null) : null;
+    return { order: cs.metadata.order || '', created: x.created, pending: x.pending_webhooks, fulfilled: !!(pi && pi.metadata && pi.metadata.fulfilled === '1'), email: (cs.customer_details || {}).email || '' };
+  }));
+  return out;
+}
 
 /* Rangliste der Empfehlungen: Tickets aus Bestellungen, die mit einem Empfehlungscode gekauft wurden */
 function referrals(orders, isPaid) {
@@ -164,7 +210,10 @@ module.exports = async function handler(req, res) {
   const url = new URL(req.url, 'http://x');
   const view = url.searchParams.get('view');
   const b = req.method === 'POST' ? await jsonBody(req) : {};
-  const promoCall = view === 'promos' || b.action === 'create_promo' || b.action === 'toggle_promo';
+  if (req.method === 'GET' && view === 'health') {
+    try { return send(res, 200, await health(req)); } catch (x) { return send(res, 502, { error: 'health_error', message: String(x.message || '').slice(0, 240) }); }
+  }
+  const promoCall = view === 'promos' || b.action === 'create_promo' || b.action === 'toggle_promo' || b.action === 'zapier_test';
   if (promoCall && !configured()) return send(res, 503, { error: 'not_configured', what: 'stripe' });
   if (!promoCall && !sbConfigured()) {
     const missing = ['SUPABASE_URL'].filter((k) => !process.env[k]);
@@ -180,6 +229,28 @@ module.exports = async function handler(req, res) {
       if (b.action === 'toggle_promo' && /^promo_[A-Za-z0-9]+$/.test(b.id || '')) {
         const pc = await stripe('POST', '/promotion_codes/' + b.id, { active: !!b.active, expand: ['coupon'] });
         return send(res, 200, { ok: true, promo: R.view(pc) });
+      }
+      if (b.action === 'zapier_test') {
+        if (!process.env.FULFILLMENT_WEBHOOK_URL) return send(res, 400, { error: 'not_configured', message: 'FULFILLMENT_WEBHOOK_URL ist in dieser Vercel-Umgebung nicht gesetzt.' });
+        const site = siteUrl(req);
+        const r = await deliver({
+          kind: 'test', test: true, livemode: false, order: 'VS27-000000', session_id: 'cs_test_beispiel',
+          first: 'Max', last: 'Mustermann', email: 'max@example.com', company: 'Beispiel GmbH', phone: '+49 170 0000000',
+          type: 'basic', ticket: 'Basic-Ticket', qty: 2, hotel: false, rooms: 0, payment: 'Visa •••• 4242', paid: true, total: 105.91, currency: 'EUR',
+          attendees: [{ name: 'Max Mustermann', mail: 'max@example.com' }],
+          tickets: [{ idx: 1, name: 'Max Mustermann', named: true, code: 'VS27-000000-1-TEST', wallet_url: '' }, { idx: 2, name: 'Gast 2 von Max', named: false, code: 'VS27-000000-2-TEST', wallet_url: '' }],
+          wallet_url: '', thanks_url: site + '/entwurf-danke', invoice_url: '', ref: '', ref_code: 'MAX0000', ref_link: site + '/?ref=MAX0000',
+        }).catch((x) => ({ error: x.message }));
+        if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Zapier hat den Test abgelehnt (' + r.error.replace('fulfillment_webhook ', 'HTTP ') + '). Ist die URL der Catch-Hook richtig?' });
+        return send(res, 200, { ok: true, status: r.status });
+      }
+      if (b.action === 'resend' && /^VS27-\d{6}$/.test(b.order_no || '')) {
+        const row = (await sb('GET', 'vs27_orders?select=session_id&order_no=eq.' + b.order_no))[0];
+        if (!row || !row.session_id) return send(res, 404, { error: 'not_found', message: 'Bestellung nicht gefunden.' });
+        if (!process.env.FULFILLMENT_WEBHOOK_URL) return send(res, 400, { error: 'not_configured', message: 'FULFILLMENT_WEBHOOK_URL ist in dieser Vercel-Umgebung nicht gesetzt.' });
+        const r = await sendTickets(row.session_id, siteUrl(req), { force: true, resend: true }).catch((x) => ({ error: x.message }));
+        if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Senden fehlgeschlagen: ' + r.error.replace('fulfillment_webhook ', 'Zapier HTTP ') });
+        return send(res, 200, { ok: true, sent: r.sent, email: r.email });
       }
       if (b.action === 'mark_paid' && /^VS27-\d{6}$/.test(b.order_no || '')) {
         const patch = { paid_manually: !!b.paid, updated_at: new Date().toISOString() };

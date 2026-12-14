@@ -183,3 +183,16 @@ Bei Zahlungseingang einer Überweisung kommt zusätzlich `{"kind":"payment_recei
 | `js/vs-pdf.js`, `js/qrcode.js` | PDF (Proforma, Tickets) und QR-Codes im Browser |
 | `js/jsqr.min.js` | QR-Erkennung für den Scanner (jsQR, Apache-2.0) |
 | `supabase/vs27.sql` | Datenbankschema |
+
+## Fehlersuche: Zapier bekommt nichts
+
+Im Admin (`/admin`) unten auf **Systemcheck → Prüfen** klicken. Dort steht, getrennt nach Vercel-Umgebung:
+
+- ob `STRIPE_WEBHOOK_SECRET` und `FULFILLMENT_WEBHOOK_URL` gesetzt sind (nur ja/nein und der Host, keine Werte),
+- welche Webhook-Endpunkte im **Stripe-Konto des verwendeten Schlüssels** existieren (eine Stripe-Sandbox ist ein eigenes Konto: der Endpunkt muss in derselben Sandbox angelegt sein wie der `sk_test`-Schlüssel),
+- ob bei den letzten Käufen der Webhook angekommen ist und die Bestellung an Zapier übergeben wurde.
+
+**Test an Zapier senden** schickt eine Beispielbestellung (`kind: "test"`, Bestellung `VS27-000000`) an die Catch-Hook, praktisch zum Einrichten der Zap-Felder.
+In jeder Bestellung (Zeile aufklappen) gibt es **Ticket-Mail erneut senden**, z. B. für Käufe, die vor dem Einrichten des Webhooks passiert sind (`resend: true` im Payload).
+
+HTTP-Status in Stripe (Entwickler → Webhooks → Endpunkt → Ereignis): 401/403 = Vercel-Schutz (Bypass-Parameter fehlt), 400 = falsches `whsec_`, 404 = falsche URL, 500 = Fehler beim Verarbeiten (Vercel-Logs: Zeilen mit `[webhook]` / `[fulfill]`).

@@ -57,11 +57,14 @@ async function syncOrder(o, s) {
     promo_code: o.promo || null, discount_total: o.totals.discount || 0,
     ref: (s.metadata || {}).ref || null,
   }], 'resolution=merge-duplicates,return=minimal');
-  if (paid) await sb('PATCH', 'vs27_orders?order_no=eq.' + encodeURIComponent(o.order) + '&paid_at=is.null', { paid_at: new Date().toISOString() }, 'return=minimal');
-  /* Tickets nur neu anlegen, nie überschreiben (Namen können später im Admin geändert werden) */
-  await sb('POST', 'vs27_tickets?on_conflict=code', ticketsFor(o).map((t) => ({
-    code: t.code, order_no: o.order, idx: t.idx, name: t.name || null, email: t.email || null, ticket_type: o.type, is_upsell: t.is_upsell,
-  })), 'resolution=ignore-duplicates,return=minimal');
+  /* paid_at setzen und Tickets anlegen laufen parallel (spart eine Runde zur Datenbank) */
+  await Promise.all([
+    paid ? sb('PATCH', 'vs27_orders?order_no=eq.' + encodeURIComponent(o.order) + '&paid_at=is.null', { paid_at: new Date().toISOString() }, 'return=minimal') : null,
+    /* Tickets nur neu anlegen, nie überschreiben (Namen können später im Admin geändert werden) */
+    sb('POST', 'vs27_tickets?on_conflict=code', ticketsFor(o).map((t) => ({
+      code: t.code, order_no: o.order, idx: t.idx, name: t.name || null, email: t.email || null, ticket_type: o.type, is_upsell: t.is_upsell,
+    })), 'resolution=ignore-duplicates,return=minimal'),
+  ]);
   return true;
 }
 

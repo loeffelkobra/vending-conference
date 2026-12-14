@@ -189,6 +189,17 @@ th.num{text-align:right}
 .sm{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
 .sm.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 tr.det td{background:#FBFBFC;padding:10px 18px 16px}
+.hc{display:grid;gap:10px;margin-top:14px}
+.hc-i{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13.5px;line-height:1.45}
+.hc-i b{display:block}
+.hc-i span{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.hc-i i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
+.hc-i.ok i{background:var(--green-soft);color:var(--green)}
+.hc-i.warn i{background:var(--amber-soft);color:var(--amber)}
+.hc-i.bad i{background:var(--red-soft);color:var(--red)}
+.hc-h{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.hc-msg{font-size:13px;margin-left:4px}
+.att-act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
 .att{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .att div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px}
 .att code{font-size:11.5px;color:var(--muted)}
@@ -353,6 +364,16 @@ tr.det td{background:#FBFBFC;padding:10px 18px 16px}
     </table></div>
     <div class="empty" data-rempty hidden>Noch keine Käufe über Empfehlungscodes.</div>
   </section>
+  <section class="card promos" data-health>
+    <div class="oh">
+      <div><h2>Systemcheck <span class="tag">Webhook &amp; Zapier</span></h2><p>Prüft, ob Stripe Bestellungen an diese Seite meldet und ob die Ticket-Mails an Zapier rausgehen. Zeigt keine Schlüssel an.</p></div>
+      <div class="sp"></div>
+      <button class="btn ghost" type="button" data-hrun>Prüfen</button>
+      <button class="btn" type="button" data-ztest>Test an Zapier senden</button>
+    </div>
+    <span class="hc-msg" data-hmsg></span>
+    <div class="hc" data-hout></div>
+  </section>
 </main>
 
 <button class="fab" type="button" data-scan data-auth hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="7" width="4" height="4" rx=".5"/><rect x="7" y="13" width="4" height="4" rx=".5"/><path d="M13 13h1.5v1.5M17 17h-1.5v-1.5M17 13v.01M13 17v.01"/></svg>QR scannen</button>
@@ -482,7 +503,7 @@ function rows(){
       + '<td class="num c-qty">'+o.tickets+' Pers.'+(o.hotel_rooms ? ' <span title="Hotelzimmer" style="color:var(--muted)">· '+o.hotel_rooms+' DZ</span>' : '')+'</td>'
       + '<td class="c-pay">'+esc(o.pay_method || '')+'</td>'
       + '<td class="num c-amt">'+eur(o.total)+'</td><td class="c-st">'+status(o.paid)+'</td><td class="c-act num">'+act+'</td></tr>';
-    if(open[o.order_no]) h += '<tr class="det"><td colspan="9"><div class="att">'+(o.attendees||[]).map(function(a, i){ return '<div><span><b>'+(i+1)+'.</b> '+(a.name ? esc(a.name) : '<span style="color:var(--muted)">Name offen</span>')+'</span><code>'+esc(a.code)+'</code></div>'; }).join('')+'</div></td></tr>';
+    if(open[o.order_no]) h += '<tr class="det"><td colspan="9"><div class="att">'+(o.attendees||[]).map(function(a, i){ return '<div><span><b>'+(i+1)+'.</b> '+(a.name ? esc(a.name) : '<span style="color:var(--muted)">Name offen</span>')+'</span><code>'+esc(a.code)+'</code></div>'; }).join('')+'<div class="att-act"><button class="sm" type="button" data-resend="'+esc(o.order_no)+'">Ticket-Mail erneut senden</button><span>Schickt die Bestellung noch einmal an Zapier.</span></div></div></td></tr>';
     return h;
   }).join('');
 }
@@ -504,7 +525,72 @@ $('[data-rows]').addEventListener('click', function(e){
   var p = e.target.closest('[data-pay]'), u = e.target.closest('[data-unpay]');
   if(p){ e.stopPropagation(); return markPaid(p.getAttribute('data-pay'), true); }
   if(u){ e.stopPropagation(); return markPaid(u.getAttribute('data-unpay'), false); }
+  var rs = e.target.closest('[data-resend]');
+  if(rs){ e.stopPropagation(); return resend(rs); }
   var tr = e.target.closest('tr.o'); if(tr){ var no = tr.getAttribute('data-o'); open[no] = !open[no]; rows(); }
+});
+/* ---------- Ticket-Mail erneut senden / Systemcheck ---------- */
+function resend(btn){
+  var no = btn.getAttribute('data-resend');
+  if(demo){ alert('Im Demo-Modus wird nichts gesendet.'); return; }
+  if(!confirm('Ticket-Mail für ' + no + ' noch einmal an Zapier senden? Der Käufer bekommt die Mail dann ggf. doppelt.')) return;
+  btn.disabled = true; btn.textContent = 'Sende …';
+  api('', { action:'resend', order_no:no }).then(function(d){
+    btn.disabled = false; btn.textContent = d.ok ? 'Gesendet ✓' : 'Ticket-Mail erneut senden';
+    if(!d.ok) alert(d.message || 'Das hat nicht geklappt.');
+  });
+}
+function hItem(cls, title, text){ return '<div class="hc-i '+cls+'"><i>'+(cls==='ok'?'✓':cls==='warn'?'!':'✕')+'</i><div><b>'+esc(title)+'</b>'+(text ? '<span>'+text+'</span>' : '')+'</div></div>'; }
+function health(){
+  var out = $('[data-hout]'), msg = $('[data-hmsg]');
+  msg.textContent = 'Prüfe …'; out.innerHTML = '';
+  api('?view=health').then(function(h){
+    msg.textContent = '';
+    if(h._s !== 200){ msg.textContent = h.message || ('Fehler (Status ' + h._s + ')'); return; }
+    var envName = h.env === 'production' ? 'Production' : h.env === 'preview' ? 'Preview' : (h.env || 'lokal'), html = [];
+    html.push('<div class="hc-h">Vercel-Variablen · ' + esc(envName) + '</div>');
+    html.push(h.stripe.key ? hItem('ok', 'Stripe-Schlüssel', h.stripe.live ? 'Live-Modus (sk_live)' : 'Testmodus (sk_test)') : hItem('bad', 'STRIPE_SECRET_KEY fehlt'));
+    html.push(h.webhookSecret ? hItem('ok', 'STRIPE_WEBHOOK_SECRET gesetzt', 'Muss das Signing Secret (whsec_…) genau des Endpunkts unten sein.') : hItem('bad', 'STRIPE_WEBHOOK_SECRET fehlt', 'Ohne ihn lehnt die Seite jeden Stripe-Webhook ab (400).'));
+    html.push(h.fulfillment.set ? hItem('ok', 'FULFILLMENT_WEBHOOK_URL gesetzt', 'Ziel: ' + esc(h.fulfillment.host)) : hItem('bad', 'FULFILLMENT_WEBHOOK_URL fehlt', 'Ohne sie wird nichts an Zapier geschickt. In Vercel für ' + esc(envName) + ' eintragen und neu deployen.'));
+    html.push(h.supabase ? hItem('ok', 'Supabase verbunden') : hItem('bad', 'Supabase fehlt'));
+    html.push(h.ticketSecret ? hItem('ok', 'TICKET_SECRET gesetzt') : hItem('warn', 'TICKET_SECRET fehlt', 'Für Live unbedingt setzen.'));
+    html.push(h.wallet ? hItem('ok', 'Apple Wallet eingerichtet') : hItem('warn', 'Apple Wallet noch nicht eingerichtet', 'Button zeigt „folgt in Kürze“.'));
+    html.push('<div class="hc-h">Stripe-Webhook · Endpunkte in diesem Stripe-Konto (' + (h.stripe.live ? 'Live' : 'Test/Sandbox') + ')</div>');
+    var eps = h.endpoints || [], match = eps.filter(function(w){ return w.thisHost && w.pathOk; });
+    if(!eps.length) html.push(hItem('bad', 'Kein Webhook-Endpunkt in diesem Stripe-Konto', 'Der Endpunkt muss im selben Konto/Sandbox angelegt sein wie der Schlüssel. Ziel: ' + esc(h.site) + '/api/stripe-webhook'));
+    else if(!match.length) html.push(hItem('warn', 'Kein Endpunkt zeigt auf diese Adresse', 'Erwartet: ' + esc(h.site) + '/api/stripe-webhook' + (h.env === 'preview' ? '?x-vercel-protection-bypass=…' : '') + '. Wenn der Admin über eine andere Adresse geöffnet ist als im Webhook eingetragen (z. B. Branch- statt Deployment-URL), kann das trotzdem passen.'));
+    eps.forEach(function(w){
+      var probs = [];
+      if(!w.thisHost) probs.push('anderer Host');
+      if(!w.pathOk) probs.push('Pfad ist nicht /api/stripe-webhook');
+      if(w.status !== 'enabled') probs.push('deaktiviert');
+      if(w.thisHost && h.env === 'preview' && !w.bypass) probs.push('Bypass-Parameter fehlt: solange der Vercel-Schutz aktiv ist, wird Stripe abgewiesen (401)');
+      if(w.missingEvents.length) probs.push('fehlende Ereignisse: ' + w.missingEvents.join(', '));
+      var cls = !w.thisHost ? 'warn' : probs.length ? 'bad' : 'ok';
+      html.push(hItem(cls, w.url, probs.length ? probs.join(' · ') : 'passt'));
+    });
+    html.push('<div class="hc-h">Letzte Käufe · wurden sie zugestellt?</div>');
+    var ev = h.events || [];
+    if(!ev.length) html.push(hItem('warn', 'Noch keine Käufe in diesem Stripe-Konto gefunden'));
+    ev.forEach(function(x){
+      var when = new Date(x.created * 1000).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+      if(x.fulfilled) html.push(hItem('ok', x.order + ' · ' + when, 'Webhook verarbeitet, an Zapier übergeben.'));
+      else if(x.pending) html.push(hItem('bad', x.order + ' · ' + when, 'Stripe konnte den Webhook noch nicht zustellen (' + x.pending + ' offen). In Stripe unter Entwickler → Webhooks → Endpunkt → Ereignisse steht der HTTP-Status: 401/403 = Vercel-Schutz/Bypass, 400 = falsches whsec_, 404 = falsche URL, 500 = Fehler beim Verarbeiten (z. B. Zapier).'));
+      else html.push(hItem('bad', x.order + ' · ' + when, 'Stripe hat zugestellt, aber nicht an Zapier gesendet. Meist fehlte FULFILLMENT_WEBHOOK_URL oder der Webhook ging an eine andere Umgebung. Bestellung öffnen → „Ticket-Mail erneut senden“.'));
+    });
+    if(h.errors && h.errors.length) html.push(hItem('warn', 'Stripe-Abfrage unvollständig', esc(h.errors.join(' · '))));
+    out.innerHTML = html.join('');
+  });
+}
+$('[data-hrun]').addEventListener('click', function(){ if(demo){ $('[data-hmsg]').textContent = 'Im Demo-Modus nicht verfügbar.'; return; } health(); });
+$('[data-ztest]').addEventListener('click', function(){
+  var b = this, msg = $('[data-hmsg]');
+  if(demo){ msg.textContent = 'Im Demo-Modus nicht verfügbar.'; return; }
+  b.disabled = true; msg.textContent = 'Sende Testdaten …';
+  api('', { action:'zapier_test' }).then(function(d){
+    b.disabled = false;
+    msg.textContent = d.ok ? 'Zapier hat die Testdaten angenommen (HTTP ' + d.status + '). In Zapier beim Catch-Hook „Test trigger“ klicken: die Beispielbestellung VS27-000000 sollte erscheinen.' : (d.message || 'Das hat nicht geklappt.');
+  });
 });
 /* ---------- Ticket prüfen: gemeinsame Ergebniskarte für Formular und Scanner ---------- */
 var CODE_RE = /VS27-\d{6}-\d{2}-[A-Z0-9]{6}/i;
