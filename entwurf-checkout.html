@@ -141,6 +141,8 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .fl{position:relative;display:block}
 .fl input,.fl select{width:100%;height:52px;padding:20px 14px 6px;border:1px solid var(--line2);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;appearance:none}
 .fl span{position:absolute;left:15px;top:16px;font-size:15px;color:var(--muted);pointer-events:none;transition:all .15s}
+/* iPhone zoomt bei Eingabefeldern unter 16px automatisch hinein */
+@media(max-width:900px),(pointer:coarse){.fl input,.fl select{font-size:16px}}
 .fl input:focus,.fl select:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .fl input:focus + span,.fl input:not(:placeholder-shown) + span,.fl select + span{top:7px;font-size:11.5px}
 .fl.err input{border-color:#D4351C;box-shadow:0 0 0 1px #D4351C}
