@@ -238,6 +238,9 @@ a{color:inherit;text-decoration:none}
 .x-toast{position:absolute;left:50%;top:calc(50% + 86px);z-index:3;transform:translateX(-50%);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(8,7,10,.8);border:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .3s}
 .x-movie.msg .x-toast{opacity:1}
+/* läuft das Video: Overlay weg, damit Pause, Ton, Vollbild usw. bedienbar sind */
+.x-movie.playing{cursor:auto}
+.x-movie.playing::after{display:none}
 
 /* Programm (Bento) */
 .x-bento{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
@@ -1071,11 +1074,13 @@ if(nav&&hero&&'IntersectionObserver' in window){
 var mv=document.getElementById('movie');
 function playMovie(){
   var v=mv.getAttribute('data-video');
+  if(mv.classList.contains('playing')) return;
   if(!v){ mv.classList.add('msg'); setTimeout(function(){ mv.classList.remove('msg'); },2200); return; }
+  mv.classList.add('playing'); mv.removeAttribute('role'); mv.removeAttribute('tabindex');
   mv.innerHTML = /\.mp4($|\?)/.test(v) ? '<video src="'+v+'" poster="/img/galerie/vs26-110.webp" controls autoplay playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>'
     : '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?autoplay=1&rel=0" title="Aftermovie" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
 }
-if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playMovie(); } }); }
+if(mv){ mv.addEventListener('click',playMovie); mv.addEventListener('keydown',function(e){ if(!mv.classList.contains('playing') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); playMovie(); } }); }
 /* Story-Ringe springen zum passenden Handy */
 (function(){
   /* Stimmen: passen alle Handys auf den Bildschirm -> zentriert. Sonst Endlos-Scroll (läuft langsam, per Wischen/Ziehen steuerbar). */
