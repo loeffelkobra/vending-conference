@@ -890,7 +890,6 @@ function health(){
     html.push(h.fulfillment.set ? hItem('ok', 'FULFILLMENT_WEBHOOK_URL gesetzt', 'Ziel: ' + esc(h.fulfillment.host)) : hItem('bad', 'FULFILLMENT_WEBHOOK_URL fehlt', 'Ohne sie wird nichts an Zapier geschickt. In Vercel für ' + esc(envName) + ' eintragen und neu deployen.'));
     html.push(h.supabase ? hItem('ok', 'Supabase verbunden') : hItem('bad', 'Supabase fehlt'));
     html.push(h.ticketSecret ? hItem('ok', 'TICKET_SECRET gesetzt') : hItem('warn', 'TICKET_SECRET fehlt', 'Für Live unbedingt setzen.'));
-    html.push(h.bank ? hItem('ok', 'Bankverbindung für Überweisung gesetzt', 'Steht auf der Proforma-Rechnung.') : hItem('warn', 'Überweisung ausgeblendet', 'BANK_IBAN (und BANK_BIC, BANK_HOLDER) in Vercel eintragen, dann bietet der Checkout Überweisung an.'));
     html.push('<div class="hc-h">Stripe-Webhook · Endpunkte in diesem Stripe-Konto (' + (h.stripe.live ? 'Live' : 'Test/Sandbox') + ')</div>');
     var eps = h.endpoints || [], match = eps.filter(function(w){ return w.thisHost && w.pathOk; });
     if(!eps.length) html.push(hItem('bad', 'Kein Webhook-Endpunkt in diesem Stripe-Konto', 'Der Endpunkt muss im selben Konto/Sandbox angelegt sein wie der Schlüssel. Ziel: ' + esc(h.site) + '/api/stripe-webhook'));

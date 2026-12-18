@@ -77,6 +77,8 @@ alter table public.vs27_orders
   add column if not exists invoice_url    text,
   add column if not exists invoice_pdf    text,
   add column if not exists invoice_number text;
+/* Ticket-Mail genau einmal: wer die Spalte zuerst setzt (Webhook oder Danke-Seite), verschickt */
+alter table public.vs27_orders add column if not exists tickets_sent_at timestamptz;
 create unique index if not exists vs27_orders_access_token_uidx on public.vs27_orders(access_token);
 -- payment_status: paid | unpaid (Stripe) | pending (Überweisung, im Admin "Prüfen")
 alter table public.vs27_tickets add column if not exists cancelled_at timestamptz;

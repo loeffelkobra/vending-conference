@@ -9,7 +9,7 @@ const { loadSession, summarize } = require('./order');
 const { ticketsFor, syncOrder } = require('./tickets');
 const { deliver } = require('./fulfill');
 const D = require('./direct');
-const { sb } = require('./supabase');
+const { sb, sbConfigured } = require('./supabase');
 
 function ticketPayload(s, o, site, refCode) {
   const wallet = walletConfigured();
@@ -37,11 +37,24 @@ async function sendTickets(sid, site, opts) {
   /* Jede abgeschlossene Bestellung bekommt sofort Tickets, auch bei offener Überweisung */
   await syncOrder(o, s).catch((e) => console.error('[delivery] supabase', e.message));
   if (!pi || (!opts.force && pi.metadata && pi.metadata.fulfilled === '1')) return { sent: false, order: o.order, reason: 'already' };
-  /* Eigener Empfehlungscode für die Mail (25 % für Freunde) */
-  const refCode = await ensureRefCode(o, s).catch((e) => { console.error('[delivery] ref', e.message); return ''; });
-  const payload = ticketPayload(s, o, site, refCode);
-  if (opts.resend) payload.resend = true;
-  await deliver(payload);
+  /* Sperre in Supabase: Stripe-Webhook und Danke-Seite können gleichzeitig kommen, gesendet wird nur einmal */
+  const q = 'vs27_orders?order_no=eq.' + encodeURIComponent(o.order);
+  let claimed = false;
+  if (!opts.force && sbConfigured()) {
+    const won = await sb('PATCH', q + '&tickets_sent_at=is.null', { tickets_sent_at: new Date().toISOString() }, 'return=representation').catch((e) => { console.error('[delivery] claim', e.message); return null; });
+    if (won && !won.length) return { sent: false, order: o.order, reason: 'already' };
+    claimed = !!(won && won.length);
+  }
+  const release = () => claimed ? sb('PATCH', q, { tickets_sent_at: null }, 'return=minimal').catch(() => {}) : null;
+  try {
+    /* Eigener Empfehlungscode für die Mail (25 % für Freunde) */
+    const refCode = await ensureRefCode(o, s).catch((e) => { console.error('[delivery] ref', e.message); return ''; });
+    const payload = ticketPayload(s, o, site, refCode);
+    if (opts.resend) payload.resend = true;
+    const r = await deliver(payload);
+    /* Zapier-URL fehlt: nicht als versendet merken, damit es später nachgeholt wird */
+    if (r && r.skipped) { await release(); return { sent: false, order: o.order, reason: 'no_webhook_url' }; }
+  } catch (e) { await release(); throw e; }
   await stripe('POST', '/payment_intents/' + pi.id, { metadata: { fulfilled: '1' } });
   return { sent: true, order: o.order, email: o.email };
 }

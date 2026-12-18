@@ -16,17 +16,10 @@ const TOKEN_RE = /^[a-f0-9]{40}$/;
 const validToken = (t) => typeof t === 'string' && TOKEN_RE.test(t);
 const enc = encodeURIComponent;
 
-/* Bankverbindung für Überweisungen (Vercel-Variablen). Ohne gültige IBAN ist Überweisung im Checkout aus. */
+/* Bankverbindung für Überweisungen (steht auf Proforma-Rechnung, Danke-Seite und in der Mail) */
+const BANK = { holder: 'SpätiMat GmbH', iban: 'DE25 1606 0122 0100 1668 47', bic: 'GENODEF1PER', bank: 'Volks- und Raiffeisenbank Prignitz' };
 function bank() {
-  const e = process.env;
-  const iban = String(e.BANK_IBAN || '').replace(/\s+/g, '').toUpperCase();
-  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return null;
-  return {
-    holder: String(e.BANK_HOLDER || 'SpätiMat GmbH').trim(),
-    iban: iban.replace(/(.{4})/g, '$1 ').trim(),
-    bic: String(e.BANK_BIC || '').replace(/\s+/g, '').toUpperCase(),
-    bank: String(e.BANK_NAME || '').trim(),
-  };
+  return Object.assign({}, BANK);
 }
 
 /* Wie oft wurde ein Rabattcode in Bestellungen ohne Stripe benutzt? (Stripe zählt nur seine eigenen) */

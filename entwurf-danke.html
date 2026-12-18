@@ -598,7 +598,7 @@ var grand = Math.round((total + (D.upQty ? upNet + upVat : 0))*100)/100;
 /* Bankdaten kommen nur vom Server (nie Platzhalter); Demo ohne Server zeigt eine Beispiel-IBAN */
 var tr = D.transfer ? { iban:D.transfer.iban, bic:D.transfer.bic, holder:D.transfer.holder, bank:D.transfer.bank, reference:D.transfer.reference, amount: cents(D.transfer.amount), url:D.transfer.url,
     parts:(D.transfer.parts||[]).map(function(p){ return {label:p.label, amount:cents(p.amount)}; }) }
-  : (!D.paid && isTransfer ? { holder:'SpätiMat GmbH', iban: D.sid ? '' : 'DE00 0000 0000 0000 0000 00', bic:'', reference:order, amount:grand, parts:null } : null);
+  : (!D.paid && isTransfer ? { holder:'SpätiMat GmbH', iban: D.sid ? '' : 'DE25 1606 0122 0100 1668 47', bic:'GENODEF1PER', reference:order, amount:grand, parts:null } : null);
 var PF = { order:order, date:D.date, first:first, last:last, email:email, company:D.company, vatId:D.vatId, street:D.street, zip:D.zip, city:D.city, country:D.country,
   type:type, tname:PK.name, qty:D.qty, hotel:hotel, rooms:rooms, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH, upQty:D.upQty||0, upNet:upNet, upVat:upVat, disc:D.disc||0, promo:D.promo||'',
   paid:D.paid, payMethod:pay, transfer:tr, tickets:TL };

@@ -14,7 +14,7 @@ const { sbConfigured } = require('./_lib/supabase');
 const { ensureRefCode } = require('./_lib/referral');
 const { walletConfigured } = require('./_lib/wallet');
 const { deliver } = require('./_lib/fulfill');
-const { directRefCode } = require('./_lib/delivery');
+const { directRefCode, sendTickets } = require('./_lib/delivery');
 const D = require('./_lib/direct');
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -108,6 +108,13 @@ module.exports = async function handler(req, res) {
       orderFlags(o.order),
     ]);
     o.cancelled = !!flags.cancelled;
+    /* Sicherheitsnetz: Ticket-Mail noch nicht raus (z. B. Stripe-Webhook gescheitert)? Dann jetzt senden.
+       Doppelt geht nicht: Supabase-Sperre in sendTickets. */
+    const pim0 = (s.payment_intent && s.payment_intent.metadata) || {};
+    if (pim0.fulfilled !== '1' && !o.cancelled && sbConfigured()) {
+      const r = await sendTickets(s.id, siteUrl(req)).catch((e) => { console.error('[order] tickets fallback', o.order, e.message); return null; });
+      if (r && r.sent) { console.warn('[order] Ticket-Mail über Danke-/Upsell-Seite nachgeholt (Webhook kam nicht an):', o.order); s = await loadSession(sid); }
+    }
     if (flags.paidManually && !o.paid) { o.paid = true; o.mainPaid = true; o.transfer = null; }
     o.tickets = (await ticketsCurrent(o)).map(ticketView);
     /* Empfehlungscode nur für die Danke-Seite anlegen (Upsell-Seite soll schnell bleiben) */
