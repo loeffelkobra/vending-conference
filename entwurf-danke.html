@@ -363,7 +363,6 @@ body.ld h1 .am{width:min(70%,460px);height:.78em;margin:.12em auto 0;border-radi
         <div class="tks" data-tickets></div>
         <div class="tk-act">
           <a class="btn2 dark" href="#" data-print data-print-l><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>Tickets als PDF</a>
-          <a class="btn2" href="#" data-wallet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Zu Apple Wallet</a>
           <a class="btn2" href="#" data-ics><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>In den Kalender</a>
         </div>
       </section>
@@ -447,7 +446,7 @@ body.ld h1 .am{width:min(70%,460px);height:.78em;margin:.12em auto 0;border-radi
 <dialog class="nm-dlg" data-nm aria-labelledby="nm-h">
   <form data-nm-form novalidate>
     <div class="nm-h"><h2 id="nm-h">Teilnehmer eintragen</h2><button type="button" class="x" data-nm-close aria-label="Schließen">×</button></div>
-    <p class="nm-p">Trag ein, wer welches Ticket nutzt. Der Name steht dann auf dem Ticket, im PDF und in Apple Wallet. Du kannst das jederzeit wieder ändern.</p>
+    <p class="nm-p">Trag ein, wer welches Ticket nutzt. Der Name steht dann auf dem Ticket, und im PDF. Du kannst das jederzeit wieder ändern.</p>
     <div class="nm-list" data-nm-list></div>
     <p class="nm-err" data-nm-err role="alert"></p>
     <div class="nm-act"><button class="btn2 dark" type="submit" data-nm-save>Speichern</button><button class="btn2" type="button" data-nm-close>Abbrechen</button></div>
@@ -503,7 +502,7 @@ function fromApi(o){
     upPending: up.status === 'pending', disc: cents(t.discount || 0), promo: o.promo || '',
     transfer:o.transfer, invoice:o.invoice, tickets:o.tickets, upUnit: cents(up.unit || 0),
     company:o.company, vatId:o.vat_id, street:o.street, zip:o.zip, city:o.city, country:o.country,
-    refCode:o.refCode || '', wallet:!!o.wallet, namesEditable:o.namesEditable !== false, sid:sid || tok,
+    refCode:o.refCode || '', namesEditable:o.namesEditable !== false, sid:sid || tok,
     acc: o.access || (tok ? 'o=' + tok : 'session_id=' + sid), direct:!!o.direct, cancelled:!!o.cancelled, transferPay:!!o.transferPay,
     date: o.created ? new Date(o.created*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '' };
 }
@@ -681,20 +680,13 @@ nb.addEventListener('click', function(){ if(navigator.share) navigator.share({ti
 var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpaetiMat//Vending Summit//DE','BEGIN:VEVENT','UID:vs27-'+order+'@summit.spaetimat.com','DTSTAMP:20261201T000000Z',
   'DTSTART;TZID=Europe/Berlin:20270612T083000','DTEND;TZID=Europe/Berlin:20270612T183000','SUMMARY:Vending Summit 2027','LOCATION:Dorfstraße 80/81\\, 19348 Düpow','DESCRIPTION:Dein Ticket hast du per E-Mail bekommen.','END:VEVENT','END:VCALENDAR'].join('\r\n');
 document.querySelectorAll('[data-ics]').forEach(function(a){ a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'vending-summit-2027.ics'; });
-/* Apple Wallet: ein Ticket als .pkpass, mehrere als Bündel (Wallet fragt "Alle hinzufügen") */
-var walletUrl = function(idx){ return '/api/wallet?' + D.acc + (idx ? '&t=' + idx : ''); };
-document.querySelectorAll('[data-wallet]').forEach(function(a){
-  if(D.wallet && D.sid){ a.href = walletUrl(); a.lastChild.textContent = TL.length > 1 ? 'Alle zu Apple Wallet' : 'Zu Apple Wallet'; }
-  else if(D.sid) a.style.display = 'none'; /* Apple-Wallet-Zertifikat fehlt noch: Button ausblenden statt Hinweis */
-  else a.addEventListener('click', function(e){ e.preventDefault(); alert(D.sid ? 'Apple Wallet folgt in Kürze. Bis dahin: Ticket als PDF speichern oder den QR-Code hier auf dem Handy zeigen.' : 'Entwurf: Apple Wallet funktioniert nur mit einer echten Bestellung.'); });
-});
 /* Teilnehmer eintragen */
 var dlg = document.querySelector('[data-nm]'), nmList = document.querySelector('[data-nm-list]'), nmErr = document.querySelector('[data-nm-err]');
 function openNames(e){ if(e) e.preventDefault();
   nmErr.textContent = '';
   nmList.innerHTML = TL.map(function(t){
     return '<div class="nm-row" data-idx="'+t.idx+'"><div class="k"><span>Ticket '+t.idx+(t.idx===1?' · Käufer':'')+'</span>'
-      + (D.wallet && D.sid ? '<a href="'+walletUrl(t.idx)+'">Zu Apple Wallet</a>' : '') + '</div>'
+      + '</div>'
       + '<input name="n" autocomplete="off" maxlength="80" aria-label="Name Ticket '+t.idx+'" placeholder="'+esc(t.named ? 'Vor- und Nachname' : t.name)+'" value="'+esc(t.named ? t.name : '')+'">'
       + '<input name="m" type="email" autocomplete="off" maxlength="120" aria-label="E-Mail Ticket '+t.idx+' (optional)" placeholder="E-Mail (optional)" value="'+esc(t.email || '')+'"></div>';
   }).join('');
