@@ -909,14 +909,26 @@ function health(){
     if(!ev.length) html.push(hItem('warn', 'Noch keine Käufe in diesem Stripe-Konto gefunden'));
     ev.forEach(function(x){
       var when = new Date(x.created * 1000).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
-      if(x.fulfilled) html.push(hItem('ok', x.order + ' · ' + when, 'Webhook verarbeitet, an Zapier übergeben.'));
-      else if(x.pending) html.push(hItem('bad', x.order + ' · ' + when, 'Stripe konnte den Webhook noch nicht zustellen (' + x.pending + ' offen). In Stripe unter Entwickler → Webhooks → Endpunkt → Ereignisse steht der HTTP-Status: 401/403 = Vercel-Schutz/Bypass, 400 = falsches whsec_, 404 = falsche URL, 500 = Fehler beim Verarbeiten (z. B. Zapier).'));
-      else html.push(hItem('bad', x.order + ' · ' + when, 'Stripe hat zugestellt, aber nicht an Zapier gesendet. Meist fehlte FULFILLMENT_WEBHOOK_URL oder der Webhook ging an eine andere Umgebung. Bestellung öffnen → „Ticket-Mail erneut senden“.'));
+      var btn = '<button class="sm go" type="button" data-deliver="'+esc(x.session_id || '')+'" style="margin-top:8px">Ticket-Mail jetzt senden</button>';
+      if(x.fulfilled && !x.pending) html.push(hItem('ok', x.order + ' · ' + when, 'Webhook verarbeitet, Ticket-Mail an Zapier übergeben.'));
+      else if(x.fulfilled) html.push(hItem('warn', x.order + ' · ' + when, 'Ticket-Mail ist raus (über die Danke-Seite bzw. den Admin). Den Stripe-Webhook dazu hat Stripe aber noch nicht zustellen können (' + x.pending + ' offen) – siehe Hinweis unten.'));
+      else if(x.pending) html.push(hItem('bad', x.order + ' · ' + when, 'Ticket-Mail noch nicht raus: Stripe konnte den Webhook nicht zustellen (' + x.pending + ' offen) und versucht es später erneut. Ursache in Stripe unter Entwickler → Webhooks → Endpunkt → Ereignisse (HTTP-Status: 400 = falsches whsec_, 401/403 = Vercel-Schutz, 404 = falsche URL, 500 = Fehler z. B. bei Zapier).<br>' + btn));
+      else html.push(hItem('bad', x.order + ' · ' + when, 'Stripe hat zugestellt, aber nichts an Zapier gesendet (meist fehlte FULFILLMENT_WEBHOOK_URL).<br>' + btn));
     });
     if(h.errors && h.errors.length) html.push(hItem('warn', 'Stripe-Abfrage unvollständig', esc(h.errors.join(' · '))));
     out.innerHTML = html.join('');
   });
 }
+$('[data-hout]').addEventListener('click', function(e){
+  var b = e.target.closest('[data-deliver]'); if(!b) return;
+  if(!confirm('Ticket-Mail für diese Bestellung jetzt an Zapier senden?')) return;
+  b.disabled = true; b.textContent = 'Sende …';
+  api('', { action:'deliver', session_id:b.getAttribute('data-deliver') }).then(function(d){
+    if(!d.ok){ b.disabled = false; b.textContent = 'Ticket-Mail jetzt senden'; return alert(d.message || 'Das hat nicht geklappt.'); }
+    b.textContent = d.sent ? 'Gesendet ✓ an ' + (d.email || 'Käufer') : 'War schon raus ✓';
+    setTimeout(health, 1500);
+  });
+});
 $('[data-hrun]').addEventListener('click', function(){ if(demo){ $('[data-hmsg]').textContent = 'Im Demo-Modus nicht verfügbar.'; return; } health(); });
 $('[data-ztest]').addEventListener('click', function(){
   var b = this, msg = $('[data-hmsg]');

@@ -69,7 +69,7 @@ async function health(req) {
   out.events = await Promise.all(mine.map(async (x) => {
     const cs = x.data.object;
     const pi = typeof cs.payment_intent === 'string' ? await stripe('GET', '/payment_intents/' + cs.payment_intent, {}).catch(() => null) : null;
-    return { order: cs.metadata.order || '', created: x.created, pending: x.pending_webhooks, fulfilled: !!(pi && pi.metadata && pi.metadata.fulfilled === '1'), email: (cs.customer_details || {}).email || '' };
+    return { order: cs.metadata.order || '', session_id: cs.id, created: x.created, pending: x.pending_webhooks, fulfilled: !!(pi && pi.metadata && pi.metadata.fulfilled === '1'), email: (cs.customer_details || {}).email || '' };
   }));
   return out;
 }
@@ -274,6 +274,13 @@ module.exports = async function handler(req, res) {
         }).catch((x) => ({ error: x.message }));
         if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Zapier hat den Test abgelehnt (' + r.error.replace('fulfillment_webhook ', 'HTTP ') + '). Ist die URL der Catch-Hook richtig?' });
         return send(res, 200, { ok: true, status: r.status });
+      }
+      /* Systemcheck: Ticket-Mail einer Stripe-Bestellung jetzt zustellen (nur wenn noch nicht passiert, nie doppelt) */
+      if (b.action === 'deliver' && /^cs_(test|live)_[A-Za-z0-9]+$/.test(b.session_id || '')) {
+        if (!process.env.FULFILLMENT_WEBHOOK_URL) return send(res, 400, { error: 'not_configured', message: 'FULFILLMENT_WEBHOOK_URL ist in dieser Vercel-Umgebung nicht gesetzt.' });
+        const r = await sendTickets(b.session_id, siteUrl(req)).catch((x) => ({ error: x.message }));
+        if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Senden fehlgeschlagen: ' + r.error.replace('fulfillment_webhook ', 'Zapier HTTP ') });
+        return send(res, 200, { ok: true, sent: !!r.sent, already: r.reason === 'already', order: r.order, email: r.email });
       }
       if (b.action === 'resend' && /^VS27-\d{6}$/.test(b.order_no || '')) {
         const row = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + b.order_no))[0];
