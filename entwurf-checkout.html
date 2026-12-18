@@ -46,7 +46,8 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt .box{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
 .opt:hover .box{border-color:#B9B9C1}
-.opt input:checked + .box{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:#FCFCFD}
+/* Eine Regel für jede Auswahl: nur das Gewählte ist orange (Rahmen, Fläche, Häkchen), alles andere bleibt neutral */
+.opt input:checked + .box{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange);background:#FFF6EE}
 .opt input:focus-visible + .box{outline:2px solid var(--orange);outline-offset:2px}
 .tk-thumb{flex:none;width:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
 .opt .t{font-weight:700;font-size:16px}
@@ -57,19 +58,18 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .p2 b{font-size:16px;color:var(--ink)}
 .opt .p{margin-left:auto;text-align:right;font-weight:700;font-size:15px;white-space:nowrap}
 .opt .p small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
-.radio{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;background:#fff}
-.opt input:checked + .box .radio{border-color:var(--ink);background:var(--ink)}
-.opt input:checked + .box .radio::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.radio{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #C4C4CC;display:grid;place-items:center;background:#fff;transition:background .15s,border-color .15s}
+.opt input:checked + .box .radio{border-color:var(--orange);background:var(--orange)}
+.opt input:checked + .box .radio::after{content:"";width:5px;height:10px;margin-top:-2px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .vipbox .t span{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;background:var(--gold-soft);color:var(--gold)}
 
 /* Schritt 2: Paket */
 .packs{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .packs{padding-top:12px}
 .pack .box{position:relative;flex-direction:column;align-items:flex-start;gap:0;padding:18px 16px 16px;height:100%}
-.pack.best .box{border-color:var(--orange);background:linear-gradient(180deg,#FFF6EE,#fff 60%)}
-.pack.best input:checked + .box{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 14px 30px -18px rgba(255,98,0,.6)}
-.pack .badge{position:absolute;left:50%;top:-12px;transform:translateX(-50%);white-space:nowrap;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  background:linear-gradient(135deg,#FF8A3D,#FF6200);color:#fff;box-shadow:0 6px 14px -6px rgba(255,98,0,.7)}
+.pack .badge{position:absolute;left:50%;top:-11px;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  background:#fff;color:var(--ink2);border:1px solid var(--line2)}
+.pack input:checked + .box .badge{border-color:var(--orange);color:var(--orange-dk)}
 .pack .row1{display:flex;align-items:center;justify-content:space-between;width:100%}
 .pack .n{font-weight:700;font-size:17px}
 .pack .who{display:flex;align-items:center;gap:10px;margin-top:12px}
@@ -77,8 +77,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .pack .avs i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ECECF0;border:2px solid #fff;color:#9A9AA3;margin-left:-9px;transition:background .2s,color .2s}
 .pack .avs i:first-child{margin-left:0}
 .pack .avs svg{width:16px;height:16px}
-.opt input:checked + .box .avs i{background:var(--ink);color:#fff}
-.pack.best input:checked + .box .avs i{background:var(--orange)}
+.opt input:checked + .box .avs i{background:var(--orange);color:#fff;border-color:#FFF6EE}
 .pack .s{font-size:13px;color:var(--muted);font-weight:600}
 .pack .pr{margin-top:14px;font-family:var(--display);font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.02em;line-height:1}
 .pack .pp{font-size:12.5px;color:var(--muted)}
@@ -127,7 +126,14 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 
 /* Individuelle Anzahl */
 .qty{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1.5px dashed var(--line2);border-radius:14px;background:#fff;transition:border-color .15s,background .15s}
-.qty.on{border:1.5px solid var(--ink);box-shadow:0 0 0 1px var(--ink);background:#FCFCFD}
+.qty.on{border:1.5px solid var(--orange);box-shadow:0 0 0 1px var(--orange);background:#FFF6EE}
+/* Klartext unter der Auswahl: was genau gerade im Warenkorb ist */
+.sel{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;line-height:1.35}
+.sel i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.sel i::after{content:"";width:5px;height:10px;margin-top:-2px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sel span{min-width:0}
+.sel small{color:#B9B9C1;font-size:13px}
+.sel b{white-space:nowrap}
 .qty-l{display:flex;flex-direction:column;min-width:0}
 .qty-l b{font-size:15px}
 .qty-l small{font-size:13px;color:var(--muted)}
@@ -274,6 +280,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
         <span class="qty-l"><b>Andere Anzahl?</b><small data-qty-info>Wähle beliebig viele Personen, der günstigste Preis wird automatisch angewendet.</small></span>
         <span class="step"><button type="button" data-qm aria-label="Eine Person weniger">−</button><output data-qty aria-live="polite">1</output><button type="button" data-qp aria-label="Eine Person mehr">+</button></span>
       </div>
+      <div class="sel" data-sel aria-live="polite"></div>
       <p class="hint" data-qty-max hidden>Mehr als 20 Personen? <a href="mailto:service@spaetimat.com?subject=Gruppenanfrage%20Vending%20Summit%202027">Schreib uns für ein Gruppenangebot.</a></p>
 
       <h2><em>3</em>Übernachtung dazubuchen?</h2>
@@ -383,6 +390,8 @@ function renderPacks(){
   form.querySelector('[data-qty-info]').innerHTML = custom
     ? '<b>'+c.qty+' Personen · '+eur(c.price)+'</b> · '+eur(Math.round(per*100)/100)+' pro Person' + (c.full > c.price ? ' · <em>Du sparst '+eur(Math.round((c.full-c.price)*100)/100)+'</em>' : '')
     : 'Wähle beliebig viele Personen, der günstigste Preis wird automatisch angewendet.';
+  form.querySelector('[data-sel]').innerHTML = '<i></i><span>Deine Auswahl: <b>' + c.qty + ' × ' + c.d.name + '-Ticket</b> '
+    + '<small>(' + (custom ? c.qty + ' Personen' + (c.disc ? ', ' + c.disc : '') : c.label) + ')</small> · <b>' + eur(c.price) + '</b></span>';
 }
 function renderAttendees(){
   var c = cur(), box = form.querySelector('[data-att]'), html = '';
