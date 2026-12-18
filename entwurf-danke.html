@@ -314,7 +314,7 @@ body.ld .main{opacity:0}
 
 <header class="hero">
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <div class="top"><img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit"><a class="b" href="/entwurf-summit-2027">Zur Event-Seite</a></div>
+  <div class="top"><img src="/email/img/v2/logo-orange.png" width="480" height="120" alt="Vending Summit"><a class="b" href="/">Zur Event-Seite</a></div>
   <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <span class="pill" data-pill><i></i>Zahlung erfolgreich · Bestellung bestätigt</span>
   <h1><span class="sv">Du bist dabei,</span><span class="am" data-name>&nbsp;</span></h1>
@@ -423,7 +423,6 @@ body.ld .main{opacity:0}
 </dialog>
 
 <footer class="foot">© 2026 SpätiMat GmbH <a href="https://www.spaetimat.com/privacy-policy">Impressum</a><a href="https://www.spaetimat.com/datenschutz">Datenschutz</a><a href="https://www.spaetimat.com/agb">AGB</a></footer>
-<div class="draft">Entwurf</div>
 
 <script src="/js/qrcode.js"></script>
 <script src="/js/vs-pdf.js"></script>
@@ -583,7 +582,7 @@ function st(ic, h, p, act, ok){ return '<div class="st"><span class="ic'+(ok?' o
 var steps = st('cal','Termin im Kalender speichern','Samstag, 12. Juni 2027, Einlass ab 8:30 Uhr in Düpow.','<a class="btn2" href="#" data-ics>Speichern</a>');
 if(!hotel) steps += '<div class="st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I.bed+'</svg></span><div><h3>Übernachtung noch offen?</h3><p>Viele Teilnehmer bleiben über Nacht, Zimmer in der Nähe sind knapp. Unsere Empfehlung:</p></div></div>'
   + '<div class="hrec"><img src="/img/entwurf/hotel-deutscher-kaiser.webp" alt="Hotel Deutscher Kaiser"><div class="b"><span class="k">5 Min. zur Halle</span><h4>Hotel Deutscher Kaiser, Perleberg</h4><p>1 Nacht, 12.–13. Juni 2027 · Doppelzimmer für 2 Personen</p>'
-  + '<div class="r"><span><b>160 €</b> <small>pro Zimmer</small></span><a class="btn2 or" href="#" data-noop>Zimmer dazubuchen</a><a class="more" href="/entwurf-summit-2027#hotels">Weitere Hotels →</a></div></div></div>';
+  + '<div class="r"><span><b>160 €</b> <small>pro Zimmer</small></span><a class="btn2 or" href="#" data-noop>Zimmer dazubuchen</a><a class="more" href="/#hotels">Weitere Hotels →</a></div></div></div>';
 if(hotel) steps += st('bed','Übernachtung ist gebucht','Hotel Deutscher Kaiser, Perleberg · '+rooms+' Doppelzimmer · Nacht vom 12. auf 13. Juni. Die Buchungsbestätigung kommt separat.','',true);
 if(TL.length > 1){ var openN = TL.some(function(t){ return !t.named; });
   steps += st('users', openN ? 'Namen der Teilnehmer ergänzen' : 'Alle Teilnehmer eingetragen', openN ? 'Damit jedes Ticket auf die richtige Person läuft. Geht auch später noch.' : 'Jedes Ticket läuft auf die richtige Person. Du kannst die Namen jederzeit ändern.', '<a class="btn2" href="#" data-names>'+(openN?'Eintragen':'Ändern')+'</a>', !openN); }
