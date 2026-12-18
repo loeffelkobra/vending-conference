@@ -162,8 +162,24 @@ h1 span{display:block}
 .pf-act{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
 .pf-act .btn2 svg{width:16px;height:16px}
 @media(max-width:600px){.pf{grid-template-columns:1fr;padding:20px;gap:14px}.pf-doc{width:150px}.pf-act .btn2{flex:1 1 100%;justify-content:center}}
-body.ld .main{opacity:0}
-.main{transition:opacity .35s}
+/* Ladezustand: Platzhalter, bis /api/order geantwortet hat */
+body.ld .main{display:none}
+.main{animation:fin .45s ease}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+@keyframes shim{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ldr{display:none;margin-top:-110px;position:relative;z-index:2}
+body.ld .ldr{display:block}
+.sk{background:linear-gradient(90deg,#EFEDEA 0%,#F8F7F5 40%,#EFEDEA 80%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:8px}
+.ldr .tk-sk{height:150px;border-radius:18px;background:linear-gradient(90deg,#1C1612 0%,#3A2A1E 40%,#1C1612 80%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+.ldr .ln{height:12px;margin:14px 0}.ldr .ln.t{height:18px;width:45%;margin-top:0}.ldr .w6{width:60%}.ldr .w8{width:80%}
+.ldr .sk-b{padding:20px 22px}
+.ldr-msg{display:inline-flex;align-items:center;gap:10px}
+.spin{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,98,0,.25);border-top-color:var(--orange);animation:spin .8s linear infinite}
+.ldr .sec-h .ldr-msg{font-size:13px;color:var(--muted)}
+body.ld h1 .am{width:min(70%,460px);height:.78em;margin:.12em auto 0;border-radius:14px;filter:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,.07) 80%);background-size:200% 100%;
+  -webkit-background-clip:border-box;background-clip:border-box;animation:shim 1.3s linear infinite}
 .mail{margin-top:16px;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--orange-soft);font-size:13px;color:#5A2A00}
 .mail svg{flex:none;width:18px;height:18px;color:var(--orange-dk);margin-top:1px}
 
@@ -323,6 +339,20 @@ body.ld .main{opacity:0}
   <div class="cd" data-cd aria-label="Countdown bis zum Event"><div><b data-d>–</b><span>Tage</span></div><div><b data-h>–</b><span>Std</span></div><div><b data-m>–</b><span>Min</span></div></div>
 </header>
 
+<div class="ldr wrap" aria-hidden="true">
+  <div class="grid">
+    <div>
+      <section class="card">
+        <div class="sec-h"><h2>Deine Tickets</h2><span class="ldr-msg"><i class="spin"></i>Wird geladen …</span></div>
+        <div class="tks"><div class="tk-sk"></div><div class="tk-sk"></div></div>
+      </section>
+    </div>
+    <aside>
+      <section class="card"><div class="sk-b"><div class="sk ln t"></div><div class="sk ln w8"></div><div class="sk ln w6"></div><div class="sk ln"></div><div class="sk ln w8"></div><div class="sk ln w6"></div></div></section>
+    </aside>
+  </div>
+</div>
+
 <main class="main wrap">
   <div class="grid">
     <div>
@@ -474,8 +504,10 @@ function fromApi(o){
     date: o.created ? new Date(o.created*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '' };
 }
 
+var PILL0 = document.querySelector('[data-pill]').innerHTML;
 function render(D){
 document.body.classList.remove('ld');
+document.querySelector('[data-pill]').innerHTML = PILL0;
 var first = D.first, last = D.last, email = D.email, type = D.type, hotel = D.hotel, rooms = D.rooms, order = D.order, pay = D.pay;
 var qty = D.qty + (D.upQty || 0), att = D.att.slice(); while(att.length < qty - 1) att.push('');
 var PK = {name: D.tname}, tnet = D.tnet, hnet = D.hnet, vat = D.vat, vatH = D.vatH, total = D.total;
@@ -616,6 +648,7 @@ document.querySelectorAll('[data-ics]').forEach(function(a){ a.href = 'data:text
 var walletUrl = function(idx){ return '/api/wallet?session_id=' + encodeURIComponent(D.sid) + (idx ? '&t=' + idx : ''); };
 document.querySelectorAll('[data-wallet]').forEach(function(a){
   if(D.wallet && D.sid){ a.href = walletUrl(); a.lastChild.textContent = TL.length > 1 ? 'Alle zu Apple Wallet' : 'Zu Apple Wallet'; }
+  else if(D.sid) a.style.display = 'none'; /* Apple-Wallet-Zertifikat fehlt noch: Button ausblenden statt Hinweis */
   else a.addEventListener('click', function(e){ e.preventDefault(); alert(D.sid ? 'Apple Wallet folgt in Kürze. Bis dahin: Ticket als PDF speichern oder den QR-Code hier auf dem Handy zeigen.' : 'Entwurf: Apple Wallet funktioniert nur mit einer echten Bestellung.'); });
 });
 /* Teilnehmer eintragen */
@@ -662,10 +695,13 @@ document.querySelectorAll('[data-noop]').forEach(function(a){ a.addEventListener
 
 if(sid){
   document.body.classList.add('ld');
+  document.querySelector('[data-pill]').innerHTML = '<i></i>Bestellung wird geladen …';
+  document.querySelector('[data-lead]').innerHTML = '<span class="ldr-msg"><i class="spin"></i>Einen Moment, wir holen deine Tickets.</span>';
   var api = '/api/order?ctx=danke&session_id=' + encodeURIComponent(sid) + (q.get('up') ? '&up=' + encodeURIComponent(q.get('up')) : '');
   fetch(api, {cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(o){ render(fromApi(o)); })
     .catch(function(e){ /* Bestellung nicht ladbar: neutrale Bestätigung statt Demo-Daten */
       document.body.classList.remove('ld');
+      document.querySelector('[data-pill]').innerHTML = PILL0;
       document.querySelector('[data-name]').textContent = '';
       document.querySelector('h1 .sv').textContent = 'Du bist dabei!';
       document.querySelector('[data-lead]').textContent = 'Danke für deine Bestellung. Tickets und Rechnung kommen in wenigen Minuten per E-Mail.';
