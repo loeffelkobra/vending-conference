@@ -103,6 +103,8 @@ h1 span{display:block}
 .inv{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--orange-dk);text-decoration:none}
 .tag.open{background:#FFF4D6;color:#8A5A00}
 .pill.open i{background:#FFB020;box-shadow:0 0 0 4px rgba(255,176,32,.22)}
+.pill.bad i{background:#FF5A4E;box-shadow:0 0 0 4px rgba(255,90,78,.22)}
+.tag.bad{background:#FDECEC;color:#B42318}
 .bank{margin:18px 18px 4px;padding:16px 18px;border-radius:16px;background:#FFF8EC;border:1px solid #F5DDB0}
 .bank h3{font-size:15.5px;font-weight:700}
 .bank p{margin-top:4px;font-size:13.5px;color:var(--ink2)}
@@ -463,7 +465,8 @@ var g = function(k, d){ var v = q.get(k); return v === null || v === '' ? d : v;
 var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var eur = function(n){ return Number(n).toLocaleString('de-DE',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}) + ' €'; };
 var cents = function(n){ return Math.round(n)/100; };
-var sid = q.get('session_id');
+var sid = q.get('session_id'), tok = q.get('o');
+if(tok && !/^[a-f0-9]{40}$/.test(tok)) tok = null;
 
 /* Demo ohne Stripe: Daten aus der URL */
 function fromParams(){
@@ -500,7 +503,8 @@ function fromApi(o){
     upPending: up.status === 'pending', disc: cents(t.discount || 0), promo: o.promo || '',
     transfer:o.transfer, invoice:o.invoice, tickets:o.tickets, upUnit: cents(up.unit || 0),
     company:o.company, vatId:o.vat_id, street:o.street, zip:o.zip, city:o.city, country:o.country,
-    refCode:o.refCode || '', wallet:!!o.wallet, namesEditable:o.namesEditable !== false, sid:sid,
+    refCode:o.refCode || '', wallet:!!o.wallet, namesEditable:o.namesEditable !== false, sid:sid || tok,
+    acc: o.access || (tok ? 'o=' + tok : 'session_id=' + sid), direct:!!o.direct, cancelled:!!o.cancelled, transferPay:!!o.transferPay,
     date: o.created ? new Date(o.created*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '' };
 }
 
@@ -530,6 +534,9 @@ function qrSvg(text){
   for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(Q.isDark(y,x)) d += 'M'+x+' '+y+'h1v1h-1z';
   return '<svg class="qr" viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges" aria-label="QR-Code"><path d="'+d+'"/></svg>'; }
 var TL = D.tickets && D.tickets.length ? D.tickets : demoTickets(D);
+/* stornierte Einzeltickets sind ungültig: nicht anzeigen, nicht ins PDF */
+var nCx = TL.filter(function(t){ return t.cancelled; }).length, cxNote = nCx > 0 && nCx < TL.length;
+if(cxNote) TL = TL.filter(function(t){ return !t.cancelled; });
 /* Tickets ohne Namen laufen auf Firma bzw. Käufer: "Firma A – Teammitglied 1" / "Max – Begleitung" */
 function guestName(idx){
   if(idx <= 1) return '';
@@ -562,45 +569,75 @@ var lines = '<div><span>'+PK.name+'-Ticket · '+(D.qty===1?'Einzelticket':D.qty+
   + (D.upQty ? '<div class="up"><span>+ '+D.upQty+' Zusatz-Ticket'+(D.upQty>1?'s':'')+' (−30 %) inkl. MwSt.'+(D.upPending?' · Zahlung offen':'')+'</span><span>'+eur(D.upTotal)+'</span></div>' : '')
   + '<div class="tot"><span>'+(D.paid?'Bezahlt':'Offen')+'</span><b>'+eur(Math.round((total + (D.upTotal||0))*100)/100)+'</b></div>';
 document.querySelector('[data-lines]').innerHTML = lines;
-if(D.invoice && D.invoice.url){ var iv = document.querySelector('[data-invoice]'); iv.href = D.invoice.url; iv.hidden = false; }
-if(!D.paid){
-  var pl = document.querySelector('[data-pill]'); pl.classList.add('open'); pl.lastChild.textContent = 'Bestellung eingegangen · Zahlung offen';
-  var pt = document.querySelector('[data-paid-tag]'); pt.textContent = 'Zahlung offen'; pt.classList.add('open');
-  var ml = document.querySelector('.mail span'); if(ml) ml.textContent = 'Tickets und Proforma-Rechnung sind per E-Mail unterwegs. Die endgültige Rechnung kommt nach Zahlungseingang.';
-  document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + (qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist') + ' schon per E-Mail an <b>'+esc(email)+'</b> unterwegs. Bitte überweise den Betrag mit deiner Proforma-Rechnung.';
+if(cxNote) document.querySelector('[data-tk-sub]').textContent += ' · ' + nCx + ' Ticket' + (nCx>1?'s':'') + ' storniert';
+/* Zahlungsstatus: bezahlt | Überweisung offen | Zahlung wird bestätigt (z. B. Klarna) */
+var isTransfer = !!D.transfer || D.transferPay || /Überweisung/i.test(pay || '');
+var free = D.paid && !total;
+var pl = document.querySelector('[data-pill]'), pt = document.querySelector('[data-paid-tag]'), ml = document.querySelector('.mail span');
+var tkWord = qty>1?'Eure <b>'+qty+' Tickets</b> sind':'Dein <b>Ticket</b> ist';
+if(D.paid){
+  if(free){ pl.lastChild.textContent = 'Bestellung bestätigt'; pt.textContent = 'Gutschein'; }
+  else if(isTransfer) pl.lastChild.textContent = 'Zahlung eingegangen · Bestellung bestätigt';
+  if(ml) ml.textContent = free ? 'Deine Tickets sind per E-Mail unterwegs. Nichts angekommen? Bitte kurz im Spam-Ordner nachsehen.'
+    : D.invoice && D.invoice.url ? 'Tickets und Rechnung sind per E-Mail unterwegs. Die Rechnung kannst du hier auch direkt öffnen.'
+    : 'Tickets sind per E-Mail unterwegs, die Rechnung folgt in wenigen Minuten. Nichts angekommen? Bitte kurz im Spam-Ordner nachsehen.';
+} else if(isTransfer){
+  pl.classList.add('open'); pl.lastChild.textContent = 'Bestellung eingegangen · Zahlung offen';
+  pt.textContent = 'Zahlung offen'; pt.classList.add('open');
+  if(ml) ml.textContent = 'Tickets und Proforma-Rechnung sind per E-Mail unterwegs. Die Rechnung bekommst du nach Zahlungseingang.';
+  document.querySelector('[data-lead]').innerHTML = 'Danke für deine Bestellung. ' + tkWord + ' reserviert und per E-Mail an <b>'+esc(email)+'</b> unterwegs. Bitte überweise den Betrag mit den Daten aus deiner Proforma-Rechnung.';
+} else {
+  pl.classList.add('open'); pl.lastChild.textContent = 'Bestellung eingegangen · Zahlung wird bestätigt';
+  pt.textContent = 'Wird bestätigt'; pt.classList.add('open');
+  if(ml) ml.textContent = 'Deine Zahlung wird noch vom Zahlungsanbieter bestätigt. Die Rechnung bekommst du danach per E-Mail.';
 }
+if(D.invoice && D.invoice.url){ var iv = document.querySelector('[data-invoice]'); iv.href = D.invoice.url; iv.hidden = false; }
 
 /* Proforma-Rechnung */
 var upNet = D.upQty ? Math.round(D.upUnit*D.upQty*100)/100 : 0, upVat = Math.round(upNet*0.19*100)/100;
 var grand = Math.round((total + (D.upQty ? upNet + upVat : 0))*100)/100;
-var tr = D.transfer ? { iban:D.transfer.iban, bic:D.transfer.bic, holder:D.transfer.holder, reference:D.transfer.reference, amount: cents(D.transfer.amount), url:D.transfer.url,
+/* Bankdaten kommen nur vom Server (nie Platzhalter); Demo ohne Server zeigt eine Beispiel-IBAN */
+var tr = D.transfer ? { iban:D.transfer.iban, bic:D.transfer.bic, holder:D.transfer.holder, bank:D.transfer.bank, reference:D.transfer.reference, amount: cents(D.transfer.amount), url:D.transfer.url,
     parts:(D.transfer.parts||[]).map(function(p){ return {label:p.label, amount:cents(p.amount)}; }) }
-  : (!D.paid ? { holder:'SpätiMat GmbH', iban:'DE00 0000 0000 0000 0000 00', bic:'', reference:order, amount:grand,
-      parts: D.upQty ? [{label:'Bestellung', amount:total}, {label:'Zusatztickets', amount:Math.round((upNet+upVat)*100)/100}] : null } : null);
+  : (!D.paid && isTransfer ? { holder:'SpätiMat GmbH', iban: D.sid ? '' : 'DE00 0000 0000 0000 0000 00', bic:'', reference:order, amount:grand, parts:null } : null);
 var PF = { order:order, date:D.date, first:first, last:last, email:email, company:D.company, vatId:D.vatId, street:D.street, zip:D.zip, city:D.city, country:D.country,
   type:type, tname:PK.name, qty:D.qty, hotel:hotel, rooms:rooms, tnet:tnet, hnet:hnet, vat:vat, vatH:vatH, upQty:D.upQty||0, upNet:upNet, upVat:upVat, disc:D.disc||0, promo:D.promo||'',
   paid:D.paid, payMethod:pay, transfer:tr, tickets:TL };
 document.querySelector('[data-pf-nr]').textContent = 'PF-' + order;
 document.querySelector('[data-pf-sum]').textContent = eur(grand);
 var stp = document.querySelector('[data-pf-st]'); stp.textContent = D.paid ? 'BEZAHLT' : 'OFFEN'; stp.classList.toggle('ok', D.paid);
-document.querySelector('[data-pf-p]').innerHTML = D.paid
-  ? 'Für deine Buchhaltung: alle Positionen mit ausgewiesener MwSt. Bezahlt per <b>'+esc(pay)+'</b>. Die endgültige Rechnung bekommst du zusätzlich per E-Mail.'
-  : 'Damit kannst du bequem überweisen oder die Zahlung intern freigeben lassen. Betrag: <b>'+eur(tr.amount)+'</b>.';
-if(!D.paid && tr){
-  var bk = document.querySelector('[data-pf-bank]'), rows = [['Empfänger', tr.holder], ['IBAN', tr.iban, 1], ['BIC', tr.bic], ['Verwendungszweck', tr.reference, 1]];
+var pfs = document.querySelector('[data-pf]'), inv = D.invoice && (D.invoice.pdf || D.invoice.url) ? D.invoice : null;
+/* Welche Rechnung? Überweisung offen: Proforma mit Bankdaten · bezahlt: echte Rechnung (Stripe) · sonst nichts */
+var pfMode = !D.paid && tr ? 'proforma' : D.paid && inv ? 'invoice' : 'none';
+if(pfMode === 'none') pfs.hidden = true;
+if(pfMode === 'invoice'){
+  pfs.querySelector('.pf-k').textContent = '📄 Rechnung' + (inv.number ? ' Nr. ' + inv.number : '');
+  pfs.querySelector('.pf-b h2').textContent = 'Deine Rechnung';
+  pfs.querySelector('.pf-doc .tt').textContent = 'RECHNUNG';
+  document.querySelector('[data-pf-nr]').textContent = inv.number || order;
+  pfs.querySelector('[data-pf-doc]').setAttribute('aria-label', 'Rechnung öffnen');
+  var dlb = pfs.querySelector('[data-pf-dl]'); dlb.lastChild.textContent = 'Rechnung (PDF)';
+  document.querySelector('[data-pf-p]').innerHTML = 'Für deine Buchhaltung: alle Positionen mit ausgewiesener MwSt. Bezahlt per <b>'+esc(pay)+'</b>. Du bekommst sie zusätzlich per E-Mail.';
+  if(inv.url && inv.pdf){ var pi2 = document.querySelector('[data-pf-inv]'); pi2.href = inv.url; pi2.textContent = 'Online ansehen'; pi2.hidden = false; }
+}
+if(pfMode === 'proforma') document.querySelector('[data-pf-p]').innerHTML = 'Bitte überweise <b>'+eur(tr.amount)+'</b> mit der Bestellnummer als Verwendungszweck. Sobald das Geld da ist, bekommst du die Rechnung per E-Mail.';
+if(pfMode === 'proforma'){
+  var bk = document.querySelector('[data-pf-bank]'), rows = [['Empfänger', tr.holder], ['IBAN', tr.iban, 1], ['BIC', tr.bic], ['Bank', tr.bank], ['Verwendungszweck', tr.reference, 1]];
   var fmt = function(k, v){ return k === 'IBAN' ? String(v).replace(/\s/g,'').replace(/(.{4})/g,'$1 ').trim() : v; };
   bk.innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){ return '<div class="r"><span><small>'+r[0]+'</small><b>'+esc(fmt(r[0], r[1]))+'</b></span>' + (r[2] ? '<button type="button" data-copy-v="'+esc(r[1])+'">Kopieren</button>' : '') + '</div>'; }).join('')
     + '<div class="r"><span><small>Betrag</small><b>'+eur(tr.amount)+'</b>'+(tr.parts && tr.parts.length > 1 ? '<em class="pts">'+tr.parts.map(function(p){ return esc(p.label)+' '+eur(p.amount); }).join(' + ')+' · bitte in <u>einer</u> Überweisung</em>' : '')+'</span></div>'
-    + (!tr.iban && tr.url ? '<div class="r"><span><small>Bankdaten</small><b><a href="'+esc(tr.url)+'" target="_blank" rel="noopener">Zahlungsdetails öffnen →</a></b></span></div>' : '');
+    + (!tr.iban && tr.url ? '<div class="r"><span><small>Bankdaten</small><b><a href="'+esc(tr.url)+'" target="_blank" rel="noopener">Zahlungsdetails öffnen →</a></b></span></div>' : '')
+    + (!tr.iban && !tr.url ? '<div class="r"><span><small>Bankdaten</small><b>stehen in deiner Proforma-Rechnung per E-Mail</b></span></div>' : '');
   bk.hidden = false;
   bk.querySelectorAll('[data-copy-v]').forEach(function(btn){ btn.addEventListener('click', function(){ var v = btn.getAttribute('data-copy-v').replace(/\s/g,'');
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ btn.textContent = 'Kopiert ✓'; setTimeout(function(){ btn.textContent = 'Kopieren'; }, 1600); }, function(){ prompt('Kopieren:', v); }); }); });
   /* offene Zahlung: Proforma ganz nach oben */
-  var pfs = document.querySelector('[data-pf]'); pfs.parentNode.insertBefore(pfs, pfs.parentNode.firstElementChild);
+  pfs.parentNode.insertBefore(pfs, pfs.parentNode.firstElementChild);
   pfs.style.marginTop = '0'; pfs.nextElementSibling.style.marginTop = '18px';
 }
-if(D.invoice && D.invoice.url && D.paid){ var pi2 = document.querySelector('[data-pf-inv]'); pi2.href = D.invoice.url; pi2.hidden = false; }
-function dlPf(e){ if(e) e.preventDefault(); if(window.VSPDF) VSPDF.download('Proforma-Rechnung-'+order+'.pdf', VSPDF.proforma(PF)); }
+function dlPf(e){ if(e) e.preventDefault();
+  if(pfMode === 'invoice'){ window.open(inv.pdf || inv.url, '_blank', 'noopener'); return; }
+  if(window.VSPDF) VSPDF.download('Proforma-Rechnung-'+order+'.pdf', VSPDF.proforma(PF)); }
 document.querySelector('[data-pf-dl]').addEventListener('click', dlPf);
 var pdoc = document.querySelector('[data-pf-doc]'); pdoc.addEventListener('click', dlPf); pdoc.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') dlPf(e); });
 
@@ -645,7 +682,7 @@ var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpaetiMat//Vending Summit/
   'DTSTART;TZID=Europe/Berlin:20270612T083000','DTEND;TZID=Europe/Berlin:20270612T183000','SUMMARY:Vending Summit 2027','LOCATION:Dorfstraße 80/81\\, 19348 Düpow','DESCRIPTION:Dein Ticket hast du per E-Mail bekommen.','END:VEVENT','END:VCALENDAR'].join('\r\n');
 document.querySelectorAll('[data-ics]').forEach(function(a){ a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); a.download = 'vending-summit-2027.ics'; });
 /* Apple Wallet: ein Ticket als .pkpass, mehrere als Bündel (Wallet fragt "Alle hinzufügen") */
-var walletUrl = function(idx){ return '/api/wallet?session_id=' + encodeURIComponent(D.sid) + (idx ? '&t=' + idx : ''); };
+var walletUrl = function(idx){ return '/api/wallet?' + D.acc + (idx ? '&t=' + idx : ''); };
 document.querySelectorAll('[data-wallet]').forEach(function(a){
   if(D.wallet && D.sid){ a.href = walletUrl(); a.lastChild.textContent = TL.length > 1 ? 'Alle zu Apple Wallet' : 'Zu Apple Wallet'; }
   else if(D.sid) a.style.display = 'none'; /* Apple-Wallet-Zertifikat fehlt noch: Button ausblenden statt Hinweis */
@@ -680,7 +717,7 @@ dlg.querySelector('[data-nm-form]').addEventListener('submit', function(e){ e.pr
   if(!D.sid){ /* Demo: Namen in die URL schreiben */
     var u = new URLSearchParams(location.search); names.forEach(function(x){ if(x.idx > 1) u.set('att'+x.idx, x.name); });
     history.replaceState(null, '', '?' + u.toString()); return done(); }
-  fetch('/api/order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ session_id:D.sid, names:names }) })
+  fetch('/api/order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign(/^o=/.test(D.acc) ? { o:D.acc.slice(2) } : { session_id:D.acc.replace(/^session_id=/, '') }, { names:names })) })
     .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }); })
     .then(function(x){ if(x.ok && x.d.ok) return done();
       nmErr.textContent = x.d.message || 'Speichern hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.'; btn.disabled = false; btn.textContent = 'Speichern'; })
@@ -693,12 +730,21 @@ document.querySelectorAll('[data-noop]').forEach(function(a){ a.addEventListener
 
 }
 
-if(sid){
+/* stornierte Bestellung: Hinweis statt Tickets */
+function renderCancelled(o){
+  document.body.classList.remove('ld');
+  var pl = document.querySelector('[data-pill]'); pl.innerHTML = PILL0; pl.classList.add('bad'); pl.lastChild.textContent = 'Bestellung storniert';
+  document.querySelector('[data-name]').textContent = '';
+  document.querySelector('h1 .sv').textContent = 'Bestellung ' + (o.order || '') + ' storniert';
+  document.querySelector('[data-lead]').innerHTML = 'Diese Bestellung wurde storniert, die Tickets sind nicht mehr gültig. Fragen? Schreib uns an <a href="mailto:service@spaetimat.com" style="color:inherit">service@spaetimat.com</a>.';
+  document.querySelectorAll('.main > .grid, .main > .ref').forEach(function(el){ el.style.display = 'none'; });
+}
+if(sid || tok){
   document.body.classList.add('ld');
   document.querySelector('[data-pill]').innerHTML = '<i></i>Bestellung wird geladen …';
   document.querySelector('[data-lead]').innerHTML = '<span class="ldr-msg"><i class="spin"></i>Einen Moment, wir holen deine Tickets.</span>';
-  var api = '/api/order?ctx=danke&session_id=' + encodeURIComponent(sid) + (q.get('up') ? '&up=' + encodeURIComponent(q.get('up')) : '');
-  fetch(api, {cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(o){ render(fromApi(o)); })
+  var api = '/api/order?ctx=danke&' + (tok ? 'o=' + tok : 'session_id=' + encodeURIComponent(sid)) + (q.get('up') ? '&up=' + encodeURIComponent(q.get('up')) : '');
+  fetch(api, {cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).then(function(o){ if(o.cancelled) renderCancelled(o); else render(fromApi(o)); })
     .catch(function(e){ /* Bestellung nicht ladbar: neutrale Bestätigung statt Demo-Daten */
       document.body.classList.remove('ld');
       document.querySelector('[data-pill]').innerHTML = PILL0;

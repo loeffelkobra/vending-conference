@@ -56,3 +56,27 @@ grant select, insert, update, delete on table public.vs27_orders, public.vs27_ti
 -- Import aus anderen Shops (z. B. Ablefy): Herkunft + ID dort, verhindert Doppel-Import
 alter table public.vs27_orders add column if not exists source text, add column if not exists external_id text;
 create unique index if not exists vs27_orders_source_ext_uidx on public.vs27_orders(source, external_id);
+
+-- Bestellungen ohne Stripe (Überweisung aufs Firmenkonto, 0-€-Gutschein), Storno/Löschen im Admin
+alter table public.vs27_orders
+  add column if not exists access_token   text,              -- Zugang zur Danke-Seite (?o=...)
+  add column if not exists status         text not null default 'active',  -- active | cancelled
+  add column if not exists cancelled_at   timestamptz,
+  add column if not exists deleted_at     timestamptz,       -- im Admin gelöscht (ausgeblendet, Tickets ungültig)
+  add column if not exists vat_id         text,
+  add column if not exists street         text,
+  add column if not exists zip            text,
+  add column if not exists city           text,
+  add column if not exists country        text,
+  add column if not exists net_ticket     integer,           -- Cent, netto vor Rabatt
+  add column if not exists net_hotel      integer,
+  add column if not exists vat_ticket     integer,           -- Cent, MwSt. nach Rabatt
+  add column if not exists vat_hotel      integer,
+  add column if not exists ref_code       text,              -- eigener Empfehlungscode
+  add column if not exists invoice_id     text,              -- Stripe-Rechnung nach Zahlungseingang (Überweisung)
+  add column if not exists invoice_url    text,
+  add column if not exists invoice_pdf    text,
+  add column if not exists invoice_number text;
+create unique index if not exists vs27_orders_access_token_uidx on public.vs27_orders(access_token);
+-- payment_status: paid | unpaid (Stripe) | pending (Überweisung, im Admin "Prüfen")
+alter table public.vs27_tickets add column if not exists cancelled_at timestamptz;

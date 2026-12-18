@@ -2,7 +2,11 @@
  * /api/admin  (geschützt mit ADMIN_PASSWORD, Header "x-admin-key")
  *   GET  ?view=dashboard[&mode=live|test]  Kennzahlen + Bestellungen
  *   GET  ?view=ticket&code=VS27-...        Ticket prüfen (für den Einlass)
- *   POST { action: "mark_paid", order_no, paid }   Zahlung manuell bestätigen (z. B. Überweisung aufs Firmenkonto)
+ *   POST { action: "mark_paid", order_no, paid }   Zahlung bestätigen (Überweisung: "Prüfen" -> "bezahlt", erstellt die Stripe-Rechnung) bzw. zurück auf "Prüfen"
+ *   POST { action: "cancel_order", order_no, cancel }  Bestellung stornieren / Storno aufheben (alle Tickets ungültig)
+ *   POST { action: "delete_order", order_no }        Bestellung löschen (ausgeblendet, Tickets ungültig)
+ *   POST { action: "cancel_ticket", code, cancel }   Einzelnes Ticket stornieren / wieder gültig machen
+ *   POST { action: "delete_promo", id }              Rabattcode endgültig löschen
  *   POST { action: "check_in", code }              Ticket einchecken
  *   GET  ?view=promos                               Rabattcodes (aus Stripe)
  *   POST { action: "create_promo", code, kind: "percent"|"amount", value, scope: "all"|"basic"|"vip", max?, expires? }
@@ -23,8 +27,12 @@ const { validCode, syncOrder, guestName } = require('./_lib/tickets');
 const REF = require('./_lib/referral');
 const { walletConfigured } = require('./_lib/wallet');
 const { deliver } = require('./_lib/fulfill');
-const { sendTickets } = require('./_lib/delivery');
+const { sendTickets, sendDirect } = require('./_lib/delivery');
 const IMP = require('./_lib/import');
+const D = require('./_lib/direct');
+const { paidInvoice } = require('./_lib/invoice');
+const enc = encodeURIComponent;
+const nowIso = () => new Date().toISOString();
 
 const WEBHOOK_EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'invoice.paid'];
 
@@ -38,7 +46,7 @@ async function health(req) {
     stripe: { key: configured(), live: isLive() },
     webhookSecret: !!e.STRIPE_WEBHOOK_SECRET,
     fulfillment: { set: !!e.FULFILLMENT_WEBHOOK_URL, host: fhost },
-    supabase: sbConfigured(), wallet: walletConfigured(), ticketSecret: !!e.TICKET_SECRET, siteUrl: e.SITE_URL || '',
+    supabase: sbConfigured(), bank: !!D.bank(), wallet: walletConfigured(), ticketSecret: !!e.TICKET_SECRET, siteUrl: e.SITE_URL || '',
     endpoints: [], events: [], errors: [],
   };
   if (!configured()) return out;
@@ -92,14 +100,21 @@ function authorized(req) {
   return crypto.timingSafeEqual(a, b);
 }
 const isPaid = (o) => o.payment_status === 'paid' || o.paid_manually;
+const isCancelled = (o) => o.status === 'cancelled' || !!o.deleted_at;
+/* Status für die Übersicht: storniert | bezahlt | prüfen (Überweisung) | offen */
+const stateOf = (o) => isCancelled(o) ? 'cancelled' : isPaid(o) ? 'paid' : o.payment_status === 'pending' ? 'check' : 'open';
 
 async function dashboard(mode) {
   const live = mode ? mode === 'live' : isLive();
-  const orders = await sb('GET', 'vs27_orders?select=*&livemode=eq.' + live + '&order=created_at.desc&limit=5000');
-  const nos = new Set(orders.map((o) => o.order_no));
-  const tickets = (await sb('GET', 'vs27_tickets?select=code,order_no,idx,name,checked_in_at,ticket_type,is_upsell&limit=20000')).filter((t) => nos.has(t.order_no));
+  const all = await sb('GET', 'vs27_orders?select=*&livemode=eq.' + live + '&deleted_at=is.null&order=created_at.desc&limit=5000');
+  const allNos = new Set(all.map((o) => o.order_no));
+  const allTickets = (await sb('GET', 'vs27_tickets?select=code,order_no,idx,name,checked_in_at,cancelled_at,ticket_type,is_upsell&limit=20000')).filter((t) => allNos.has(t.order_no));
   const byOrder = {};
-  tickets.forEach((t) => { (byOrder[t.order_no] = byOrder[t.order_no] || []).push(t); });
+  allTickets.forEach((t) => { (byOrder[t.order_no] = byOrder[t.order_no] || []).push(t); });
+  /* Kennzahlen nur aus gültigen Bestellungen und Tickets (ohne Storno) */
+  const orders = all.filter((o) => !isCancelled(o));
+  const nos = new Set(orders.map((o) => o.order_no));
+  const tickets = allTickets.filter((t) => nos.has(t.order_no) && !t.cancelled_at);
   const paidSet = new Set(orders.filter(isPaid).map((o) => o.order_no));
   const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
   const gross = (o) => (o.amount_total || 0) + (o.upsell_total || 0);
@@ -108,6 +123,8 @@ async function dashboard(mode) {
     stats: {
       orders: orders.length,
       ordersPaid: paidSet.size,
+      ordersCheck: orders.filter((o) => stateOf(o) === 'check').length,
+      ordersCancelled: all.length - orders.length,
       tickets: tickets.length,
       ticketsPaid: tickets.filter((t) => paidSet.has(t.order_no)).length,
       ticketsNamed: tickets.filter((t) => t.name).length,
@@ -122,12 +139,14 @@ async function dashboard(mode) {
       refOrders: orders.filter((o) => o.ref).length,
     },
     referrals: referrals(orders, isPaid),
-    orders: orders.map((o) => ({
+    orders: all.map((o) => ({
       order_no: o.order_no, created_at: o.created_at, name: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
       type: o.ticket_type, tickets: (byOrder[o.order_no] || []).length, hotel_rooms: o.hotel_rooms, pay_method: o.pay_method,
-      paid: isPaid(o), paid_manually: o.paid_manually, total: gross(o),
+      paid: isPaid(o), paid_manually: o.paid_manually, total: gross(o), state: stateOf(o), cancelled: isCancelled(o),
+      direct: o.source === D.SOURCE, transfer: o.pay_method === 'Überweisung', invoice_url: o.invoice_url || '',
+      thanks: o.access_token ? '/entwurf-danke?o=' + o.access_token : o.session_id ? '/entwurf-danke?session_id=' + o.session_id : '',
       source: o.source || '', promo: o.promo_code || '', upsell_qty: o.upsell_qty || 0, upsell_open: o.upsell_status === 'pending',
-      attendees: (byOrder[o.order_no] || []).sort((a, b) => a.code < b.code ? -1 : 1).map((t, i, arr) => ({ code: t.code, name: t.name || guestName(t.idx || i + 1, { first: o.first_name, company: o.company, count: arr.length }), named: !!t.name, checked_in: !!t.checked_in_at })),
+      attendees: (byOrder[o.order_no] || []).sort((a, b) => a.code < b.code ? -1 : 1).map((t, i, arr) => ({ code: t.code, name: t.name || guestName(t.idx || i + 1, { first: o.first_name, company: o.company, count: arr.length }), named: !!t.name, checked_in: !!t.checked_in_at, cancelled: !!t.cancelled_at })),
     })),
   };
 }
@@ -157,17 +176,18 @@ async function ticketInfo(raw) {
   }
   if (!t) return { valid: false, code, reason: 'Der Code ist echt, aber die Bestellung ist nicht im System. Bitte Bestellnummer ' + code.slice(0, 11) + ' prüfen.' };
   const o = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + encodeURIComponent(t.order_no)))[0] || {};
-  const all = (await sb('GET', 'vs27_tickets?select=code,idx,name,checked_in_at,is_upsell&order_no=eq.' + encodeURIComponent(t.order_no) + '&order=idx.asc'));
+  const all = (await sb('GET', 'vs27_tickets?select=code,idx,name,checked_in_at,cancelled_at,is_upsell&order_no=eq.' + encodeURIComponent(t.order_no) + '&order=idx.asc'));
   const p = { first: o.first_name, company: o.company, count: all.length };
   return {
     valid: true, code, idx: t.idx, name: t.name || guestName(t.idx, p), named: !!t.name, email: t.email, type: t.ticket_type, is_upsell: t.is_upsell, is_buyer: t.idx === 1,
     checked_in_at: t.checked_in_at,
+    cancelled: !!t.cancelled_at || isCancelled(o), order_cancelled: isCancelled(o),
     order: {
       order_no: t.order_no, buyer: [o.first_name, o.last_name].filter(Boolean).join(' '), company: o.company, email: o.email, phone: o.phone,
-      paid: isPaid(o), paid_manually: !!o.paid_manually, pay_method: o.pay_method, total: (o.amount_total || 0) + (o.upsell_total || 0),
+      paid: isPaid(o), paid_manually: !!o.paid_manually, pay_method: o.pay_method, state: stateOf(o), total: (o.amount_total || 0) + (o.upsell_total || 0),
       upsell_open: o.upsell_status === 'pending', hotel_rooms: o.hotel_rooms || 0, created_at: o.created_at, promo_code: o.promo_code, livemode: o.livemode,
     },
-    tickets: all.map((x) => ({ code: x.code, idx: x.idx, name: x.name || guestName(x.idx, p), named: !!x.name, checked_in: !!x.checked_in_at, is_upsell: x.is_upsell })),
+    tickets: all.map((x) => ({ code: x.code, idx: x.idx, name: x.name || guestName(x.idx, p), named: !!x.name, checked_in: !!x.checked_in_at, is_upsell: x.is_upsell, cancelled: !!x.cancelled_at || isCancelled(o) })),
   };
 }
 
@@ -178,7 +198,7 @@ async function listPromos() {
   while (more && pages < 10 && out.length < 200) {
     const r = await stripe('GET', '/promotion_codes', { limit: 100, starting_after: after, expand: ['data.coupon'] });
     const d = r.data || [];
-    d.forEach((pc) => { if (pc.coupon && pc.coupon.metadata && pc.coupon.metadata.vs27 === '1' && !REF.isRefPromo(pc)) out.push(R.view(pc)); });
+    d.forEach((pc) => { if (pc.coupon && pc.coupon.metadata && pc.coupon.metadata.vs27 === '1' && !REF.isRefPromo(pc) && !(pc.metadata && pc.metadata.vs27_deleted === '1')) out.push(R.view(pc)); });
     more = !!r.has_more && d.length > 0; after = d.length ? d[d.length - 1].id : undefined; pages++;
   }
   return out;
@@ -216,7 +236,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'GET' && view === 'health') {
     try { return send(res, 200, await health(req)); } catch (x) { return send(res, 502, { error: 'health_error', message: String(x.message || '').slice(0, 240) }); }
   }
-  const promoCall = view === 'promos' || b.action === 'create_promo' || b.action === 'toggle_promo' || b.action === 'zapier_test';
+  const promoCall = view === 'promos' || b.action === 'create_promo' || b.action === 'toggle_promo' || b.action === 'delete_promo' || b.action === 'zapier_test';
   if (promoCall && !configured()) return send(res, 503, { error: 'not_configured', what: 'stripe' });
   if (!promoCall && !sbConfigured()) {
     const missing = ['SUPABASE_URL'].filter((k) => !process.env[k]);
@@ -232,6 +252,14 @@ module.exports = async function handler(req, res) {
       if (b.action === 'toggle_promo' && /^promo_[A-Za-z0-9]+$/.test(b.id || '')) {
         const pc = await stripe('POST', '/promotion_codes/' + b.id, { active: !!b.active, expand: ['coupon'] });
         return send(res, 200, { ok: true, promo: R.view(pc) });
+      }
+      if (b.action === 'delete_promo' && /^promo_[A-Za-z0-9]+$/.test(b.id || '')) {
+        const pc = await stripe('GET', '/promotion_codes/' + b.id, { expand: ['coupon'] });
+        if (!pc.coupon || !pc.coupon.metadata || pc.coupon.metadata.vs27 !== '1' || REF.isRefPromo(pc)) return send(res, 400, { error: 'not_allowed', message: 'Dieser Code kann hier nicht gelöscht werden.' });
+        /* Stripe kann Promotion-Codes nicht löschen: deaktivieren, als gelöscht markieren und den Coupon löschen */
+        await stripe('POST', '/promotion_codes/' + b.id, { active: false, metadata: { vs27_deleted: '1' } });
+        await stripe('DELETE', '/coupons/' + pc.coupon.id, {}).catch((x) => { if (x.status !== 404) throw x; });
+        return send(res, 200, { ok: true, deleted: pc.code });
       }
       if (b.action === 'zapier_test') {
         if (!process.env.FULFILLMENT_WEBHOOK_URL) return send(res, 400, { error: 'not_configured', message: 'FULFILLMENT_WEBHOOK_URL ist in dieser Vercel-Umgebung nicht gesetzt.' });
@@ -251,6 +279,11 @@ module.exports = async function handler(req, res) {
         const row = (await sb('GET', 'vs27_orders?select=*&order_no=eq.' + b.order_no))[0];
         if (!row || (!row.session_id && !row.source)) return send(res, 404, { error: 'not_found', message: 'Bestellung nicht gefunden.' });
         if (!process.env.FULFILLMENT_WEBHOOK_URL) return send(res, 400, { error: 'not_configured', message: 'FULFILLMENT_WEBHOOK_URL ist in dieser Vercel-Umgebung nicht gesetzt.' });
+        if (row.source === D.SOURCE) {
+          const r = await sendDirect(row, siteUrl(req), { resend: true }).catch((x) => ({ error: x.message }));
+          if (r.error) return send(res, 502, { error: 'zapier_error', message: 'Senden fehlgeschlagen: ' + r.error.replace('fulfillment_webhook ', 'Zapier HTTP ') });
+          return send(res, 200, { ok: true, sent: true, email: row.email });
+        }
         if (!row.session_id) {
           const tk = await sb('GET', 'vs27_tickets?select=*&order_no=eq.' + b.order_no);
           const pl = Object.assign(IMP.importPayload(row, tk), { resend: true });
@@ -277,13 +310,49 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true, live: b.live === true, imported: r.imported, rows: r.rows.map((x) => ({ i: x.i, status: x.status, order_no: x.order_no || '', errors: x.errors, warning: x.warning || '' })), mails });
       }
       if (b.action === 'mark_paid' && /^VS27-\d{6}$/.test(b.order_no || '')) {
-        const patch = { paid_manually: !!b.paid, updated_at: new Date().toISOString() };
-        await sb('PATCH', 'vs27_orders?order_no=eq.' + b.order_no, patch, 'return=minimal');
-        if (b.paid) await sb('PATCH', 'vs27_orders?order_no=eq.' + b.order_no + '&paid_at=is.null', { paid_at: new Date().toISOString() }, 'return=minimal');
-        return send(res, 200, { ok: true });
+        const row = await D.byOrder(b.order_no);
+        if (!row) return send(res, 404, { error: 'not_found', message: 'Bestellung nicht gefunden.' });
+        const q = 'vs27_orders?order_no=eq.' + b.order_no;
+        const direct = row.source === D.SOURCE && row.pay_method === 'Überweisung';
+        if (!b.paid) {
+          /* zurück auf "Prüfen" (Überweisung) bzw. Stripe-Status */
+          await sb('PATCH', q, Object.assign({ paid_manually: false, updated_at: nowIso() }, direct ? { payment_status: 'pending', paid_at: null } : {}), 'return=minimal');
+          return send(res, 200, { ok: true, state: direct ? 'check' : row.payment_status === 'paid' ? 'paid' : 'open' });
+        }
+        await sb('PATCH', q, Object.assign({ paid_manually: true, updated_at: nowIso() }, direct ? { payment_status: 'paid' } : {}), 'return=minimal');
+        await sb('PATCH', q + '&paid_at=is.null', { paid_at: nowIso() }, 'return=minimal');
+        const out = { ok: true, state: 'paid' };
+        if (direct) {
+          /* Echte Rechnung in Stripe (als bezahlt markiert) + Info an Zapier */
+          const inv = await paidInvoice(row).catch((x) => { console.error('[admin] invoice', row.order_no, x.status || '', x.message); out.invoiceError = x.message; return null; });
+          if (inv && !row.invoice_id) await sb('PATCH', q, { invoice_id: inv.id, invoice_url: inv.url, invoice_pdf: inv.pdf, invoice_number: inv.number }, 'return=minimal');
+          out.invoice = inv;
+          await deliver({ kind: 'payment_received', livemode: !!row.livemode, order: row.order_no, email: row.email, first: row.first_name, last: row.last_name,
+            total: (row.amount_total || 0) / 100, currency: 'EUR', payment: 'Überweisung', invoice_url: inv ? inv.url : '', invoice_pdf: inv ? inv.pdf : '',
+            thanks_url: siteUrl(req) + '/entwurf-danke?o=' + row.access_token }).catch((x) => { out.zapierError = x.message; });
+        }
+        return send(res, 200, out);
+      }
+      if (b.action === 'cancel_order' && /^VS27-\d{6}$/.test(b.order_no || '')) {
+        const on = b.cancel !== false;
+        await sb('PATCH', 'vs27_orders?order_no=eq.' + b.order_no, { status: on ? 'cancelled' : 'active', cancelled_at: on ? nowIso() : null, updated_at: nowIso() }, 'return=minimal');
+        return send(res, 200, { ok: true, cancelled: on });
+      }
+      if (b.action === 'delete_order' && /^VS27-\d{6}$/.test(b.order_no || '')) {
+        /* Weich löschen: sonst legt ein späterer Stripe-Abgleich die Bestellung wieder an */
+        await sb('PATCH', 'vs27_orders?order_no=eq.' + b.order_no, { deleted_at: nowIso(), status: 'cancelled', cancelled_at: nowIso(), updated_at: nowIso() }, 'return=minimal');
+        return send(res, 200, { ok: true, deleted: true });
+      }
+      if (b.action === 'cancel_ticket' && validCode(b.code)) {
+        const on = b.cancel !== false;
+        await sb('PATCH', 'vs27_tickets?code=eq.' + enc(String(b.code).trim().toUpperCase()), { cancelled_at: on ? nowIso() : null }, 'return=minimal');
+        return send(res, 200, { ok: true, cancelled: on });
       }
       if (b.action === 'check_in' && validCode(b.code)) {
         const code = encodeURIComponent(String(b.code).trim().toUpperCase());
+        const tk = (await sb('GET', 'vs27_tickets?select=order_no,cancelled_at&code=eq.' + code))[0];
+        const ord = tk ? await D.byOrder(tk.order_no) : null;
+        if (tk && (tk.cancelled_at || isCancelled(ord))) return send(res, 409, { error: 'cancelled', message: 'Dieses Ticket ist storniert und nicht gültig.' });
         const upd = await sb('PATCH', 'vs27_tickets?code=eq.' + code + '&checked_in_at=is.null', { checked_in_at: new Date().toISOString() }, 'return=representation');
         if (upd && upd.length) return send(res, 200, { ok: true, checked_in_at: upd[0].checked_in_at });
         const t = (await sb('GET', 'vs27_tickets?select=checked_in_at&code=eq.' + code))[0];

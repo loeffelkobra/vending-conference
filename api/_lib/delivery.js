@@ -8,6 +8,8 @@ const { walletConfigured } = require('./wallet');
 const { loadSession, summarize } = require('./order');
 const { ticketsFor, syncOrder } = require('./tickets');
 const { deliver } = require('./fulfill');
+const D = require('./direct');
+const { sb } = require('./supabase');
 
 function ticketPayload(s, o, site, refCode) {
   const wallet = walletConfigured();
@@ -44,4 +46,24 @@ async function sendTickets(sid, site, opts) {
   return { sent: true, order: o.order, email: o.email };
 }
 
-module.exports = { ticketPayload, sendTickets };
+/* Empfehlungscode einer Bestellung ohne Stripe-Zahlung (am Datensatz gemerkt) */
+async function directRefCode(row, o) {
+  if (row.ref_code) return row.ref_code;
+  const code = await ensureRefCode(o, null).catch((e) => { console.error('[delivery] ref', e.message); return ''; });
+  if (code) await sb('PATCH', 'vs27_orders?order_no=eq.' + encodeURIComponent(row.order_no), { ref_code: code }, 'return=minimal').catch(() => {});
+  return code;
+}
+
+/* Bestellung ohne Stripe (Überweisung / 0 €): Tickets an Zapier */
+async function sendDirect(row, site, opts) {
+  opts = opts || {};
+  const tks = await D.ticketRows(row.order_no);
+  const o = D.summarizeRow(row, tks);
+  const refCode = await directRefCode(row, o);
+  const pl = D.payload(o, site, { tickets: tks, wallet: walletConfigured(), refCode, phone: row.phone, ref: row.ref, livemode: row.livemode });
+  if (opts.resend) pl.resend = true;
+  await deliver(pl);
+  return { sent: true, order: o.order, email: o.email };
+}
+
+module.exports = { ticketPayload, sendTickets, sendDirect, directRefCode };

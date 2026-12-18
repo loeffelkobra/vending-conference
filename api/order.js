@@ -1,29 +1,51 @@
 /*
- * GET  /api/order?session_id=cs_...
- *      Liefert die Bestelldaten für Upsell- und Danke-Seite. Die Session-ID ist ein nicht erratbarer
- *      Zufallswert von Stripe und dient als Zugangsschlüssel (gleiches Prinzip wie bei Stripe selbst).
- * POST /api/order  { session_id, names: [{ idx, name, email? }] }
+ * GET  /api/order?session_id=cs_...   Stripe-Bestellung (Karte, PayPal, Klarna, Apple/Google Pay)
+ * GET  /api/order?o=<token>           Bestellung ohne Stripe (Überweisung, 0 €)
+ *      Liefert die Bestelldaten für Upsell- und Danke-Seite. Session-ID bzw. Token sind nicht erratbare
+ *      Zufallswerte und dienen als Zugangsschlüssel.
+ * POST /api/order  { session_id | o, names: [{ idx, name, email? }] }
  *      Namen der Teilnehmer nachtragen (Danke-Seite). Geht an Supabase und an FULFILLMENT_WEBHOOK_URL.
  */
 const { configured, send, jsonBody, siteUrl } = require('./_lib/stripe');
 const { validSid, loadSession, summarize } = require('./_lib/order');
 const { markUpsellFromSession } = require('./_lib/upsell');
-const { ticketsCurrent, setNames, syncOrder } = require('./_lib/tickets');
+const { ticketsCurrent, setNames, syncOrder, orderFlags } = require('./_lib/tickets');
 const { sbConfigured } = require('./_lib/supabase');
 const { ensureRefCode } = require('./_lib/referral');
 const { walletConfigured } = require('./_lib/wallet');
 const { deliver } = require('./_lib/fulfill');
+const { directRefCode } = require('./_lib/delivery');
+const D = require('./_lib/direct');
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
+/* Bestellung über einen der beiden Schlüssel laden. Ergebnis: { o, s?, row?, key } oder null */
+async function load(sid, token) {
+  if (D.validToken(token)) {
+    const row = await D.byToken(token);
+    if (!row || row.deleted_at) return null;
+    const o = D.summarizeRow(row, await D.ticketRows(row.order_no));
+    return { o, row, key: 'o=' + token };
+  }
+  if (!validSid(sid)) return null;
+  const s = await loadSession(sid);
+  if (s.status !== 'complete') return { notCompleted: true };
+  return { o: summarize(s), s, key: 'session_id=' + s.id };
+}
+
+const ticketView = (t) => ({ idx: t.idx, name: t.name, label: t.label, email: t.email || '', code: t.code, upsell: t.is_upsell, cancelled: !!t.cancelled });
+
 async function updateNames(req, res) {
   const b = await jsonBody(req);
-  if (!validSid(b.session_id)) return send(res, 400, { error: 'invalid_session' });
+  if (!validSid(b.session_id) && !D.validToken(b.o)) return send(res, 400, { error: 'invalid_session' });
   if (!sbConfigured()) return send(res, 503, { error: 'not_configured' });
-  const s = await loadSession(b.session_id);
-  if (s.status !== 'complete') return send(res, 404, { error: 'not_completed' });
-  const o = summarize(s);
-  await syncOrder(o, s); /* Tickets müssen in Supabase existieren */
+  const L = await load(b.session_id, b.o);
+  if (!L) return send(res, 404, { error: 'not_found' });
+  if (L.notCompleted) return send(res, 404, { error: 'not_completed' });
+  const o = L.o;
+  if (L.s) await syncOrder(o, L.s); /* Tickets müssen in Supabase existieren */
+  const flags = L.row ? { cancelled: o.cancelled } : await orderFlags(o.order);
+  if (flags.cancelled) return send(res, 409, { error: 'cancelled', message: 'Diese Bestellung wurde storniert.' });
   const changes = (Array.isArray(b.names) ? b.names : []).slice(0, 40).map((n) => {
     const email = n && n.email !== undefined ? clean(n.email, 120).toLowerCase() : undefined;
     return { idx: parseInt(n && n.idx, 10), name: clean(n && n.name, 80), email };
@@ -33,22 +55,44 @@ async function updateNames(req, res) {
   const site = siteUrl(req);
   if (done.length) {
     await deliver({
-      kind: 'names_updated', livemode: s.livemode, order: o.order, session_id: s.id, email: o.email, first: o.first, last: o.last,
-      tickets: done.map((t) => Object.assign(t, { wallet_url: walletConfigured() ? site + '/api/wallet?session_id=' + s.id + '&t=' + t.idx : '' })),
+      kind: 'names_updated', livemode: L.s ? L.s.livemode : !!L.row.livemode, order: o.order, session_id: L.s ? L.s.id : '', email: o.email, first: o.first, last: o.last,
+      tickets: done.map((t) => Object.assign(t, { wallet_url: walletConfigured() ? site + '/api/wallet?' + L.key + '&t=' + t.idx : '' })),
     }).catch((e) => console.error('[order] fulfill', e.message));
   }
   const tickets = await ticketsCurrent(o);
-  return send(res, 200, { ok: true, tickets: tickets.map((t) => ({ idx: t.idx, name: t.name, label: t.label, email: t.email, code: t.code, upsell: t.is_upsell })) });
+  return send(res, 200, { ok: true, tickets: tickets.map(ticketView) });
 }
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
-  if (!configured()) return send(res, 503, { error: 'not_configured' });
   try {
-    if (req.method === 'POST') return await updateNames(req, res);
+    if (req.method === 'POST') {
+      if (!configured() && !sbConfigured()) return send(res, 503, { error: 'not_configured' });
+      return await updateNames(req, res);
+    }
     const url = new URL(req.url, 'http://x');
     const sid = url.searchParams.get('session_id');
+    const token = url.searchParams.get('o');
     const up = url.searchParams.get('up');
+    const danke = url.searchParams.get('ctx') === 'danke';
+
+    /* ---------- Überweisung / 0 € (Supabase) ---------- */
+    if (D.validToken(token)) {
+      if (!sbConfigured()) return send(res, 503, { error: 'not_configured' });
+      const row = await D.byToken(token);
+      if (!row || row.deleted_at) return send(res, 404, { error: 'not_found' });
+      const o = D.summarizeRow(row, await D.ticketRows(row.order_no));
+      o.tickets = (await ticketsCurrent(o)).map(ticketView);
+      o.refCode = row.ref_code || (danke && !o.cancelled && configured() ? await directRefCode(row, o) : null);
+      o.wallet = walletConfigured();
+      o.namesEditable = !o.cancelled;
+      o.access = 'o=' + token;
+      delete o.token;
+      return send(res, 200, o);
+    }
+
+    /* ---------- Stripe ---------- */
+    if (!configured()) return send(res, 503, { error: 'not_configured' });
     if (!validSid(sid)) return send(res, 400, { error: 'invalid_session' });
     let s = await loadSession(sid);
     if (s.status !== 'complete') return send(res, 404, { error: 'not_completed' });
@@ -59,14 +103,20 @@ module.exports = async function handler(req, res) {
     }
     const o = summarize(s);
     /* Supabase aktuell halten, falls der Webhook (noch) nicht eingerichtet ist */
-    await syncOrder(o, s).catch((e) => console.error('[order] supabase', e.message));
-    o.tickets = (await ticketsCurrent(o)).map((t) => ({ idx: t.idx, name: t.name, label: t.label, email: t.email || '', code: t.code, upsell: t.is_upsell }));
+    const [, flags] = await Promise.all([
+      syncOrder(o, s).catch((e) => console.error('[order] supabase', e.message)),
+      orderFlags(o.order),
+    ]);
+    o.cancelled = !!flags.cancelled;
+    if (flags.paidManually && !o.paid) { o.paid = true; o.mainPaid = true; o.transfer = null; }
+    o.tickets = (await ticketsCurrent(o)).map(ticketView);
     /* Empfehlungscode nur für die Danke-Seite anlegen (Upsell-Seite soll schnell bleiben) */
     const pim = (s.payment_intent && s.payment_intent.metadata) || {};
-    o.refCode = pim.ref_code || (url.searchParams.get('ctx') === 'danke'
+    o.refCode = pim.ref_code || (danke && !o.cancelled
       ? await ensureRefCode(o, s).catch((e) => { console.error('[order] ref', e.status, e.message); return null; }) : null);
     o.wallet = walletConfigured();
-    o.namesEditable = sbConfigured();
+    o.namesEditable = sbConfigured() && !o.cancelled;
+    o.access = 'session_id=' + s.id;
     return send(res, 200, o);
   } catch (e) {
     console.error('[order]', e.status, e.code, e.message);

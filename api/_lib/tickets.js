@@ -73,7 +73,7 @@ async function ticketsCurrent(o) {
   const list = ticketsFor(o);
   if (!sbConfigured() || !o || !o.order) return list;
   try {
-    const rows = await sb('GET', 'vs27_tickets?order_no=eq.' + encodeURIComponent(o.order) + '&select=code,name,email');
+    const rows = await sb('GET', 'vs27_tickets?order_no=eq.' + encodeURIComponent(o.order) + '&select=code,name,email,cancelled_at');
     const by = {};
     (rows || []).forEach((r) => { by[r.code] = r; });
     const p = { first: o.first, company: o.company, count: list.length };
@@ -81,6 +81,7 @@ async function ticketsCurrent(o) {
       const r = by[t.code];
       if (r && r.name) { t.name = r.name; t.label = r.name; }
       if (r && r.email) t.email = r.email;
+      if (r && r.cancelled_at) t.cancelled = true;
       if (!t.name) t.label = guestName(t.idx, p);
     });
   } catch (e) { console.error('[tickets] names', e.message); }
@@ -103,4 +104,14 @@ async function setNames(o, changes) {
   return done;
 }
 
-module.exports = { ticketCode, validCode, ticketsFor, ticketsCurrent, setNames, syncOrder, guestName };
+/* Status aus dem Admin (Storno, gelöscht, manuell bezahlt) für eine Bestellung */
+async function orderFlags(orderNo) {
+  if (!sbConfigured() || !orderNo) return {};
+  try {
+    const r = await sb('GET', 'vs27_orders?select=status,deleted_at,paid_manually,payment_status&order_no=eq.' + encodeURIComponent(orderNo));
+    const x = (r && r[0]) || {};
+    return { cancelled: x.status === 'cancelled' || !!x.deleted_at, paidManually: !!x.paid_manually };
+  } catch (e) { console.error('[tickets] flags', e.message); return {}; }
+}
+
+module.exports = { orderFlags, ticketCode, validCode, ticketsFor, ticketsCurrent, setNames, syncOrder, guestName };

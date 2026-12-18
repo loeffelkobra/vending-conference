@@ -1,13 +1,19 @@
 /*
  * POST /api/checkout
- * Nimmt die Daten aus dem Checkout-Formular, berechnet den Preis serverseitig
- * und erstellt eine Stripe-Checkout-Session. Antwort: { url } -> Weiterleitung zu Stripe.
+ * Nimmt die Daten aus dem Checkout-Formular und berechnet den Preis serverseitig. Antwort: { url }.
+ *   Karte, Apple Pay, Google Pay, PayPal, Klarna -> Stripe-Checkout-Session (url = Stripe-Bezahlseite)
+ *   Überweisung und 0-€-Bestellungen        -> Bestellung direkt in Supabase, url = Danke-Seite
+ *     (Überweisung: Status "Prüfen", Proforma-Rechnung mit unserer Bankverbindung; Admin setzt auf "bezahlt")
+ * GET /api/checkout -> { transfer } ob Überweisung angeboten wird (Bankverbindung hinterlegt)
  */
 const crypto = require('crypto');
 const { stripe, configured, jsonBody, send, siteUrl } = require('./_lib/stripe');
 const P = require('./_lib/pricing');
 const R = require('./_lib/promo');
 const { isRefPromo } = require('./_lib/referral');
+const D = require('./_lib/direct');
+const { sbConfigured } = require('./_lib/supabase');
+const { sendDirect } = require('./_lib/delivery');
 
 const COUNTRY = { Deutschland: 'DE', 'Österreich': 'AT', Schweiz: 'CH', DE: 'DE', AT: 'AT', CH: 'CH' };
 const PAY_LABEL = { card: 'Kreditkarte', apple: 'Apple Pay', google: 'Google Pay', paypal: 'PayPal', klarna: 'Klarna', transfer: 'Überweisung' };
@@ -20,13 +26,6 @@ function paymentSetup(pay) {
       return { payment_method_types: ['paypal'] };
     case 'klarna':
       return { payment_method_types: ['klarna'] };
-    case 'transfer':
-      return {
-        payment_method_types: ['customer_balance'],
-        payment_method_options: {
-          customer_balance: { funding_type: 'bank_transfer', bank_transfer: { type: 'eu_bank_transfer', eu_bank_transfer: { country: 'DE' } } },
-        },
-      };
     default:
       /* Karte inkl. Apple Pay / Google Pay. Zahlungsmittel wird für den 1-Klick-Nachkauf gespeichert. */
       return { payment_method_types: ['card'], setup_future_usage: 'off_session' };
@@ -34,6 +33,7 @@ function paymentSetup(pay) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method === 'GET') return send(res, 200, { transfer: !!D.bank() && sbConfigured() });
   if (req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
   if (!configured()) return send(res, 503, { error: 'not_configured' });
 
@@ -78,6 +78,28 @@ module.exports = async function handler(req, res) {
     meta.promo = promo.code;
     /* Empfehlungscode: zählt für den Empfehlenden (Bestellnummer steht am Code) */
     if (isRefPromo(promo)) { meta.ref = promo.code; if (promo.metadata && promo.metadata.vs_ref_order) meta.ref_order = promo.metadata.vs_ref_order; }
+    if (!(await D.promoAvailable(promo))) return send(res, 400, { error: 'invalid_promo', message: 'Dieser Rabattcode ist bereits vollständig eingelöst.' });
+  }
+
+  /* Überweisung und 0-€-Bestellungen laufen ohne Stripe: direkt zur Danke-Seite */
+  const w = promo ? R.withPromo(q, promo) : Object.assign({}, q, { discount: 0 });
+  if (pay === 'transfer' || w.total <= 0) {
+    const free = w.total <= 0;
+    if (!sbConfigured()) return send(res, 503, { error: 'not_configured' });
+    if (!free && !D.bank()) return send(res, 400, { error: 'transfer_unavailable', message: 'Überweisung ist gerade nicht verfügbar. Bitte wähle eine andere Zahlungsart.' });
+    try {
+      const r = await D.create({
+        q: w, promo, pay: free ? 'free' : 'transfer', first, last, email, phone, company, vat_id: vatId,
+        street: meta.street, zip: meta.zip, city: meta.city, country: meta.country, ref: meta.ref, attendees: attendees.map((a) => ({ name: clean(a && a.name, 80), mail: clean(a && a.mail, 120).toLowerCase() })),
+      });
+      /* Tickets per Zapier verschicken. Fehler hier dürfen die Bestellung nie blockieren (Admin: "erneut senden") */
+      const row = await D.byOrder(r.order);
+      await sendDirect(row, site).catch((e) => console.error('[checkout] zapier', r.order, e.message));
+      return send(res, 200, { url: site + '/entwurf-danke?o=' + r.token, order: r.order, direct: true });
+    } catch (e) {
+      console.error('[checkout] direct', e.status, e.message);
+      return send(res, 502, { error: 'db_error', message: 'Die Bestellung konnte gerade nicht gespeichert werden. Bitte versuche es gleich noch einmal.' });
+    }
   }
 
   try {

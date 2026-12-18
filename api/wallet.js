@@ -1,11 +1,12 @@
 /*
- * GET /api/wallet?session_id=cs_...[&t=2]
+ * GET /api/wallet?session_id=cs_...[&t=2]   bzw.  /api/wallet?o=<token>[&t=2] (Überweisung / 0 €)
  * Apple-Wallet-Ticket(s) einer Bestellung. Ohne t: alle Tickets (ab 2 Tickets als .pkpasses-Bündel).
  * Die Stripe-Session-ID dient wie auf der Danke-Seite als Zugangsschlüssel.
  */
 const { configured, siteUrl } = require('./_lib/stripe');
 const { validSid, loadSession, summarize } = require('./_lib/order');
-const { ticketsCurrent } = require('./_lib/tickets');
+const { ticketsCurrent, orderFlags } = require('./_lib/tickets');
+const D = require('./_lib/direct');
 const { walletConfigured, buildBundle } = require('./_lib/wallet');
 
 function page(res, status, title, text) {
@@ -20,19 +21,33 @@ function page(res, status, title, text) {
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return page(res, 405, 'Nicht erlaubt', 'Bitte den Link aus der Bestellung verwenden.');
-  if (!walletConfigured() || !configured()) return page(res, 503, 'Apple Wallet folgt in Kürze', 'Dein Ticket hast du schon als PDF und per E-Mail. Den QR-Code kannst du beim Einlass einfach auf dem Handy zeigen.');
+  if (!walletConfigured()) return page(res, 503, 'Apple Wallet folgt in Kürze', 'Dein Ticket hast du schon als PDF und per E-Mail. Den QR-Code kannst du beim Einlass einfach auf dem Handy zeigen.');
   const url = new URL(req.url, 'http://x');
   const sid = url.searchParams.get('session_id');
   const only = parseInt(url.searchParams.get('t'), 10);
-  if (!validSid(sid)) return page(res, 400, 'Link ungültig', 'Bitte öffne den Link aus deiner Bestellbestätigung.');
+  const token = url.searchParams.get('o');
+  if (!validSid(sid) && !D.validToken(token)) return page(res, 400, 'Link ungültig', 'Bitte öffne den Link aus deiner Bestellbestätigung.');
   try {
-    const s = await loadSession(sid);
-    if (s.status !== 'complete') return page(res, 404, 'Bestellung nicht gefunden', 'Diese Bestellung ist noch nicht abgeschlossen.');
-    const o = summarize(s);
+    let o, thanks;
+    if (D.validToken(token)) {
+      const row = await D.byToken(token);
+      if (!row) return page(res, 404, 'Bestellung nicht gefunden', 'Bitte öffne den Link aus deiner Bestellbestätigung.');
+      o = D.summarizeRow(row, await D.ticketRows(row.order_no));
+      thanks = siteUrl(req) + '/entwurf-danke?o=' + token;
+    } else {
+      if (!configured()) return page(res, 503, 'Apple Wallet folgt in Kürze', 'Dein Ticket hast du schon als PDF und per E-Mail.');
+      const s = await loadSession(sid);
+      if (s.status !== 'complete') return page(res, 404, 'Bestellung nicht gefunden', 'Diese Bestellung ist noch nicht abgeschlossen.');
+      o = summarize(s);
+      o.cancelled = !!(await orderFlags(o.order)).cancelled;
+      thanks = siteUrl(req) + '/entwurf-danke?session_id=' + s.id;
+    }
+    if (o.cancelled) return page(res, 410, 'Bestellung storniert', 'Diese Bestellung wurde storniert. Die Tickets sind nicht mehr gültig.');
     const all = await ticketsCurrent(o);
-    const list = only ? all.filter((t) => t.idx === only) : all;
+    const valid = all.filter((t) => !t.cancelled);
+    const list = only ? valid.filter((t) => t.idx === only) : valid;
     if (!list.length) return page(res, 404, 'Ticket nicht gefunden', 'Dieses Ticket gibt es in der Bestellung nicht.');
-    const b = buildBundle(o, list, all.length, { thanks: siteUrl(req) + '/entwurf-danke?session_id=' + s.id });
+    const b = buildBundle(o, list, all.length, { thanks });
     const name = 'VendingSummit2027-' + o.order + (list.length === 1 ? '-Ticket-' + list[0].idx : '') + '.' + b.ext;
     res.statusCode = 200;
     res.setHeader('Content-Type', b.type);

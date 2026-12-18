@@ -6,6 +6,7 @@
 const { configured, send } = require('./_lib/stripe');
 const P = require('./_lib/pricing');
 const R = require('./_lib/promo');
+const D = require('./_lib/direct');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'method_not_allowed' });
@@ -16,6 +17,7 @@ module.exports = async function handler(req, res) {
     const pc = await R.findPromo(u.get('code'));
     if (!pc) return send(res, 200, { valid: false, message: 'Dieser Code ist ungültig oder abgelaufen.' });
     if (!R.applies(pc, q.type)) return send(res, 200, { valid: false, message: 'Dieser Code gilt ' + R.SCOPE_LABEL[R.scopeOf(pc)] + '.' });
+    if (!(await D.promoAvailable(pc))) return send(res, 200, { valid: false, message: 'Dieser Code ist bereits vollständig eingelöst.' });
     const w = R.withPromo(q, pc);
     return send(res, 200, { valid: true, code: pc.code, label: R.label(pc), kind: pc.coupon.percent_off ? 'percent' : 'amount',
       value: pc.coupon.percent_off || pc.coupon.amount_off, scope: R.scopeOf(pc), discount: w.discount, total: w.total, vatTicket: w.vatTicket });
