@@ -64,6 +64,12 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
 .opt input:checked + .box{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange);background:#FFF6EE}
 .opt input:focus-visible + .box{outline:2px solid var(--orange);outline-offset:2px}
 .tk-thumb{flex:none;width:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+/* Ticketart: Text links, Ticketbild schräg in der Ecke */
+.tkopt .box{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:16px 124px 16px 16px}
+.tk-top{display:flex;align-items:center;gap:10px}
+.tkopt .tx{padding-left:32px}
+.tk-img{position:absolute;right:-30px;top:50%;width:150px;transform:translateY(-50%) rotate(-14deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.28));transition:transform .25s ease;pointer-events:none}
+.tkopt:hover .tk-img,.tkopt input:checked + .box .tk-img{transform:translateY(-50%) rotate(-9deg) scale(1.05)}
 .opt .t{font-weight:700;font-size:16px}
 .opt .s{font-size:13px;color:var(--muted)}
 .tx{display:flex;flex-direction:column;min-width:0}
@@ -276,15 +282,15 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
       <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sicherer Checkout</span>
     </div>
     <div class="crumbs"><b>Tickets</b> › Daten › Zahlung</div>
-    <div class="event"><span>📅 Sa, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span><span>🎁 Ein Vape-Automat wird verlost</span></div>
+    <div class="event"><span>📅 Sa, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span><span>🎁 Wir verlosen einen Automaten</span></div>
 
     <details class="mobile-sum"><summary>Bestellübersicht anzeigen <b data-total-m>–</b></summary><div class="inner" data-summary-m></div></details>
 
     <form id="co" novalidate>
       <h2><em>1</em>Welches Ticket?</h2>
       <div class="seg">
-        <label class="opt"><input type="radio" name="type" value="basic" checked><span class="box"><span class="radio"></span><img class="tk-thumb" src="/img/ticket-basic-2027.webp" alt=""><span class="tx"><span class="t">Basic</span><span class="s">Der ganze Konferenztag</span><span class="p2"><b>89 €</b> pro Person</span></span></span></label>
-        <label class="opt vipbox"><input type="radio" name="type" value="vip"><span class="box"><span class="radio"></span><img class="tk-thumb" src="/img/ticket-vip-2027.webp" alt=""><span class="tx"><span class="t">VIP</span><span class="s">Inkl. VIP-Dinner am Abend</span><span class="p2"><b>499 €</b> pro Person</span></span></span></label>
+        <label class="opt tkopt"><input type="radio" name="type" value="basic" checked><span class="box"><span class="tk-top"><span class="radio"></span><span class="t">Basic-Ticket</span></span><span class="tx"><span class="s">Der ganze Konferenztag</span><span class="p2"><b>89 €</b> pro Person</span></span><img class="tk-img" src="/img/ticket-basic-2027.webp" alt=""></span></label>
+        <label class="opt tkopt vipbox"><input type="radio" name="type" value="vip"><span class="box"><span class="tk-top"><span class="radio"></span><span class="t">VIP-Ticket</span></span><span class="tx"><span class="s">Inkl. VIP-Dinner am Abend</span><span class="p2"><b>499 €</b> pro Person</span></span><img class="tk-img" src="/img/ticket-vip-2027.webp" alt=""></span></label>
       </div>
 
       <h2><em>2</em>Wie viele Personen?</h2>
@@ -381,6 +387,7 @@ function cur(){
   var disc = qty >= 4 ? 'Team-Preis' : qty >= 2 ? 'Duo-Preis' : '';
   return {t:t, d:d, key:match ? match[0] : 'custom', label:label, qty:qty, price:price, full:d.single * qty, disc:disc};
 }
+function packName(p){ return p[0] === 'single' ? p[1] : p[1] + '-Ticket'; }
 function renderPacks(){
   var c = cur(), box = form.querySelector('[data-packs]');
   box.innerHTML = c.d.packs.map(function(p){
@@ -389,7 +396,7 @@ function renderPacks(){
     var best = p[0] === 'duo';
     return '<label class="opt pack'+(best?' best':'')+'"><input type="radio" name="pack" value="'+p[0]+'"'+(p[0]===c.key?' checked':'')+'><span class="box">'
       + (best ? '<span class="badge">★ Bestseller</span>' : '')
-      + '<span class="row1"><span class="n">'+p[1]+'</span><span class="radio"></span></span>'
+      + '<span class="row1"><span class="n">'+packName(p)+'</span><span class="radio"></span></span>'
       + '<span class="who"><span class="avs">'+ppl+'</span><span class="s">'+(p[2]===1?'1 Ticket':p[2]+' Tickets')+'</span></span>'
       + '<span class="pr">'+eur(p[3])+'</span><span class="pp">'+(p[2]>1?eur(Math.round(per*100)/100)+' pro Person':'pro Person')+'</span>'
       + '<span class="save'+(save>0?'':' none')+'">'+(save>0?'−'+Math.round(save/full*100)+' % · Du sparst '+eur(save):'–')+'</span></span></label>';
@@ -405,7 +412,7 @@ function renderPacks(){
     ? '<b>'+c.qty+' Personen · '+eur(c.price)+'</b> · '+eur(Math.round(per*100)/100)+' pro Person' + (c.full > c.price ? ' · <em>Du sparst '+eur(Math.round((c.full-c.price)*100)/100)+'</em>' : '')
     : 'Wähle beliebig viele Personen, der günstigste Preis wird automatisch angewendet.';
   form.querySelector('[data-sel]').innerHTML = '<i></i><span>Deine Auswahl: <b>' + c.qty + ' × ' + c.d.name + '-Ticket</b> '
-    + '<small>(' + (custom ? c.qty + ' Personen' + (c.disc ? ', ' + c.disc : '') : c.label) + ')</small> · <b>' + eur(c.price) + '</b></span>';
+    + '<small>(' + (custom ? c.qty + ' Personen' + (c.disc ? ', ' + c.disc : '') : (c.key === 'single' ? c.label : c.label + '-Ticket')) + ')</small> · <b>' + eur(c.price) + '</b></span>';
 }
 var attOpen = false;
 function renderAttendees(){
@@ -472,7 +479,7 @@ function summary(){
     + '<div><span>zzgl. 19 % MwSt.'+(hn?' (Tickets)':'')+'</span><span>'+eur(vat)+'</span></div>'
     + (hn ? '<div><span>zzgl. 7 % MwSt. (Übernachtung)</span><span>'+eur(vatH)+'</span></div>' : '')
     + '<div class="tot"><span>Gesamt</span><span><small>EUR</small><b>'+eur(gross)+'</b></span></div></div>'
-    + '<div class="win"><em>🎁</em><span>Mit '+(c.qty===1?'deinem Ticket bist du':'diesen Tickets seid ihr')+' <b>automatisch im Gewinnspiel</b>: Am 12.06. um 16:00 Uhr verlosen wir einen Vape-Automaten.</span></div>'
+    + '<div class="win"><em>🎁</em><span>Mit '+(c.qty===1?'deinem Ticket bist du':'diesen Tickets seid ihr')+' <b>automatisch im Gewinnspiel</b>: Am 12.06. um 16:00 Uhr verlosen wir einen Automaten.</span></div>'
     + '<div class="perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tickets sofort per E-Mail, mit QR-Code</div>'
     + '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Auf andere Personen übertragbar</div>'
     + '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Rechnung mit ausgewiesener MwSt.</div></div>';
