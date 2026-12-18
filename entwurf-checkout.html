@@ -38,7 +38,21 @@ img{display:block;max-width:100%}
 h2{margin-top:34px;font-size:19px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:12.5px}
 .hint{margin-top:4px;font-size:13.5px;color:var(--muted)}
-.ph-hint{margin-top:6px;padding-left:2px;font-size:12.5px;line-height:1.45}
+.ph-hint{margin-top:8px;display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:#F7F7F9;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.ph-hint i{flex:none;width:18px;height:18px;margin-top:-1px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 11px/1 Georgia,serif;font-style:italic}
+/* Weitere Teilnehmer: erst auf Wunsch aufklappen */
+.att-acc{margin-top:16px;border:1.5px dashed var(--line2);border-radius:14px;background:#fff;transition:border-color .15s}
+.att-acc[open]{border-style:solid;border-color:var(--line2)}
+.att-acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.att-acc summary::-webkit-details-marker{display:none}
+.att-acc summary .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--orange-soft);color:var(--orange-dk);display:grid;place-items:center}
+.att-acc summary .ic svg{width:18px;height:18px}
+.att-acc summary .tx2{flex:1;min-width:0;display:flex;flex-direction:column}
+.att-acc summary b{font-size:15px}
+.att-acc summary small{font-size:12.5px;color:var(--muted)}
+.att-acc summary .go{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:600;white-space:nowrap}
+.att-acc[open] summary .go{background:var(--side)}
+.att-acc .att{margin:0;padding:0 16px 16px}
 
 /* Schritt 1: Ticketart */
 .seg{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -262,7 +276,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
       <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sicherer Checkout</span>
     </div>
     <div class="crumbs"><b>Tickets</b> › Daten › Zahlung</div>
-    <div class="event"><span>📅 Sa, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span><span>🎁 2 Automaten werden verlost</span></div>
+    <div class="event"><span>📅 Sa, 12. Juni 2027</span><span>📍 Düpow, Brandenburg</span><span>🎁 Ein Vape-Automat wird verlost</span></div>
 
     <details class="mobile-sum"><summary>Bestellübersicht anzeigen <b data-total-m>–</b></summary><div class="inner" data-summary-m></div></details>
 
@@ -308,7 +322,7 @@ h2 em{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;b
         </div>
         <label class="fl"><input name="company" placeholder=" " autocomplete="organization"><span>Firma (optional)</span></label>
         <div><label class="fl"><input name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required aria-describedby="phone-hint"><span>Handynummer</span></label>
-        <p class="hint ph-hint" id="phone-hint">Für den Versand deines Tickets und eine kurze Erinnerung vor dem Event. Keine Werbung, kein Spam.</p></div>
+        <p class="ph-hint" id="phone-hint"><i aria-hidden="true">i</i><span>Für den Versand deines Tickets und eine kurze Erinnerung vor dem Event.</span></p></div>
       </div>
       <div data-att></div>
 
@@ -393,18 +407,24 @@ function renderPacks(){
   form.querySelector('[data-sel]').innerHTML = '<i></i><span>Deine Auswahl: <b>' + c.qty + ' × ' + c.d.name + '-Ticket</b> '
     + '<small>(' + (custom ? c.qty + ' Personen' + (c.disc ? ', ' + c.disc : '') : c.label) + ')</small> · <b>' + eur(c.price) + '</b></span>';
 }
+var attOpen = false;
 function renderAttendees(){
   var c = cur(), box = form.querySelector('[data-att]'), html = '';
   if(c.qty > 1){
-    html += '<p class="hint" style="margin-top:14px">Namen der weiteren Teilnehmer (für die Tickets, auch später nachreichbar):</p><div class="att">';
+    var n = c.qty - 1, keep = function(name){ var el = form.querySelector('input[name='+name+']'); return el ? el.value.replace(/&/g,'&amp;').replace(/"/g,'&quot;') : ''; };
+    html += '<details class="att-acc"'+(attOpen ? ' open' : '')+' data-att-acc><summary>'
+      + '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>'
+      + '<span class="tx2"><b>Namen '+(n === 1 ? 'der Begleitperson' : 'der '+n+' weiteren Teilnehmer')+' jetzt angeben?</b><small>Optional. Du kannst die Namen auch nach dem Kauf eintragen.</small></span>'
+      + '<span class="go">'+(attOpen ? 'Ausblenden' : 'Jetzt angeben')+'</span></summary><div class="att">';
     for(var i=2;i<=c.qty;i++){
-      var old = form.querySelector('input[name=att'+i+']');
-      html += '<div class="att-h"><i>'+i+'</i>Teilnehmer '+i+'</div><div class="grid2"><label class="fl"><input name="att'+i+'" placeholder=" " value="'+(old?old.value.replace(/"/g,'&quot;'):'')+'"><span>Vor- und Nachname</span></label>'
-        + '<label class="fl"><input name="att'+i+'mail" type="email" placeholder=" "><span>E-Mail (optional)</span></label></div>';
+      html += '<div class="att-h"><i>'+i+'</i>Teilnehmer '+i+'</div><div class="grid2"><label class="fl"><input name="att'+i+'" placeholder=" " autocomplete="off" value="'+keep('att'+i)+'"><span>Vor- und Nachname (optional)</span></label>'
+        + '<label class="fl"><input name="att'+i+'mail" type="email" placeholder=" " autocomplete="off" value="'+keep('att'+i+'mail')+'"><span>E-Mail (optional)</span></label></div>';
     }
-    html += '</div>';
+    html += '</div></details>';
   }
   box.innerHTML = html;
+  var acc = box.querySelector('[data-att-acc]');
+  if(acc) acc.addEventListener('toggle', function(){ attOpen = acc.open; acc.querySelector('.go').textContent = attOpen ? 'Ausblenden' : 'Jetzt angeben'; if(attOpen){ var f1 = acc.querySelector('input'); if(f1 && !('ontouchstart' in window)) f1.focus(); } });
 }
 /* Rabattcode: Prüfung über /api/promo (Stripe). Gilt nur für Tickets, nie fürs Hotel. */
 var promo = null, promoMsg = '', promoDraft = '', promoBusy = false;
@@ -452,7 +472,7 @@ function summary(){
     + '<div><span>zzgl. 19 % MwSt.'+(hn?' (Tickets)':'')+'</span><span>'+eur(vat)+'</span></div>'
     + (hn ? '<div><span>zzgl. 7 % MwSt. (Übernachtung)</span><span>'+eur(vatH)+'</span></div>' : '')
     + '<div class="tot"><span>Gesamt</span><span><small>EUR</small><b>'+eur(gross)+'</b></span></div></div>'
-    + '<div class="win"><em>🎁</em><span>Mit '+(c.qty===1?'deinem Ticket bist du':'diesen Tickets seid ihr')+' <b>automatisch im Gewinnspiel</b>: Am 12.06. um 16:00 Uhr verlosen wir 2 Automaten.</span></div>'
+    + '<div class="win"><em>🎁</em><span>Mit '+(c.qty===1?'deinem Ticket bist du':'diesen Tickets seid ihr')+' <b>automatisch im Gewinnspiel</b>: Am 12.06. um 16:00 Uhr verlosen wir einen Vape-Automaten.</span></div>'
     + '<div class="perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tickets sofort per E-Mail, mit QR-Code</div>'
     + '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Auf andere Personen übertragbar</div>'
     + '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Rechnung mit ausgewiesener MwSt.</div></div>';
